@@ -124,6 +124,11 @@ jobs:
       - name: Install dependencies
         if: steps.need_build.outputs.skip != 'true'
         run: npm ci
+        env:
+          # onnxruntime-node (via @huggingface/transformers) tries to download
+          # optional CUDA binaries on linux-x64; that release asset 404s and
+          # fails the install. The site never uses the CUDA execution provider.
+          ONNXRUNTIME_NODE_INSTALL_CUDA: skip
 
       - name: Build
         if: steps.need_build.outputs.skip != 'true'
