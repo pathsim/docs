@@ -1,0 +1,24 @@
+{
+  "cells": {
+    "4": {
+      "stdout": "15:21:19 - INFO - LOGGING (log: True)\n15:21:19 - INFO - BLOCKS (total: 5, dynamic: 2, static: 3, eventful: 1)\n15:21:19 - INFO - GRAPH (nodes: 5, edges: 8, alg. depth: 2, loop depth: 0, runtime: 0.248ms)\n15:21:19 - INFO - STARTING -> TRANSIENT (Duration: 30.00s)\n15:21:19 - INFO - --------------------   1% | 0.0s<0.1s | 7333.9 it/s\n15:21:19 - INFO - ####----------------  20% | 0.0s<0.0s | 10126.4 it/s\n15:21:19 - INFO - ########------------  40% | 0.0s<0.0s | 10039.6 it/s\n15:21:19 - INFO - ############--------  60% | 0.0s<0.0s | 9586.8 it/s\n15:21:19 - INFO - ################----  80% | 0.1s<0.0s | 10022.3 it/s\n15:21:19 - INFO - #################### 100% | 0.1s<--:-- | 9999.5 it/s\n15:21:19 - INFO - FINISHED -> TRANSIENT (total steps: 600, successful: 600, runtime: 68.66 ms)\n",
+      "stderr": null,
+      "figures": []
+    },
+    "5": {
+      "stdout": null,
+      "stderr": null,
+      "figures": [
+        "bubbler_0.svg"
+      ]
+    },
+    "7": {
+      "stdout": "not retained: 1.99% of the sampled tritium\n",
+      "stderr": null,
+      "figures": []
+    }
+  },
+  "executedAt": "2026-12-01T15:21:20.482670+00:00",
+  "duration": 4803,
+  "success": true
+}

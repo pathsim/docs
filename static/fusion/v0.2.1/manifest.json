@@ -1,0 +1,124 @@
+{
+  "package": "fusion",
+  "tag": "v0.2.1",
+  "notebooks": [
+    {
+      "slug": "fuel-cycle-basic",
+      "file": "fuel_cycle_basic.ipynb",
+      "title": "A Minimal Tritium Fuel Cycle",
+      "description": "The simplest closed tritium fuel cycle has four components: a storage that holds the fuel, the plasma that burns a small part of it, a breeding blanket that breeds new tritium, and an extraction sy...",
+      "category": "advanced",
+      "tags": [],
+      "executable": true
+    },
+    {
+      "slug": "a9-fuel-cycle-arc-tmap8",
+      "file": "a9_fuel_cycle_arc_tmap8.ipynb",
+      "title": "ARC Fuel Cycle against TMAP8",
+      "description": "The ARC fuel cycle of Meschini et al., Nucl. Fusion 63, 126005 (2023), is one of the benchmark cases of TMAP8, the tritium transport code of Idaho National Laboratory. The TMAP8 repository stores i...",
+      "category": "advanced",
+      "tags": [],
+      "executable": true
+    },
+    {
+      "slug": "a8-fuel-cycle-arc-glc",
+      "file": "a8_fuel_cycle_arc_glc.ipynb",
+      "title": "ARC Fuel Cycle with a Bubble Column",
+      "description": "Delaporte-Mathurin et al. (2026, arXiv:2603.25751) built the residence time model of the ARC fuel cycle in PathView and replaced the tritium extraction system by a model of a bubble column, the GLC...",
+      "category": "advanced",
+      "tags": [],
+      "executable": true
+    },
+    {
+      "slug": "fuel-cycle-arc",
+      "file": "fuel_cycle_arc.ipynb",
+      "title": "ARC Tritium Fuel Cycle",
+      "description": "The residence time model of the tritium fuel cycle of an ARC-class fusion power plant, from Meschini et al., Nucl. Fusion 63, 126005 (2023), built from the fuel cycle component blocks of pathsim_fu...",
+      "category": "advanced",
+      "tags": [],
+      "executable": true
+    },
+    {
+      "slug": "a15-fuel-cycle-abdou",
+      "file": "a15_fuel_cycle_abdou.ipynb",
+      "title": "Fuel Cycle of Abdou et al. (2021)",
+      "description": "Abdou et al., Nucl. Fusion 61, 013001 (2021), assessed tritium self-sufficiency with a residence time model of the fuel cycle of a 3 GW fusion plant. TMAP8, the tritium transport code of Idaho Nati...",
+      "category": "advanced",
+      "tags": [],
+      "executable": true
+    },
+    {
+      "slug": "plant-power-balance-l0",
+      "file": "plant_power_balance_l0.ipynb",
+      "title": "Plant Power Balance at L0",
+      "description": "At the lowest fidelity the balance of plant only passes power: heat from the reactor, through the exchangers to the power cycle, out as electricity, less what the plant uses itself. That is enough ...",
+      "category": "advanced",
+      "tags": [],
+      "executable": true
+    },
+    {
+      "slug": "pulsed-power-source",
+      "file": "pulsed_power_source.ipynb",
+      "title": "Pulse and Dwell Power Schedule",
+      "description": "A tokamak with inductive current drive cannot burn continuously. It alternates a burn at full power with a dwell, in which the central solenoid is recharged and only the decay heat of the blanket r...",
+      "category": "advanced",
+      "tags": [],
+      "executable": true
+    },
+    {
+      "slug": "turbine-governor",
+      "file": "turbine_governor.ipynb",
+      "title": "Steam Turbine Governor",
+      "description": "The governor positions the turbine steam valves. It keeps the shaft speed, and with it the grid frequency, near its set point, and sets how much power the unit delivers. When the frequency falls it...",
+      "category": "advanced",
+      "tags": [],
+      "executable": true
+    },
+    {
+      "slug": "shaft-generator",
+      "file": "shaft_generator.ipynb",
+      "title": "Turbine-Generator Shaft and Grid Frequency",
+      "description": "The turbine rotors and the generator rotor of a power plant are bolted into one long shaft that turns in step with the grid. Its kinetic energy is what keeps the frequency from jumping when the bal...",
+      "category": "advanced",
+      "tags": [],
+      "executable": true
+    },
+    {
+      "slug": "ionisation-chamber",
+      "file": "ionisation_chamber.ipynb",
+      "title": "Tritium Detection with an Ionisation Chamber",
+      "description": "A flow-through ionisation chamber measures the tritium concentration of a gas stream, for example the purge gas of a breeding blanket. The stream passes through the chamber unchanged, and the chamb...",
+      "category": "fusion",
+      "tags": [
+        "tritium",
+        "detection"
+      ],
+      "executable": true
+    },
+    {
+      "slug": "bubbler",
+      "file": "bubbler.ipynb",
+      "title": "Tritium Sampling with a Bubbler",
+      "description": "A bubbler collects tritium from a gas stream for measurement and inventory tracking. The gas bubbles through a series of liquid filled vials. Soluble tritium (HTO) is retained in the vials, insolub...",
+      "category": "fusion",
+      "tags": [
+        "tritium",
+        "sampling",
+        "events"
+      ],
+      "executable": true
+    }
+  ],
+  "categories": [
+    {
+      "id": "advanced",
+      "title": "Advanced Topics",
+      "order": 7
+    },
+    {
+      "id": "fusion",
+      "title": "Fusion Fuel Cycle",
+      "order": 10
+    }
+  ]
+}

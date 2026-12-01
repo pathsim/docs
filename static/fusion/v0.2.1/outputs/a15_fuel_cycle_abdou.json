@@ -1,0 +1,24 @@
+{
+  "cells": {
+    "9": {
+      "stdout": "15:21:19 - INFO - LOGGING (log: True)\n15:21:19 - INFO - BLOCKS (total: 21, dynamic: 11, static: 10, eventful: 0)\n15:21:19 - INFO - GRAPH (nodes: 21, edges: 42, alg. depth: 2, loop depth: 0, runtime: 0.822ms)\n15:21:19 - INFO - STARTING -> TRANSIENT (Duration: 946080000.00s)\n15:23:37 - INFO - --------------------   1% | 02:17<14:03 | 17.2 it/s\n15:23:42 - INFO - --------------------   2% | 02:22<9.6s | 45.6 it/s\n15:23:43 - INFO - #-------------------   5% | 02:23<12.6s | 25.2 it/s\n15:23:44 - INFO - #-------------------   8% | 02:24<5.2s | 31.0 it/s\n15:23:45 - INFO - ##------------------  11% | 02:25<8.8s | 28.0 it/s\n15:23:46 - INFO - ##------------------  12% | 02:26<21.8s | 27.8 it/s\n15:23:47 - INFO - ###-----------------  16% | 02:27<4.9s | 27.6 it/s\n15:23:48 - INFO - ###-----------------  19% | 02:28<52.7s | 13.4 it/s\n15:23:49 - INFO - ####----------------  20% | 02:29<7.3s | 50.9 it/s\n15:23:50 - INFO - ####----------------  21% | 02:31<17.3s | 51.7 it/s\n15:23:51 - INFO - ######--------------  30% | 02:32<11.0s | 18.5 it/s\n15:23:52 - INFO - ######--------------  31% | 02:33<20.3s | 41.1 it/s\n15:23:53 - INFO - ######--------------  34% | 02:34<21.6s | 20.3 it/s\n15:23:55 - INFO - #######-------------  37% | 02:35<8.1s | 20.6 it/s\n15:23:56 - INFO - #######-------------  39% | 02:36<8.0s | 28.7 it/s\n15:23:56 - INFO - ########------------  40% | 02:36<9.5s | 21.6 it/s\n15:23:57 - INFO - ########------------  42% | 02:37<21.3s | 24.3 it/s\n15:23:57 - INFO - ############--------  63% | 02:38<0.1s | 48.5 it/s\n15:23:58 - INFO - ################----  81% | 02:38<0.1s | 35.4 it/s\n15:23:59 - INFO - #################---  87% | 02:39<2.6s | 18.5 it/s\n15:24:00 - INFO - #################---  88% | 02:40<3.2s | 32.2 it/s\n15:24:01 - INFO - ##################--  90% | 02:41<1.4s | 26.2 it/s\n15:24:01 - INFO - #################### 100% | 02:41<--:-- | 60.1 it/s\n15:24:01 - INFO - FINISHED -> TRANSIENT (total steps: 1669, successful: 492, runtime: 161508.06 ms)\n",
+      "stderr": null,
+      "figures": []
+    },
+    "13": {
+      "stdout": null,
+      "stderr": null,
+      "figures": [
+        "a15_fuel_cycle_abdou_0.svg"
+      ]
+    },
+    "15": {
+      "stdout": "                      PathSim/paper  PathSim/TMAP8\nbreeding zone               1.2e-01        4.7e-02\ntritium extraction          8.9e-02        8.0e-02\nisotope separation          4.4e-02        7.6e-03\nstorage                     4.9e-02        4.4e-02\n\nstorage after 30 years: PathSim 1312 kg, TMAP8 1256 kg\nlowest storage inventory: 127.4 kg after 3.8 days\n",
+      "stderr": null,
+      "figures": []
+    }
+  },
+  "executedAt": "2026-12-01T15:24:02.444311+00:00",
+  "duration": 166765,
+  "success": true
+}
