@@ -1,0 +1,27 @@
+{
+  "cells": {
+    "9": {
+      "stdout": "23:04:02 - INFO - LOGGING (log: True)\n23:04:02 - INFO - BLOCKS (total: 4, dynamic: 2, static: 2, eventful: 0)\n23:04:02 - INFO - GRAPH (nodes: 4, edges: 5, alg. depth: 1, loop depth: 0, runtime: 0.065ms)\n",
+      "stderr": null,
+      "figures": []
+    },
+    "11": {
+      "stdout": "23:04:02 - INFO - STARTING -> TRANSIENT (Duration: 3.00s)\n23:04:02 - INFO - --------------------   3% | 0.0s<0.0s | 1099.1 it/s\n23:04:02 - INFO - ####----------------  20% | 0.0s<0.1s | 3269.9 it/s\n23:04:02 - INFO - ########------------  40% | 0.1s<0.1s | 2363.8 it/s\n23:04:02 - INFO - ############--------  60% | 0.1s<0.0s | 2238.2 it/s\n23:04:02 - INFO - ################----  80% | 0.1s<0.0s | 2138.3 it/s\n23:04:02 - INFO - #################### 100% | 0.1s<--:-- | 2188.5 it/s\n23:04:02 - INFO - FINISHED -> TRANSIENT (total steps: 204, successful: 174, runtime: 81.55 ms)\n",
+      "stderr": null,
+      "figures": [
+        "spectrum_analysis_0.svg",
+        "spectrum_analysis_1.svg"
+      ]
+    },
+    "17": {
+      "stdout": null,
+      "stderr": null,
+      "figures": [
+        "spectrum_analysis_2.svg"
+      ]
+    }
+  },
+  "executedAt": "2026-12-08T23:04:03.159827+00:00",
+  "duration": 3991,
+  "success": true
+}

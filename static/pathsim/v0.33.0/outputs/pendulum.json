@@ -1,0 +1,26 @@
+{
+  "cells": {
+    "10": {
+      "stdout": "23:03:57 - INFO - LOGGING (log: True)\n23:03:57 - INFO - BLOCKS (total: 5, dynamic: 2, static: 3, eventful: 0)\n23:03:57 - INFO - GRAPH (nodes: 5, edges: 6, alg. depth: 3, loop depth: 0, runtime: 0.076ms)\n",
+      "stderr": null,
+      "figures": []
+    },
+    "12": {
+      "stdout": "23:03:57 - INFO - STARTING -> TRANSIENT (Duration: 15.00s)\n23:03:57 - INFO - --------------------   1% | 0.0s<0.2s | 1355.1 it/s\n23:03:57 - INFO - ####----------------  20% | 0.0s<0.0s | 3298.8 it/s\n23:03:57 - INFO - ########------------  40% | 0.0s<0.0s | 3287.9 it/s\n23:03:57 - INFO - ############--------  60% | 0.0s<0.0s | 4125.8 it/s\n23:03:57 - INFO - ################----  80% | 0.1s<0.0s | 4031.8 it/s\n23:03:57 - INFO - #################### 100% | 0.1s<--:-- | 3300.0 it/s\n23:03:57 - INFO - FINISHED -> TRANSIENT (total steps: 207, successful: 174, runtime: 67.14 ms)\n",
+      "stderr": null,
+      "figures": [
+        "pendulum_0.svg"
+      ]
+    },
+    "14": {
+      "stdout": null,
+      "stderr": null,
+      "figures": [
+        "pendulum_1.svg"
+      ]
+    }
+  },
+  "executedAt": "2026-12-08T23:03:57.919309+00:00",
+  "duration": 3744,
+  "success": true
+}
