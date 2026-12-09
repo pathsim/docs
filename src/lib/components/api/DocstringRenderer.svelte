@@ -8,6 +8,7 @@
 	import { processCrossRefs, lookupRef, crossrefIndexStore } from '$lib/utils/crossref';
 	import { searchTarget } from '$lib/stores/searchNavigation';
 	import { createCopyButton } from '$lib/utils/copyButton';
+	import { formatParameterLists } from '$lib/utils/docstringHtml';
 
 	interface Props {
 		html: string;
@@ -107,20 +108,20 @@
 		}
 	}
 
-	// Create a type span with cross-reference links for class names
-	function createTypeWithRefs(typeText: string): HTMLElement {
-		const span = document.createElement('span');
-		span.className = 'type-ref';
+	// Link the class names in the parameter types to their API pages
+	function linkParameterTypes() {
+		if (!container) return;
 
-		// Split by type syntax characters while preserving them
-		const tokens = typeText.split(/(\[|\]|,\s*|\s*\|\s*)/);
+		for (const typeEl of container.querySelectorAll<HTMLElement>('.param-type')) {
+			// Split by type syntax characters while preserving them
+			const tokens = (typeEl.textContent || '').split(/(\[|\]|,\s*|\s*\|\s*)/);
+			typeEl.replaceChildren();
 
-		for (const token of tokens) {
-			if (!token) continue;
+			for (const token of tokens) {
+				if (!token) continue;
 
-			// Check if this token looks like a class name (PascalCase)
-			if (/^[A-Z][a-zA-Z0-9_]*$/.test(token)) {
-				const target = lookupRef(token);
+				// Check if this token looks like a class name (PascalCase)
+				const target = /^[A-Z][a-zA-Z0-9_]*$/.test(token) ? lookupRef(token) : undefined;
 				if (target) {
 					const link = document.createElement('a');
 					const fullPath = `${base}/${target.path}`;
@@ -136,103 +137,11 @@
 						});
 						goto(fullPath);
 					});
-					span.appendChild(link);
+					typeEl.appendChild(link);
 				} else {
-					span.appendChild(document.createTextNode(token));
+					typeEl.appendChild(document.createTextNode(token));
 				}
-			} else {
-				span.appendChild(document.createTextNode(token));
 			}
-		}
-
-		return span;
-	}
-
-	// Transform definition lists to tables
-	function transformDefinitionListsToTables() {
-		if (!container) return;
-
-		const dlElements = container.querySelectorAll('dl.docutils');
-
-		for (const dl of dlElements) {
-			// Skip if already transformed
-			if (dl.classList.contains('table-transformed')) continue;
-
-			// Create wrapper for panel styling
-			const wrapper = document.createElement('div');
-			wrapper.className = 'param-table-wrapper';
-
-			const table = document.createElement('table');
-			table.className = 'param-table';
-
-			// Add header row
-			const thead = document.createElement('thead');
-			const headerRow = document.createElement('tr');
-			['Name', 'Type', 'Description'].forEach(text => {
-				const th = document.createElement('th');
-				th.textContent = text;
-				headerRow.appendChild(th);
-			});
-			thead.appendChild(headerRow);
-			table.appendChild(thead);
-
-			const tbody = document.createElement('tbody');
-
-			// Get all dt/dd pairs
-			const dts = dl.querySelectorAll(':scope > dt');
-
-			for (const dt of dts) {
-				const row = document.createElement('tr');
-
-				// Extract name (text before classifier-delimiter)
-				const nameCell = document.createElement('td');
-				nameCell.className = 'param-name';
-				const nameCode = document.createElement('code');
-
-				// Get the name - it's the first text node or text before classifier-delimiter
-				let name = '';
-				for (const node of dt.childNodes) {
-					if (node.nodeType === Node.TEXT_NODE) {
-						name = node.textContent?.trim() || '';
-						if (name) break;
-					} else if (node.nodeType === Node.ELEMENT_NODE) {
-						const el = node as Element;
-						if (el.classList.contains('classifier-delimiter')) break;
-						name = el.textContent?.trim() || '';
-						if (name) break;
-					}
-				}
-				nameCode.textContent = name;
-				nameCell.appendChild(nameCode);
-				row.appendChild(nameCell);
-
-				// Extract type from classifier span and add cross-references
-				const typeCell = document.createElement('td');
-				typeCell.className = 'param-type';
-				const classifier = dt.querySelector('.classifier');
-				if (classifier) {
-					const typeText = classifier.textContent || '';
-					typeCell.appendChild(createTypeWithRefs(typeText));
-				}
-				row.appendChild(typeCell);
-
-				// Get description from following dd
-				const descCell = document.createElement('td');
-				descCell.className = 'param-desc';
-				const dd = dt.nextElementSibling;
-				if (dd && dd.tagName === 'DD') {
-					descCell.innerHTML = dd.innerHTML;
-				}
-				row.appendChild(descCell);
-
-				tbody.appendChild(row);
-			}
-
-			table.appendChild(tbody);
-			wrapper.appendChild(table);
-
-			// Replace dl with wrapped table
-			dl.parentNode?.replaceChild(wrapper, dl);
 		}
 	}
 
@@ -386,7 +295,9 @@
 		if (currentHtml && container && !hasRendered) {
 			hasRendered = true;
 			tick().then(() => {
-				transformDefinitionListsToTables();
+				if (!container) return;
+				formatParameterLists(container);
+				linkParameterTypes();
 				renderMath();
 				renderCodeBlocks();
 			});
@@ -468,132 +379,49 @@
 
 	/* Code block styles are in app.css */
 
-	/* Parameter/Attribute tables - panel style */
-	.docstring-content :global(.param-table-wrapper) {
-		margin: var(--space-md) 0;
-		overflow-x: auto;
+	/* Parameter lists (definition lists restructured by formatParameterLists):
+	   the name and the type on one line, the description below it */
+	.docstring-content :global(.param-list) {
+		margin: 0 0 var(--space-md) 0;
 	}
 
-	.docstring-content :global(.param-table) {
-		width: 100%;
-		border-collapse: separate;
-		border-spacing: 0;
+	.docstring-content :global(.param-list dt) {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: baseline;
+		column-gap: var(--space-sm);
+		margin-top: var(--space-md);
+		font-family: var(--font-mono);
 		font-size: var(--font-base);
-		table-layout: auto;
 	}
 
-	/* Header styled like panel-header */
-	.docstring-content :global(.param-table thead th) {
-		padding: var(--space-xs) var(--space-md);
-		background: var(--surface-raised);
-		font-size: var(--font-base);
-		font-weight: 600;
+	.docstring-content :global(.param-list dt:first-child) {
+		margin-top: 0;
+	}
+
+	.docstring-content :global(.param-name) {
+		font-weight: 500;
+		color: var(--accent);
+		overflow-wrap: anywhere;
+	}
+
+	.docstring-content :global(.param-type) {
 		color: var(--text-muted);
-		text-transform: uppercase;
-		letter-spacing: 0.5px;
-		text-align: left;
-		border: 1px solid var(--border);
-		border-right: none;
-	}
-
-	.docstring-content :global(.param-table thead th:last-child) {
-		border-right: 1px solid var(--border);
-		border-top-right-radius: var(--radius-lg);
-	}
-
-	.docstring-content :global(.param-table thead th:first-child) {
-		border-top-left-radius: var(--radius-lg);
-	}
-
-	.docstring-content :global(.param-table td) {
-		padding: var(--space-xs) var(--space-md);
-		background: var(--surface);
-		vertical-align: top;
-		border-left: 1px solid var(--border);
-		border-bottom: 1px solid var(--border);
-	}
-
-	.docstring-content :global(.param-table td:last-child) {
-		border-right: 1px solid var(--border);
-	}
-
-	/* Rounded corners on last row */
-	.docstring-content :global(.param-table tbody tr:last-child td:first-child) {
-		border-bottom-left-radius: var(--radius-lg);
-	}
-
-	.docstring-content :global(.param-table tbody tr:last-child td:last-child) {
-		border-bottom-right-radius: var(--radius-lg);
-	}
-
-	.docstring-content :global(.param-table .param-name) {
 		white-space: nowrap;
 	}
 
-	.docstring-content :global(.param-table .param-name code) {
-		font-family: var(--font-mono);
-		font-size: var(--font-base);
-		font-weight: 500;
-		color: var(--accent);
-		background: none;
-		border: none;
-		padding: 0;
-	}
-
-	.docstring-content :global(.param-table .param-type) {
-		word-break: break-word;
-	}
-
-	.docstring-content :global(.param-table .param-type code) {
-		font-family: var(--font-mono);
-		font-size: var(--font-base);
-		color: var(--text-muted);
-		background: none;
-		border: none;
-		padding: 0;
-		word-break: break-word;
-	}
-
-	/* Type references in parameter tables */
-	.docstring-content :global(.param-table .type-ref) {
-		font-family: var(--font-mono);
-		font-size: var(--font-base);
-		color: var(--text-muted);
-		word-break: break-word;
-	}
-
-	.docstring-content :global(.param-table .type-link) {
+	.docstring-content :global(.param-type .type-link) {
 		color: var(--accent);
 		font-weight: 500;
 		text-decoration: none;
 	}
 
-	.docstring-content :global(.param-table .type-link:hover) {
+	.docstring-content :global(.param-type .type-link:hover) {
 		text-decoration: underline;
 	}
 
-	.docstring-content :global(.param-table .param-desc) {
-		color: var(--text-muted);
-		line-height: 1.5;
-	}
-
-	/* Generic dl fallback */
-	.docstring-content :global(dl:not(.docutils)) {
-		margin: var(--space-md) 0;
-	}
-
-	.docstring-content :global(dl:not(.docutils) dt) {
-		font-family: var(--font-mono);
-		font-size: var(--font-base);
-		color: var(--accent);
-		margin-top: var(--space-sm);
-		font-weight: 500;
-	}
-
-	.docstring-content :global(dl:not(.docutils) dd) {
-		margin-left: var(--space-lg);
-		color: var(--text-muted);
-		margin-top: var(--space-xs);
+	.docstring-content :global(.param-list dd) {
+		margin: var(--space-xs) 0 0 var(--space-lg);
 	}
 
 	/* Lists */
@@ -645,45 +473,6 @@
 		margin: 0 0 var(--space-sm) 0;
 		padding: 0;
 		border: none;
-	}
-
-	/* NumPy-style section headers converted to <p><strong> - separator ABOVE, extends to panel edges */
-	.docstring-content :global(p:has(> strong:only-child)) {
-		position: relative;
-		font-family: var(--font-ui);
-		font-size: var(--font-base);
-		font-weight: 600;
-		color: var(--text-muted);
-		text-transform: uppercase;
-		letter-spacing: 0.5px;
-		margin-top: var(--space-lg);
-		margin-bottom: var(--space-sm);
-		padding-top: var(--space-lg);
-	}
-
-	.docstring-content :global(p:has(> strong:only-child)::before) {
-		content: '';
-		position: absolute;
-		top: 0;
-		left: calc(-1 * var(--space-lg));
-		width: calc(100% + 2 * var(--space-lg));
-		height: 1px;
-		background: var(--border);
-	}
-
-	.docstring-content :global(p:first-child:has(> strong:only-child)) {
-		margin-top: 0;
-		padding-top: 0;
-	}
-
-	.docstring-content :global(p:first-child:has(> strong:only-child)::before) {
-		display: none;
-	}
-
-	/* Ensure strong inside header paragraphs inherits style */
-	.docstring-content :global(p:has(> strong:only-child) > strong) {
-		font-weight: inherit;
-		color: inherit;
 	}
 
 	.docstring-content :global(strong) {

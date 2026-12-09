@@ -13,13 +13,8 @@ try:
 except ImportError:
     raise ImportError("griffe not installed. Run: pip install griffe")
 
-try:
-    from docutils.core import publish_parts
-    HAS_DOCUTILS = True
-except ImportError:
-    HAS_DOCUTILS = False
-
 from .config import SKIP_PATTERNS
+from .docstring_html import rst_to_html
 
 
 def extract_api(
@@ -467,77 +462,14 @@ def _extract_param_description(docstring: str, param_name: str) -> str:
 
 
 def _rst_to_html(rst_text: str, collector: Any = None, source_file: Path | None = None) -> str:
-    """Convert RST docstring to HTML.
+    """Convert an RST docstring to HTML with the rst_to_html shared with PathView.
 
     When a FigureCollector is supplied, ``.. tikz::`` blocks are rendered to SVG
     before parsing and ``<img>`` references are resolved/optimized afterwards.
     """
     if not rst_text:
         return ""
-
-    if not HAS_DOCUTILS:
-        return _markdown_fallback(rst_text)
-
-    try:
-        processed = _preprocess_numpy_docstring(rst_text)
-        processed = _preprocess_rst_roles(processed)
-        if collector is not None:
-            processed = collector.preprocess_rst(processed, source_file)
-
-        parts = publish_parts(
-            processed,
-            writer_name="html",
-            settings_overrides={
-                "report_level": 5,
-                "halt_level": 5,
-                "initial_header_level": 4,
-                "math_output": "LaTeX",
-                "syntax_highlight": "short",
-            }
-        )
-        body = parts["body"]
-        if collector is not None:
-            body = collector.process_html(body, source_file)
-        return body
-    except Exception:
-        return _markdown_fallback(rst_text)
-
-
-def _preprocess_rst_roles(text: str) -> str:
-    """Convert Sphinx-specific RST roles to standard RST links."""
-    # :doi:`...` -> hyperlink to https://doi.org/...
-    text = re.sub(r':doi:`([^`]+)`', r'`doi:\1 <https://doi.org/\1>`_', text)
-    return text
-
-
-def _preprocess_numpy_docstring(docstring: str) -> str:
-    """Convert NumPy-style docstring sections to RST."""
-    sections = [
-        "Parameters", "Returns", "Yields", "Raises", "Warns",
-        "Attributes", "Methods", "See Also", "Notes", "References",
-        "Examples", "Other Parameters"
-    ]
-
-    result = docstring
-    for section in sections:
-        pattern = rf'^({section})\s*\n-+\s*\n'
-        replacement = rf'**{section}**\n\n'
-        result = re.sub(pattern, replacement, result, flags=re.MULTILINE)
-
-    return result
-
-
-def _markdown_fallback(text: str) -> str:
-    """Basic markdown-style conversion as fallback."""
-    if not text:
-        return ""
-
-    text = text.replace("&", "&amp;").replace("<", "&lt;").replace(">", "&gt;")
-    text = re.sub(r'```(\w*)\n(.*?)\n```', r'<pre><code class="language-\1">\2</code></pre>', text, flags=re.DOTALL)
-    text = re.sub(r'``(.*?)``', r'<code>\1</code>', text)
-    text = re.sub(r'`(.*?)`', r'<code>\1</code>', text)
-
-    paragraphs = text.split('\n\n')
-    text = '\n'.join(f'<p>{p.strip()}</p>' for p in paragraphs if p.strip())
-
-    return text
+    if collector is None:
+        return rst_to_html(rst_text)
+    html = rst_to_html(collector.preprocess_rst(rst_text, source_file))
+    return collector.process_html(html, source_file)
