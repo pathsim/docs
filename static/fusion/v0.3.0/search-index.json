@@ -1,0 +1,4060 @@
+[
+  {
+    "type": "module",
+    "name": "pathsim_fusion",
+    "description": "PathSim-Fusion: Fusion fuel cycle and balance-of-plant blocks for PathSim",
+    "path": "fusion/v0.3.0/api#pathsim_fusion",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "class",
+    "name": "PulsedPowerSource",
+    "description": "Thermal power of a pulsed fusion plant, with ramps between pulse and dwell.",
+    "path": "fusion/v0.3.0/api#PulsedPowerSource",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#PulsedPowerSource.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "PulsedPowerSource"
+  },
+  {
+    "type": "method",
+    "name": "_state",
+    "description": "Plasma state at time 't', 1 in the burn and 0 in the dwell.",
+    "path": "fusion/v0.3.0/api#PulsedPowerSource._state",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "PulsedPowerSource"
+  },
+  {
+    "type": "method",
+    "name": "update",
+    "description": "Evaluate the power and plasma state at time 't'.",
+    "path": "fusion/v0.3.0/api#PulsedPowerSource.update",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "PulsedPowerSource"
+  },
+  {
+    "type": "class",
+    "name": "ShaftGenerator",
+    "description": "Turbine-generator shaft whose speed follows the swing equation.",
+    "path": "fusion/v0.3.0/api#ShaftGenerator",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#ShaftGenerator.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "ShaftGenerator"
+  },
+  {
+    "type": "class",
+    "name": "TurbineGovernor",
+    "description": "Steam turbine governor with droop, valve lag and reheat (TGOV1).",
+    "path": "fusion/v0.3.0/api#TurbineGovernor",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#TurbineGovernor.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "TurbineGovernor"
+  },
+  {
+    "type": "class",
+    "name": "GLC",
+    "description": "Counter-current bubble column gas-liquid contactor, old name of GasLiquidContactor.",
+    "path": "fusion/v0.3.0/api#GLC",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "class",
+    "name": "AirDetritiationRoom",
+    "description": "Room air with HT to HTO conversion, wall soaking and a detritiation clean-up.",
+    "path": "fusion/v0.3.0/api#AirDetritiationRoom",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#AirDetritiationRoom.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "AirDetritiationRoom"
+  },
+  {
+    "type": "class",
+    "name": "AirDetritiationSystem",
+    "description": "Air detritiation system as a residence time model (lowest fidelity).",
+    "path": "fusion/v0.3.0/api#AirDetritiationSystem",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#AirDetritiationSystem.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "AirDetritiationSystem"
+  },
+  {
+    "type": "class",
+    "name": "BatchCryopump",
+    "description": "Batch cryopumps: staggered pumps that alternately pump and regenerate.",
+    "path": "fusion/v0.3.0/api#BatchCryopump",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#BatchCryopump.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "BatchCryopump"
+  },
+  {
+    "type": "method",
+    "name": "reset",
+    "description": "Reset the block and return the pumps to their phases at t = 0.",
+    "path": "fusion/v0.3.0/api#BatchCryopump.reset",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "BatchCryopump"
+  },
+  {
+    "type": "class",
+    "name": "BreedingBlanket",
+    "description": "Breeding blanket as a residence time model (lowest fidelity).",
+    "path": "fusion/v0.3.0/api#BreedingBlanket",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#BreedingBlanket.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "BreedingBlanket"
+  },
+  {
+    "type": "class",
+    "name": "BubbleColumnExtractor",
+    "description": "Bubble column: purge gas bubbled through the breeder, closed-form efficiency.",
+    "path": "fusion/v0.3.0/api#BubbleColumnExtractor",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#BubbleColumnExtractor.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "BubbleColumnExtractor"
+  },
+  {
+    "type": "class",
+    "name": "BubbleColumnStaged",
+    "description": "Bubble column in stages, with the back-pressure of tritium in the purge gas.",
+    "path": "fusion/v0.3.0/api#BubbleColumnStaged",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#BubbleColumnStaged.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "BubbleColumnStaged"
+  },
+  {
+    "type": "class",
+    "name": "Bubbler4",
+    "description": "Tritium bubbling system with sequential vial collection stages.",
+    "path": "fusion/v0.3.0/api#Bubbler4",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#Bubbler4.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "Bubbler4"
+  },
+  {
+    "type": "method",
+    "name": "_create_reset_event_vial",
+    "description": "Define event action function and return a `ScheduleList` event",
+    "path": "fusion/v0.3.0/api#Bubbler4._create_reset_event_vial",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "Bubbler4"
+  },
+  {
+    "type": "method",
+    "name": "_create_reset_events",
+    "description": "Create reset events for all vials based on the replacement times.",
+    "path": "fusion/v0.3.0/api#Bubbler4._create_reset_events",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "Bubbler4"
+  },
+  {
+    "type": "class",
+    "name": "BypassCoolantPurification",
+    "description": "Coolant purification on a bypass: a fraction of the coolant flow is cleaned.",
+    "path": "fusion/v0.3.0/api#BypassCoolantPurification",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#BypassCoolantPurification.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "BypassCoolantPurification"
+  },
+  {
+    "type": "class",
+    "name": "ChamberPumpingVolume",
+    "description": "Chamber pumping volume: well-mixed gas pumped out through several ports.",
+    "path": "fusion/v0.3.0/api#ChamberPumpingVolume",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#ChamberPumpingVolume.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "ChamberPumpingVolume"
+  },
+  {
+    "type": "class",
+    "name": "CoolantPurification",
+    "description": "Coolant purification system as a residence time model (lowest fidelity).",
+    "path": "fusion/v0.3.0/api#CoolantPurification",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#CoolantPurification.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "CoolantPurification"
+  },
+  {
+    "type": "class",
+    "name": "CoreParticleBalance",
+    "description": "Core particle balance: fuel, helium ash and impurities in the burning plasma.",
+    "path": "fusion/v0.3.0/api#CoreParticleBalance",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#CoreParticleBalance.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "CoreParticleBalance"
+  },
+  {
+    "type": "method",
+    "name": "_burn",
+    "description": "Fusion reaction rate for the core content of H, D, T, He and Z [mol/s].",
+    "path": "fusion/v0.3.0/api#CoreParticleBalance._burn",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "CoreParticleBalance"
+  },
+  {
+    "type": "class",
+    "name": "CryogenicDistillationColumn",
+    "description": "Cryogenic distillation column with equilibrium stages and constant volatilities.",
+    "path": "fusion/v0.3.0/api#CryogenicDistillationColumn",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#CryogenicDistillationColumn.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "CryogenicDistillationColumn"
+  },
+  {
+    "type": "method",
+    "name": "_flows",
+    "description": "Liquid in and out, vapour in and out of each stage [mol/s].",
+    "path": "fusion/v0.3.0/api#CryogenicDistillationColumn._flows",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "CryogenicDistillationColumn"
+  },
+  {
+    "type": "method",
+    "name": "_vapour",
+    "description": "Vapour fractions in equilibrium with the liquid fractions [-].",
+    "path": "fusion/v0.3.0/api#CryogenicDistillationColumn._vapour",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "CryogenicDistillationColumn"
+  },
+  {
+    "type": "method",
+    "name": "_vapour_derivative",
+    "description": "Derivative dy_i/dx_k on each stage, shape (3, 3, n) [-].",
+    "path": "fusion/v0.3.0/api#CryogenicDistillationColumn._vapour_derivative",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "CryogenicDistillationColumn"
+  },
+  {
+    "type": "class",
+    "name": "CryogenicDistillationShortcut",
+    "description": "Cryogenic distillation column as one hold-up with a Fenske top/bottom split.",
+    "path": "fusion/v0.3.0/api#CryogenicDistillationShortcut",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#CryogenicDistillationShortcut.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "CryogenicDistillationShortcut"
+  },
+  {
+    "type": "method",
+    "name": "split",
+    "description": "Top and bottom light-key fractions for a hold-up fraction ``x_mean``.",
+    "path": "fusion/v0.3.0/api#CryogenicDistillationShortcut.split",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "CryogenicDistillationShortcut"
+  },
+  {
+    "type": "method",
+    "name": "_products",
+    "description": "Top and bottom flows of each species for the hold-ups [mol/s].",
+    "path": "fusion/v0.3.0/api#CryogenicDistillationShortcut._products",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "CryogenicDistillationShortcut"
+  },
+  {
+    "type": "class",
+    "name": "DetritiationSystem",
+    "description": "Detritiation system as a residence time model (lowest fidelity).",
+    "path": "fusion/v0.3.0/api#DetritiationSystem",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#DetritiationSystem.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "DetritiationSystem"
+  },
+  {
+    "type": "class",
+    "name": "DirectInternalRecycling",
+    "description": "Direct internal recycling as a residence time model (lowest fidelity).",
+    "path": "fusion/v0.3.0/api#DirectInternalRecycling",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#DirectInternalRecycling.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "DirectInternalRecycling"
+  },
+  {
+    "type": "class",
+    "name": "DirectRecyclingSplit",
+    "description": "Direct recycling: a fixed share of the hydrogen isotopes is permeated, with a cut-off.",
+    "path": "fusion/v0.3.0/api#DirectRecyclingSplit",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#DirectRecyclingSplit.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "DirectRecyclingSplit"
+  },
+  {
+    "type": "class",
+    "name": "DoubleWallPermeation",
+    "description": "Double-wall heat exchanger: tritium permeating into a swept gas gap.",
+    "path": "fusion/v0.3.0/api#DoubleWallPermeation",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#DoubleWallPermeation.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "DoubleWallPermeation"
+  },
+  {
+    "type": "method",
+    "name": "_inner_flux",
+    "description": "Flux into the gap [mol/m2/s] and its derivatives wrt c [m/s] and p [mol/m2/s/Pa].",
+    "path": "fusion/v0.3.0/api#DoubleWallPermeation._inner_flux",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "DoubleWallPermeation"
+  },
+  {
+    "type": "method",
+    "name": "_outer_flux",
+    "description": "Flux through the outer wall [mol/m2/s] and its derivative [mol/m2/s/Pa].",
+    "path": "fusion/v0.3.0/api#DoubleWallPermeation._outer_flux",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "DoubleWallPermeation"
+  },
+  {
+    "type": "class",
+    "name": "ExhaustDecontaminationChain",
+    "description": "Exhaust processing as a chain of decontamination steps in series.",
+    "path": "fusion/v0.3.0/api#ExhaustDecontaminationChain",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#ExhaustDecontaminationChain.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "ExhaustDecontaminationChain"
+  },
+  {
+    "type": "class",
+    "name": "FuelBufferVessel",
+    "description": "Fuel buffer vessel: blends recycled fuel and holds its pressure and D/T ratio.",
+    "path": "fusion/v0.3.0/api#FuelBufferVessel",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#FuelBufferVessel.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "FuelBufferVessel"
+  },
+  {
+    "type": "method",
+    "name": "reset",
+    "description": "Reset the block and set the controller modes from the initial pressure.",
+    "path": "fusion/v0.3.0/api#FuelBufferVessel.reset",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "FuelBufferVessel"
+  },
+  {
+    "type": "method",
+    "name": "_set_initial_modes",
+    "description": "Make-up on below the low pressure, discharge on above the maximum.",
+    "path": "fusion/v0.3.0/api#FuelBufferVessel._set_initial_modes",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "FuelBufferVessel"
+  },
+  {
+    "type": "method",
+    "name": "_pressure",
+    "description": "Vessel pressure from the amounts of each species [Pa].",
+    "path": "fusion/v0.3.0/api#FuelBufferVessel._pressure",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "FuelBufferVessel"
+  },
+  {
+    "type": "method",
+    "name": "_fractions",
+    "description": "Atom fraction of each species in the vessel [-].",
+    "path": "fusion/v0.3.0/api#FuelBufferVessel._fractions",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "FuelBufferVessel"
+  },
+  {
+    "type": "method",
+    "name": "_makeup",
+    "description": "Make-up flows of D and T atoms [mol/s].",
+    "path": "fusion/v0.3.0/api#FuelBufferVessel._makeup",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "FuelBufferVessel"
+  },
+  {
+    "type": "class",
+    "name": "FuelCycleComponent",
+    "description": "Fuel cycle component as a residence time model.",
+    "path": "fusion/v0.3.0/api#FuelCycleComponent",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#FuelCycleComponent.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "FuelCycleComponent"
+  },
+  {
+    "type": "method",
+    "name": "_outlet_fractions",
+    "description": "Fractions of the outflow that go to each outlet port, in port order.",
+    "path": "fusion/v0.3.0/api#FuelCycleComponent._outlet_fractions",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "FuelCycleComponent"
+  },
+  {
+    "type": "class",
+    "name": "FuellingSystem",
+    "description": "Fuelling system as a residence time model (lowest fidelity).",
+    "path": "fusion/v0.3.0/api#FuellingSystem",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#FuellingSystem.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "FuellingSystem"
+  },
+  {
+    "type": "class",
+    "name": "FusionChamberPump",
+    "description": "Fusion chamber vacuum pump with direct internal recycling (lowest fidelity).",
+    "path": "fusion/v0.3.0/api#FusionChamberPump",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#FusionChamberPump.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "FusionChamberPump"
+  },
+  {
+    "type": "method",
+    "name": "_outlet_fractions",
+    "description": "",
+    "path": "fusion/v0.3.0/api#FusionChamberPump._outlet_fractions",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "FusionChamberPump"
+  },
+  {
+    "type": "class",
+    "name": "GasDetritiationOxidiserDryer",
+    "description": "Gas detritiation by catalytic oxidation and adsorption on swapping dryer beds.",
+    "path": "fusion/v0.3.0/api#GasDetritiationOxidiserDryer",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#GasDetritiationOxidiserDryer.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "GasDetritiationOxidiserDryer"
+  },
+  {
+    "type": "method",
+    "name": "_hto_to_dryer",
+    "description": "Tritium reaching the dryer as HTO, after the catalyst [mol/s].",
+    "path": "fusion/v0.3.0/api#GasDetritiationOxidiserDryer._hto_to_dryer",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "GasDetritiationOxidiserDryer"
+  },
+  {
+    "type": "class",
+    "name": "GasDetritiationSystem",
+    "description": "Gas detritiation system as a residence time model (lowest fidelity).",
+    "path": "fusion/v0.3.0/api#GasDetritiationSystem",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#GasDetritiationSystem.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "GasDetritiationSystem"
+  },
+  {
+    "type": "class",
+    "name": "GasDetritiationWetScrubber",
+    "description": "Gas detritiation by isotope exchange between humid gas and water in a column.",
+    "path": "fusion/v0.3.0/api#GasDetritiationWetScrubber",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#GasDetritiationWetScrubber.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "GasDetritiationWetScrubber"
+  },
+  {
+    "type": "class",
+    "name": "GasLiquidContactor",
+    "description": "Counter-current bubble column gas-liquid contactor for tritium extraction.",
+    "path": "fusion/v0.3.0/api#GasLiquidContactor",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#GasLiquidContactor.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "GasLiquidContactor"
+  },
+  {
+    "type": "method",
+    "name": "reset",
+    "description": "Reset the BVP warm-start and the dimensional results.",
+    "path": "fusion/v0.3.0/api#GasLiquidContactor.reset",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "GasLiquidContactor"
+  },
+  {
+    "type": "method",
+    "name": "_operating_point",
+    "description": "Parameters merged with the boundary data of the input `u`.",
+    "path": "fusion/v0.3.0/api#GasLiquidContactor._operating_point",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "GasLiquidContactor"
+  },
+  {
+    "type": "method",
+    "name": "_physics",
+    "description": "Physical properties and dimensionless groups for the input `u`.",
+    "path": "fusion/v0.3.0/api#GasLiquidContactor._physics",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "GasLiquidContactor"
+  },
+  {
+    "type": "method",
+    "name": "_ode",
+    "description": "Malara right-hand side, with dimensionless groups derived from `u`.",
+    "path": "fusion/v0.3.0/api#GasLiquidContactor._ode",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "GasLiquidContactor"
+  },
+  {
+    "type": "method",
+    "name": "_bc",
+    "description": "Malara boundary conditions, with groups derived from `u`.",
+    "path": "fusion/v0.3.0/api#GasLiquidContactor._bc",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "GasLiquidContactor"
+  },
+  {
+    "type": "method",
+    "name": "_validate_input",
+    "description": "Raise if the boundary data is outside its physical range.",
+    "path": "fusion/v0.3.0/api#GasLiquidContactor._validate_input",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "GasLiquidContactor"
+  },
+  {
+    "type": "method",
+    "name": "update",
+    "description": "Solve the BVP and expose the dimensional results at the output ports.",
+    "path": "fusion/v0.3.0/api#GasLiquidContactor.update",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "GasLiquidContactor"
+  },
+  {
+    "type": "method",
+    "name": "results",
+    "description": "Dimensional results of the most recent successful evaluation.",
+    "path": "fusion/v0.3.0/api#GasLiquidContactor.results",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "GasLiquidContactor"
+  },
+  {
+    "type": "class",
+    "name": "HeatExchangerPermeation",
+    "description": "Heat exchanger tritium holdup with a permeated fraction (lowest fidelity).",
+    "path": "fusion/v0.3.0/api#HeatExchangerPermeation",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#HeatExchangerPermeation.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "HeatExchangerPermeation"
+  },
+  {
+    "type": "method",
+    "name": "_outlet_fractions",
+    "description": "",
+    "path": "fusion/v0.3.0/api#HeatExchangerPermeation._outlet_fractions",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "HeatExchangerPermeation"
+  },
+  {
+    "type": "class",
+    "name": "HydrideBed",
+    "description": "Metal hydride storage bed: tritium held in the solid, delivered by heating the bed.",
+    "path": "fusion/v0.3.0/api#HydrideBed",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#HydrideBed.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "HydrideBed"
+  },
+  {
+    "type": "method",
+    "name": "plateau_pressure",
+    "description": "Plateau pressure of the hydride at the temperature ``T`` [Pa].",
+    "path": "fusion/v0.3.0/api#HydrideBed.plateau_pressure",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "HydrideBed"
+  },
+  {
+    "type": "method",
+    "name": "bed_pressure",
+    "description": "Equilibrium pressure over the bed, falling below the plateau end [Pa].",
+    "path": "fusion/v0.3.0/api#HydrideBed.bed_pressure",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "HydrideBed"
+  },
+  {
+    "type": "method",
+    "name": "_outflow",
+    "description": "Flow delivered through the outlet [mol/s].",
+    "path": "fusion/v0.3.0/api#HydrideBed._outflow",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "HydrideBed"
+  },
+  {
+    "type": "method",
+    "name": "_outflow_gradient",
+    "description": "Derivatives of the delivered flow wrt inventory and temperature.",
+    "path": "fusion/v0.3.0/api#HydrideBed._outflow_gradient",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "HydrideBed"
+  },
+  {
+    "type": "class",
+    "name": "HydrideBedDeliveryLag",
+    "description": "Hydride bed delivery lag: the delivered flow follows the demand with a time constant.",
+    "path": "fusion/v0.3.0/api#HydrideBedDeliveryLag",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#HydrideBedDeliveryLag.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "HydrideBedDeliveryLag"
+  },
+  {
+    "type": "method",
+    "name": "_fraction",
+    "description": "Fraction of the lagged flow that the inventory can deliver [-].",
+    "path": "fusion/v0.3.0/api#HydrideBedDeliveryLag._fraction",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "HydrideBedDeliveryLag"
+  },
+  {
+    "type": "method",
+    "name": "_outflow",
+    "description": "Flow delivered by the bed [mol/s].",
+    "path": "fusion/v0.3.0/api#HydrideBedDeliveryLag._outflow",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "HydrideBedDeliveryLag"
+  },
+  {
+    "type": "class",
+    "name": "IonisationChamber",
+    "description": "Flow-through ionisation chamber for tritium detection.",
+    "path": "fusion/v0.3.0/api#IonisationChamber",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#IonisationChamber.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "IonisationChamber"
+  },
+  {
+    "type": "method",
+    "name": "_efficiency",
+    "description": "Detection efficiency at a given concentration.",
+    "path": "fusion/v0.3.0/api#IonisationChamber._efficiency",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "IonisationChamber"
+  },
+  {
+    "type": "method",
+    "name": "_eval",
+    "description": "",
+    "path": "fusion/v0.3.0/api#IonisationChamber._eval",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "IonisationChamber"
+  },
+  {
+    "type": "class",
+    "name": "IsotopeAdjustmentSystem",
+    "description": "Isotope adjustment system as a residence time model (lowest fidelity).",
+    "path": "fusion/v0.3.0/api#IsotopeAdjustmentSystem",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#IsotopeAdjustmentSystem.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "IsotopeAdjustmentSystem"
+  },
+  {
+    "type": "class",
+    "name": "IsotopeRebalancingUnit",
+    "description": "Isotope rebalancing unit: cycle-averaged TCAP columns that split light from heavy.",
+    "path": "fusion/v0.3.0/api#IsotopeRebalancingUnit",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#IsotopeRebalancingUnit.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "IsotopeRebalancingUnit"
+  },
+  {
+    "type": "method",
+    "name": "_rates",
+    "description": "Removal rate of each species, outflow plus decay [1/s].",
+    "path": "fusion/v0.3.0/api#IsotopeRebalancingUnit._rates",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "IsotopeRebalancingUnit"
+  },
+  {
+    "type": "class",
+    "name": "IsotopeSeparationSystem",
+    "description": "Isotope separation system as a residence time model with a waste fraction.",
+    "path": "fusion/v0.3.0/api#IsotopeSeparationSystem",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#IsotopeSeparationSystem.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "IsotopeSeparationSystem"
+  },
+  {
+    "type": "method",
+    "name": "_outlet_fractions",
+    "description": "",
+    "path": "fusion/v0.3.0/api#IsotopeSeparationSystem._outlet_fractions",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "IsotopeSeparationSystem"
+  },
+  {
+    "type": "class",
+    "name": "LiquidRingPumpCascade",
+    "description": "Liquid ring pump cascade: gas held in the ring line and transfer line.",
+    "path": "fusion/v0.3.0/api#LiquidRingPumpCascade",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#LiquidRingPumpCascade.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "LiquidRingPumpCascade"
+  },
+  {
+    "type": "method",
+    "name": "_pressure",
+    "description": "Ideal-gas pressure of the species ``amounts`` in ``volume`` [Pa].",
+    "path": "fusion/v0.3.0/api#LiquidRingPumpCascade._pressure",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "LiquidRingPumpCascade"
+  },
+  {
+    "type": "method",
+    "name": "_ring_flow",
+    "description": "Net flow of each species through the first stages [mol/s].",
+    "path": "fusion/v0.3.0/api#LiquidRingPumpCascade._ring_flow",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "LiquidRingPumpCascade"
+  },
+  {
+    "type": "method",
+    "name": "_ring_flow_jacobian",
+    "description": "Derivative of the first-stage flows with respect to ``ring`` [1/s].",
+    "path": "fusion/v0.3.0/api#LiquidRingPumpCascade._ring_flow_jacobian",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "LiquidRingPumpCascade"
+  },
+  {
+    "type": "class",
+    "name": "LiquidVacuumContactor",
+    "description": "Liquid vacuum contactor: a breeder film whose free surface faces vacuum.",
+    "path": "fusion/v0.3.0/api#LiquidVacuumContactor",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#LiquidVacuumContactor.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "LiquidVacuumContactor"
+  },
+  {
+    "type": "method",
+    "name": "_flux",
+    "description": "Flux into vacuum [mol/m2/s] and its derivative [m/s] at the concentrations.",
+    "path": "fusion/v0.3.0/api#LiquidVacuumContactor._flux",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "LiquidVacuumContactor"
+  },
+  {
+    "type": "class",
+    "name": "MetalFoilPump",
+    "description": "Metal foil pump: superpermeation of hydrogen isotopes into a pumped volume.",
+    "path": "fusion/v0.3.0/api#MetalFoilPump",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#MetalFoilPump.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "MetalFoilPump"
+  },
+  {
+    "type": "method",
+    "name": "_absorbed",
+    "description": "Atoms of each isotope absorbed upstream from the feed [mol/s].",
+    "path": "fusion/v0.3.0/api#MetalFoilPump._absorbed",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "MetalFoilPump"
+  },
+  {
+    "type": "class",
+    "name": "PalladiumSilverPermeator",
+    "description": "Pd-Ag permeator: hydrogen isotopes permeate from the exhaust into vacuum.",
+    "path": "fusion/v0.3.0/api#PalladiumSilverPermeator",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#PalladiumSilverPermeator.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "PalladiumSilverPermeator"
+  },
+  {
+    "type": "method",
+    "name": "_flows",
+    "description": "Permeation and outflow of each species in each node, in atoms [mol/s].",
+    "path": "fusion/v0.3.0/api#PalladiumSilverPermeator._flows",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "PalladiumSilverPermeator"
+  },
+  {
+    "type": "class",
+    "name": "PelletFuellingSplit",
+    "description": "Pellet fuelling: a freezing delay, then a split between plasma, vessel and pumps.",
+    "path": "fusion/v0.3.0/api#PelletFuellingSplit",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#PelletFuellingSplit.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "PelletFuellingSplit"
+  },
+  {
+    "type": "class",
+    "name": "PelletInjectionLine",
+    "description": "Pellet injection line: manifold, liquefier and extruder, with losses returned.",
+    "path": "fusion/v0.3.0/api#PelletInjectionLine",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#PelletInjectionLine.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "PelletInjectionLine"
+  },
+  {
+    "type": "method",
+    "name": "_rates",
+    "description": "Transfer rates out of the manifold, the liquefier and each cell [1/s].",
+    "path": "fusion/v0.3.0/api#PelletInjectionLine._rates",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "PelletInjectionLine"
+  },
+  {
+    "type": "method",
+    "name": "_returned_fraction",
+    "description": "Fraction of the extruded fuel returned to the manifold [-].",
+    "path": "fusion/v0.3.0/api#PelletInjectionLine._returned_fraction",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "PelletInjectionLine"
+  },
+  {
+    "type": "class",
+    "name": "PermeatorAgainstVacuum",
+    "description": "Permeator against vacuum: breeder flowing through tubes that tritium permeates.",
+    "path": "fusion/v0.3.0/api#PermeatorAgainstVacuum",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#PermeatorAgainstVacuum.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "PermeatorAgainstVacuum"
+  },
+  {
+    "type": "method",
+    "name": "_flux",
+    "description": "Flux into vacuum [mol/m2/s] and its derivative [m/s] at the concentrations.",
+    "path": "fusion/v0.3.0/api#PermeatorAgainstVacuum._flux",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "PermeatorAgainstVacuum"
+  },
+  {
+    "type": "class",
+    "name": "Plasma",
+    "description": "Plasma as a residence time model (lowest fidelity).",
+    "path": "fusion/v0.3.0/api#Plasma",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#Plasma.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "Plasma"
+  },
+  {
+    "type": "class",
+    "name": "PlasmaBurnRelations",
+    "description": "Plasma burn relations: injected tritium split into burn, exhaust and implantation.",
+    "path": "fusion/v0.3.0/api#PlasmaBurnRelations",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#PlasmaBurnRelations.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "PlasmaBurnRelations"
+  },
+  {
+    "type": "class",
+    "name": "PlasmaFacingComponent",
+    "description": "Plasma facing component as a residence time model (lowest fidelity).",
+    "path": "fusion/v0.3.0/api#PlasmaFacingComponent",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#PlasmaFacingComponent.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "PlasmaFacingComponent"
+  },
+  {
+    "type": "class",
+    "name": "PlasmaFacingDelayLag",
+    "description": "Plasma facing component with a dead time and a first-order lag.",
+    "path": "fusion/v0.3.0/api#PlasmaFacingDelayLag",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#PlasmaFacingDelayLag.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "PlasmaFacingDelayLag"
+  },
+  {
+    "type": "class",
+    "name": "PlasmaFacingImplantation",
+    "description": "Plasma facing wall at steady state: implanted tritium recycled or permeated.",
+    "path": "fusion/v0.3.0/api#PlasmaFacingImplantation",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#PlasmaFacingImplantation.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "PlasmaFacingImplantation"
+  },
+  {
+    "type": "method",
+    "name": "recombination_coefficient",
+    "description": "Recombination coefficient at a surface temperature, Eq. 26 [m4/mol/s].",
+    "path": "fusion/v0.3.0/api#PlasmaFacingImplantation.recombination_coefficient",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "PlasmaFacingImplantation"
+  },
+  {
+    "type": "method",
+    "name": "_parameters",
+    "description": "Flux phi, W, alpha, gamma and the exponents x0/delta, x0/x_s at an inflow.",
+    "path": "fusion/v0.3.0/api#PlasmaFacingImplantation._parameters",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "PlasmaFacingImplantation"
+  },
+  {
+    "type": "method",
+    "name": "permeated_fraction",
+    "description": "Fraction of the implanted tritium that permeates, Eq. 31 [-].",
+    "path": "fusion/v0.3.0/api#PlasmaFacingImplantation.permeated_fraction",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "PlasmaFacingImplantation"
+  },
+  {
+    "type": "method",
+    "name": "mean_concentration",
+    "description": "Hydrogen concentration averaged over the wall, from Eq. 32 [mol/m3].",
+    "path": "fusion/v0.3.0/api#PlasmaFacingImplantation.mean_concentration",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "PlasmaFacingImplantation"
+  },
+  {
+    "type": "class",
+    "name": "PlasmaFacingTrapping",
+    "description": "Plasma facing component with mobile tritium and tritium held in traps.",
+    "path": "fusion/v0.3.0/api#PlasmaFacingTrapping",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#PlasmaFacingTrapping.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "PlasmaFacingTrapping"
+  },
+  {
+    "type": "class",
+    "name": "RegenerativeSorptionBed",
+    "description": "Coolant purification by staggered sorption beds that adsorb, then regenerate.",
+    "path": "fusion/v0.3.0/api#RegenerativeSorptionBed",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#RegenerativeSorptionBed.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "RegenerativeSorptionBed"
+  },
+  {
+    "type": "method",
+    "name": "_phases_at_start",
+    "description": "Phase of each bed at t = 0, True when adsorbing.",
+    "path": "fusion/v0.3.0/api#RegenerativeSorptionBed._phases_at_start",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "RegenerativeSorptionBed"
+  },
+  {
+    "type": "method",
+    "name": "_switch",
+    "description": "Event action that sets the phase of one bed.",
+    "path": "fusion/v0.3.0/api#RegenerativeSorptionBed._switch",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "RegenerativeSorptionBed"
+  },
+  {
+    "type": "method",
+    "name": "_system_matrix",
+    "description": "Matrix of the coolant and bed balances for the current phases.",
+    "path": "fusion/v0.3.0/api#RegenerativeSorptionBed._system_matrix",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "RegenerativeSorptionBed"
+  },
+  {
+    "type": "method",
+    "name": "reset",
+    "description": "Reset the state and set the beds back to their phases at t = 0.",
+    "path": "fusion/v0.3.0/api#RegenerativeSorptionBed.reset",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "RegenerativeSorptionBed"
+  },
+  {
+    "type": "class",
+    "name": "SecondaryPump",
+    "description": "Secondary vacuum pump as a residence time model (lowest fidelity).",
+    "path": "fusion/v0.3.0/api#SecondaryPump",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#SecondaryPump.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "SecondaryPump"
+  },
+  {
+    "type": "class",
+    "name": "Stack",
+    "description": "Stack that accumulates the tritium released to the environment.",
+    "path": "fusion/v0.3.0/api#Stack",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#Stack.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "Stack"
+  },
+  {
+    "type": "method",
+    "name": "_outlet_fractions",
+    "description": "",
+    "path": "fusion/v0.3.0/api#Stack._outlet_fractions",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "Stack"
+  },
+  {
+    "type": "class",
+    "name": "StackPlumeDose",
+    "description": "Dose rate downwind of the stack from a sector-averaged Gaussian plume.",
+    "path": "fusion/v0.3.0/api#StackPlumeDose",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#StackPlumeDose.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "StackPlumeDose"
+  },
+  {
+    "type": "class",
+    "name": "StackReleaseDose",
+    "description": "Stack that counts the tritium released as HT and HTO and the dose it gives.",
+    "path": "fusion/v0.3.0/api#StackReleaseDose",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#StackReleaseDose.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "StackReleaseDose"
+  },
+  {
+    "type": "method",
+    "name": "_reset_period",
+    "description": "Set the release of the current accounting period to zero.",
+    "path": "fusion/v0.3.0/api#StackReleaseDose._reset_period",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "StackReleaseDose"
+  },
+  {
+    "type": "class",
+    "name": "SteamGeneratorPermeation",
+    "description": "Steam generator: tritium permeating from the coolant gas into the steam.",
+    "path": "fusion/v0.3.0/api#SteamGeneratorPermeation",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#SteamGeneratorPermeation.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "SteamGeneratorPermeation"
+  },
+  {
+    "type": "method",
+    "name": "_flux",
+    "description": "Flux into the steam [mol/m2/s] and its derivative [mol/m2/s/Pa].",
+    "path": "fusion/v0.3.0/api#SteamGeneratorPermeation._flux",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "SteamGeneratorPermeation"
+  },
+  {
+    "type": "class",
+    "name": "StorageAndManagement",
+    "description": "Fuel storage that accumulates its inflows and decays (lowest fidelity).",
+    "path": "fusion/v0.3.0/api#StorageAndManagement",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#StorageAndManagement.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "StorageAndManagement"
+  },
+  {
+    "type": "method",
+    "name": "_outlet_fractions",
+    "description": "",
+    "path": "fusion/v0.3.0/api#StorageAndManagement._outlet_fractions",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "StorageAndManagement"
+  },
+  {
+    "type": "class",
+    "name": "TokamakExhaustProcessing",
+    "description": "Tokamak exhaust processing as a residence time model (lowest fidelity).",
+    "path": "fusion/v0.3.0/api#TokamakExhaustProcessing",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#TokamakExhaustProcessing.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "TokamakExhaustProcessing"
+  },
+  {
+    "type": "class",
+    "name": "TritiumExtractionSystem",
+    "description": "Tritium extraction system as a residence time model with an efficiency.",
+    "path": "fusion/v0.3.0/api#TritiumExtractionSystem",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#TritiumExtractionSystem.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "TritiumExtractionSystem"
+  },
+  {
+    "type": "method",
+    "name": "_outlet_fractions",
+    "description": "",
+    "path": "fusion/v0.3.0/api#TritiumExtractionSystem._outlet_fractions",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "TritiumExtractionSystem"
+  },
+  {
+    "type": "class",
+    "name": "VacuumSieveTray",
+    "description": "Vacuum sieve tray: breeder droplets that release tritium while they fall.",
+    "path": "fusion/v0.3.0/api#VacuumSieveTray",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#VacuumSieveTray.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "VacuumSieveTray"
+  },
+  {
+    "type": "class",
+    "name": "WaterDetritiationCECE",
+    "description": "Water detritiation by combined electrolysis and catalytic exchange (CECE).",
+    "path": "fusion/v0.3.0/api#WaterDetritiationCECE",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#WaterDetritiationCECE.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "WaterDetritiationCECE"
+  },
+  {
+    "type": "class",
+    "name": "WaterDetritiationStagedColumn",
+    "description": "Water detritiation by CECE with a dynamic exchange column of N stages.",
+    "path": "fusion/v0.3.0/api#WaterDetritiationStagedColumn",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#WaterDetritiationStagedColumn.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "WaterDetritiationStagedColumn"
+  },
+  {
+    "type": "method",
+    "name": "_matrix",
+    "description": "System matrix of the linear stage and electrolyser balances [1/s].",
+    "path": "fusion/v0.3.0/api#WaterDetritiationStagedColumn._matrix",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "WaterDetritiationStagedColumn"
+  },
+  {
+    "type": "class",
+    "name": "WaterDetritiationSystem",
+    "description": "Water detritiation system as a residence time model (lowest fidelity).",
+    "path": "fusion/v0.3.0/api#WaterDetritiationSystem",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#WaterDetritiationSystem.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "WaterDetritiationSystem"
+  },
+  {
+    "type": "class",
+    "name": "WellMixedBlanket",
+    "description": "Well-mixed liquid blanket that loses tritium through its wall to the coolant.",
+    "path": "fusion/v0.3.0/api#WellMixedBlanket",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#WellMixedBlanket.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "WellMixedBlanket"
+  },
+  {
+    "type": "method",
+    "name": "_flux",
+    "description": "Flux to the coolant [mol/m2/s] and its derivative [m/s] at the concentration.",
+    "path": "fusion/v0.3.0/api#WellMixedBlanket._flux",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion",
+    "parentClass": "WellMixedBlanket"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.utils",
+    "description": "Helpers that several blocks of the toolbox share, so that each concept has one",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-utils",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.utils"
+  },
+  {
+    "type": "function",
+    "name": "wall_flux",
+    "description": "Flux of tritium from a liquid through its boundary film and a wall into a gas.",
+    "path": "fusion/v0.3.0/api#wall_flux",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.utils"
+  },
+  {
+    "type": "function",
+    "name": "kremser_factor",
+    "description": "Decontamination factor of a countercurrent column with a clean liquid feed.",
+    "path": "fusion/v0.3.0/api#kremser_factor",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.utils"
+  },
+  {
+    "type": "function",
+    "name": "surface_wall_flux",
+    "description": "Flux of tritium from a gas through a metal wall into a gas at zero partial pressure.",
+    "path": "fusion/v0.3.0/api#surface_wall_flux",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.utils"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.power.pulsed_power_source",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-power-pulsed_power_source",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.power.pulsed_power_source"
+  },
+  {
+    "type": "class",
+    "name": "PulsedPowerSource",
+    "description": "Thermal power of a pulsed fusion plant, with ramps between pulse and dwell.",
+    "path": "fusion/v0.3.0/api#PulsedPowerSource",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.power.pulsed_power_source"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#PulsedPowerSource.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.power.pulsed_power_source",
+    "parentClass": "PulsedPowerSource"
+  },
+  {
+    "type": "method",
+    "name": "_state",
+    "description": "Plasma state at time 't', 1 in the burn and 0 in the dwell.",
+    "path": "fusion/v0.3.0/api#PulsedPowerSource._state",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.power.pulsed_power_source",
+    "parentClass": "PulsedPowerSource"
+  },
+  {
+    "type": "method",
+    "name": "update",
+    "description": "Evaluate the power and plasma state at time 't'.",
+    "path": "fusion/v0.3.0/api#PulsedPowerSource.update",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.power.pulsed_power_source",
+    "parentClass": "PulsedPowerSource"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.power.shaft_generator",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-power-shaft_generator",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.power.shaft_generator"
+  },
+  {
+    "type": "class",
+    "name": "ShaftGenerator",
+    "description": "Turbine-generator shaft whose speed follows the swing equation.",
+    "path": "fusion/v0.3.0/api#ShaftGenerator",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.power.shaft_generator"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#ShaftGenerator.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.power.shaft_generator",
+    "parentClass": "ShaftGenerator"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.power.turbine_governor",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-power-turbine_governor",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.power.turbine_governor"
+  },
+  {
+    "type": "class",
+    "name": "TurbineGovernor",
+    "description": "Steam turbine governor with droop, valve lag and reheat (TGOV1).",
+    "path": "fusion/v0.3.0/api#TurbineGovernor",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.power.turbine_governor"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#TurbineGovernor.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.power.turbine_governor",
+    "parentClass": "TurbineGovernor"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.detritiation_system",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-detritiation_system",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.detritiation_system"
+  },
+  {
+    "type": "class",
+    "name": "DetritiationSystem",
+    "description": "Detritiation system as a residence time model (lowest fidelity).",
+    "path": "fusion/v0.3.0/api#DetritiationSystem",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.detritiation_system"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#DetritiationSystem.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.detritiation_system",
+    "parentClass": "DetritiationSystem"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fuel_cycle",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fuel_cycle",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fuel_cycle"
+  },
+  {
+    "type": "class",
+    "name": "FuelCycleComponent",
+    "description": "Fuel cycle component as a residence time model.",
+    "path": "fusion/v0.3.0/api#FuelCycleComponent",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fuel_cycle"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#FuelCycleComponent.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fuel_cycle",
+    "parentClass": "FuelCycleComponent"
+  },
+  {
+    "type": "method",
+    "name": "_outlet_fractions",
+    "description": "Fractions of the outflow that go to each outlet port, in port order.",
+    "path": "fusion/v0.3.0/api#FuelCycleComponent._outlet_fractions",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fuel_cycle",
+    "parentClass": "FuelCycleComponent"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fc_01_plasma.l0_plasma",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fc_01_plasma-l0_plasma",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_01_plasma.l0_plasma"
+  },
+  {
+    "type": "class",
+    "name": "Plasma",
+    "description": "Plasma as a residence time model (lowest fidelity).",
+    "path": "fusion/v0.3.0/api#Plasma",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_01_plasma.l0_plasma"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#Plasma.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_01_plasma.l0_plasma",
+    "parentClass": "Plasma"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fc_01_plasma.l1_core_particle_balance",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fc_01_plasma-l1_core_particle_balance",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_01_plasma.l1_core_particle_balance"
+  },
+  {
+    "type": "class",
+    "name": "CoreParticleBalance",
+    "description": "Core particle balance: fuel, helium ash and impurities in the burning plasma.",
+    "path": "fusion/v0.3.0/api#CoreParticleBalance",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_01_plasma.l1_core_particle_balance"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#CoreParticleBalance.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_01_plasma.l1_core_particle_balance",
+    "parentClass": "CoreParticleBalance"
+  },
+  {
+    "type": "method",
+    "name": "_burn",
+    "description": "Fusion reaction rate for the core content of H, D, T, He and Z [mol/s].",
+    "path": "fusion/v0.3.0/api#CoreParticleBalance._burn",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_01_plasma.l1_core_particle_balance",
+    "parentClass": "CoreParticleBalance"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fc_01_plasma.l1_plasma_burn_relations",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fc_01_plasma-l1_plasma_burn_relations",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_01_plasma.l1_plasma_burn_relations"
+  },
+  {
+    "type": "class",
+    "name": "PlasmaBurnRelations",
+    "description": "Plasma burn relations: injected tritium split into burn, exhaust and implantation.",
+    "path": "fusion/v0.3.0/api#PlasmaBurnRelations",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_01_plasma.l1_plasma_burn_relations"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#PlasmaBurnRelations.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_01_plasma.l1_plasma_burn_relations",
+    "parentClass": "PlasmaBurnRelations"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fc_02_fuelling_system.l0_fuelling_system",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fc_02_fuelling_system-l0_fuelling_system",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_02_fuelling_system.l0_fuelling_system"
+  },
+  {
+    "type": "class",
+    "name": "FuellingSystem",
+    "description": "Fuelling system as a residence time model (lowest fidelity).",
+    "path": "fusion/v0.3.0/api#FuellingSystem",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_02_fuelling_system.l0_fuelling_system"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#FuellingSystem.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_02_fuelling_system.l0_fuelling_system",
+    "parentClass": "FuellingSystem"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fc_02_fuelling_system.l1_pellet_fuelling_split",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fc_02_fuelling_system-l1_pellet_fuelling_split",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_02_fuelling_system.l1_pellet_fuelling_split"
+  },
+  {
+    "type": "class",
+    "name": "PelletFuellingSplit",
+    "description": "Pellet fuelling: a freezing delay, then a split between plasma, vessel and pumps.",
+    "path": "fusion/v0.3.0/api#PelletFuellingSplit",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_02_fuelling_system.l1_pellet_fuelling_split"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#PelletFuellingSplit.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_02_fuelling_system.l1_pellet_fuelling_split",
+    "parentClass": "PelletFuellingSplit"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fc_02_fuelling_system.l1_pellet_injection_line",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fc_02_fuelling_system-l1_pellet_injection_line",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_02_fuelling_system.l1_pellet_injection_line"
+  },
+  {
+    "type": "class",
+    "name": "PelletInjectionLine",
+    "description": "Pellet injection line: manifold, liquefier and extruder, with losses returned.",
+    "path": "fusion/v0.3.0/api#PelletInjectionLine",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_02_fuelling_system.l1_pellet_injection_line"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#PelletInjectionLine.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_02_fuelling_system.l1_pellet_injection_line",
+    "parentClass": "PelletInjectionLine"
+  },
+  {
+    "type": "method",
+    "name": "_rates",
+    "description": "Transfer rates out of the manifold, the liquefier and each cell [1/s].",
+    "path": "fusion/v0.3.0/api#PelletInjectionLine._rates",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_02_fuelling_system.l1_pellet_injection_line",
+    "parentClass": "PelletInjectionLine"
+  },
+  {
+    "type": "method",
+    "name": "_returned_fraction",
+    "description": "Fraction of the extruded fuel returned to the manifold [-].",
+    "path": "fusion/v0.3.0/api#PelletInjectionLine._returned_fraction",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_02_fuelling_system.l1_pellet_injection_line",
+    "parentClass": "PelletInjectionLine"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fc_03_fusion_chamber_pump.l0_fusion_chamber_pump",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fc_03_fusion_chamber_pump-l0_fusion_chamber_pump",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_03_fusion_chamber_pump.l0_fusion_chamber_pump"
+  },
+  {
+    "type": "class",
+    "name": "FusionChamberPump",
+    "description": "Fusion chamber vacuum pump with direct internal recycling (lowest fidelity).",
+    "path": "fusion/v0.3.0/api#FusionChamberPump",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_03_fusion_chamber_pump.l0_fusion_chamber_pump"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#FusionChamberPump.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_03_fusion_chamber_pump.l0_fusion_chamber_pump",
+    "parentClass": "FusionChamberPump"
+  },
+  {
+    "type": "method",
+    "name": "_outlet_fractions",
+    "description": "",
+    "path": "fusion/v0.3.0/api#FusionChamberPump._outlet_fractions",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_03_fusion_chamber_pump.l0_fusion_chamber_pump",
+    "parentClass": "FusionChamberPump"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fc_03_fusion_chamber_pump.l1_batch_cryopump",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fc_03_fusion_chamber_pump-l1_batch_cryopump",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_03_fusion_chamber_pump.l1_batch_cryopump"
+  },
+  {
+    "type": "class",
+    "name": "BatchCryopump",
+    "description": "Batch cryopumps: staggered pumps that alternately pump and regenerate.",
+    "path": "fusion/v0.3.0/api#BatchCryopump",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_03_fusion_chamber_pump.l1_batch_cryopump"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#BatchCryopump.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_03_fusion_chamber_pump.l1_batch_cryopump",
+    "parentClass": "BatchCryopump"
+  },
+  {
+    "type": "method",
+    "name": "reset",
+    "description": "Reset the block and return the pumps to their phases at t = 0.",
+    "path": "fusion/v0.3.0/api#BatchCryopump.reset",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_03_fusion_chamber_pump.l1_batch_cryopump",
+    "parentClass": "BatchCryopump"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fc_03_fusion_chamber_pump.l1_chamber_pumping_volume",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fc_03_fusion_chamber_pump-l1_chamber_pumping_volume",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_03_fusion_chamber_pump.l1_chamber_pumping_volume"
+  },
+  {
+    "type": "class",
+    "name": "ChamberPumpingVolume",
+    "description": "Chamber pumping volume: well-mixed gas pumped out through several ports.",
+    "path": "fusion/v0.3.0/api#ChamberPumpingVolume",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_03_fusion_chamber_pump.l1_chamber_pumping_volume"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#ChamberPumpingVolume.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_03_fusion_chamber_pump.l1_chamber_pumping_volume",
+    "parentClass": "ChamberPumpingVolume"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fc_04_direct_internal_recycling.l0_direct_internal_recycling",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fc_04_direct_internal_recycling-l0_direct_internal_recycling",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_04_direct_internal_recycling.l0_direct_internal_recycling"
+  },
+  {
+    "type": "class",
+    "name": "DirectInternalRecycling",
+    "description": "Direct internal recycling as a residence time model (lowest fidelity).",
+    "path": "fusion/v0.3.0/api#DirectInternalRecycling",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_04_direct_internal_recycling.l0_direct_internal_recycling"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#DirectInternalRecycling.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_04_direct_internal_recycling.l0_direct_internal_recycling",
+    "parentClass": "DirectInternalRecycling"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fc_04_direct_internal_recycling.l1_direct_recycling_split",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fc_04_direct_internal_recycling-l1_direct_recycling_split",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_04_direct_internal_recycling.l1_direct_recycling_split"
+  },
+  {
+    "type": "class",
+    "name": "DirectRecyclingSplit",
+    "description": "Direct recycling: a fixed share of the hydrogen isotopes is permeated, with a cut-off.",
+    "path": "fusion/v0.3.0/api#DirectRecyclingSplit",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_04_direct_internal_recycling.l1_direct_recycling_split"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#DirectRecyclingSplit.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_04_direct_internal_recycling.l1_direct_recycling_split",
+    "parentClass": "DirectRecyclingSplit"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fc_04_direct_internal_recycling.l1_metal_foil_pump",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fc_04_direct_internal_recycling-l1_metal_foil_pump",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_04_direct_internal_recycling.l1_metal_foil_pump"
+  },
+  {
+    "type": "class",
+    "name": "MetalFoilPump",
+    "description": "Metal foil pump: superpermeation of hydrogen isotopes into a pumped volume.",
+    "path": "fusion/v0.3.0/api#MetalFoilPump",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_04_direct_internal_recycling.l1_metal_foil_pump"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#MetalFoilPump.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_04_direct_internal_recycling.l1_metal_foil_pump",
+    "parentClass": "MetalFoilPump"
+  },
+  {
+    "type": "method",
+    "name": "_absorbed",
+    "description": "Atoms of each isotope absorbed upstream from the feed [mol/s].",
+    "path": "fusion/v0.3.0/api#MetalFoilPump._absorbed",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_04_direct_internal_recycling.l1_metal_foil_pump",
+    "parentClass": "MetalFoilPump"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fc_05_tokamak_exhaust_processing.l0_tokamak_exhaust_processing",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fc_05_tokamak_exhaust_processing-l0_tokamak_exhaust_processing",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_05_tokamak_exhaust_processing.l0_tokamak_exhaust_processing"
+  },
+  {
+    "type": "class",
+    "name": "TokamakExhaustProcessing",
+    "description": "Tokamak exhaust processing as a residence time model (lowest fidelity).",
+    "path": "fusion/v0.3.0/api#TokamakExhaustProcessing",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_05_tokamak_exhaust_processing.l0_tokamak_exhaust_processing"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#TokamakExhaustProcessing.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_05_tokamak_exhaust_processing.l0_tokamak_exhaust_processing",
+    "parentClass": "TokamakExhaustProcessing"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fc_05_tokamak_exhaust_processing.l1_exhaust_decontamination_chain",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fc_05_tokamak_exhaust_processing-l1_exhaust_decontamination_chain",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_05_tokamak_exhaust_processing.l1_exhaust_decontamination_chain"
+  },
+  {
+    "type": "class",
+    "name": "ExhaustDecontaminationChain",
+    "description": "Exhaust processing as a chain of decontamination steps in series.",
+    "path": "fusion/v0.3.0/api#ExhaustDecontaminationChain",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_05_tokamak_exhaust_processing.l1_exhaust_decontamination_chain"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#ExhaustDecontaminationChain.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_05_tokamak_exhaust_processing.l1_exhaust_decontamination_chain",
+    "parentClass": "ExhaustDecontaminationChain"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fc_05_tokamak_exhaust_processing.l1_palladium_silver_permeator",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fc_05_tokamak_exhaust_processing-l1_palladium_silver_permeator",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_05_tokamak_exhaust_processing.l1_palladium_silver_permeator"
+  },
+  {
+    "type": "class",
+    "name": "PalladiumSilverPermeator",
+    "description": "Pd-Ag permeator: hydrogen isotopes permeate from the exhaust into vacuum.",
+    "path": "fusion/v0.3.0/api#PalladiumSilverPermeator",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_05_tokamak_exhaust_processing.l1_palladium_silver_permeator"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#PalladiumSilverPermeator.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_05_tokamak_exhaust_processing.l1_palladium_silver_permeator",
+    "parentClass": "PalladiumSilverPermeator"
+  },
+  {
+    "type": "method",
+    "name": "_flows",
+    "description": "Permeation and outflow of each species in each node, in atoms [mol/s].",
+    "path": "fusion/v0.3.0/api#PalladiumSilverPermeator._flows",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_05_tokamak_exhaust_processing.l1_palladium_silver_permeator",
+    "parentClass": "PalladiumSilverPermeator"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fc_06_isotope_separation_system.l0_isotope_separation_system",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fc_06_isotope_separation_system-l0_isotope_separation_system",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_06_isotope_separation_system.l0_isotope_separation_system"
+  },
+  {
+    "type": "class",
+    "name": "IsotopeSeparationSystem",
+    "description": "Isotope separation system as a residence time model with a waste fraction.",
+    "path": "fusion/v0.3.0/api#IsotopeSeparationSystem",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_06_isotope_separation_system.l0_isotope_separation_system"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#IsotopeSeparationSystem.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_06_isotope_separation_system.l0_isotope_separation_system",
+    "parentClass": "IsotopeSeparationSystem"
+  },
+  {
+    "type": "method",
+    "name": "_outlet_fractions",
+    "description": "",
+    "path": "fusion/v0.3.0/api#IsotopeSeparationSystem._outlet_fractions",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_06_isotope_separation_system.l0_isotope_separation_system",
+    "parentClass": "IsotopeSeparationSystem"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fc_06_isotope_separation_system.l1_cryogenic_distillation_column",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fc_06_isotope_separation_system-l1_cryogenic_distillation_column",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_06_isotope_separation_system.l1_cryogenic_distillation_column"
+  },
+  {
+    "type": "class",
+    "name": "CryogenicDistillationColumn",
+    "description": "Cryogenic distillation column with equilibrium stages and constant volatilities.",
+    "path": "fusion/v0.3.0/api#CryogenicDistillationColumn",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_06_isotope_separation_system.l1_cryogenic_distillation_column"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#CryogenicDistillationColumn.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_06_isotope_separation_system.l1_cryogenic_distillation_column",
+    "parentClass": "CryogenicDistillationColumn"
+  },
+  {
+    "type": "method",
+    "name": "_flows",
+    "description": "Liquid in and out, vapour in and out of each stage [mol/s].",
+    "path": "fusion/v0.3.0/api#CryogenicDistillationColumn._flows",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_06_isotope_separation_system.l1_cryogenic_distillation_column",
+    "parentClass": "CryogenicDistillationColumn"
+  },
+  {
+    "type": "method",
+    "name": "_vapour",
+    "description": "Vapour fractions in equilibrium with the liquid fractions [-].",
+    "path": "fusion/v0.3.0/api#CryogenicDistillationColumn._vapour",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_06_isotope_separation_system.l1_cryogenic_distillation_column",
+    "parentClass": "CryogenicDistillationColumn"
+  },
+  {
+    "type": "method",
+    "name": "_vapour_derivative",
+    "description": "Derivative dy_i/dx_k on each stage, shape (3, 3, n) [-].",
+    "path": "fusion/v0.3.0/api#CryogenicDistillationColumn._vapour_derivative",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_06_isotope_separation_system.l1_cryogenic_distillation_column",
+    "parentClass": "CryogenicDistillationColumn"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fc_06_isotope_separation_system.l1_cryogenic_distillation_shortcut",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fc_06_isotope_separation_system-l1_cryogenic_distillation_shortcut",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_06_isotope_separation_system.l1_cryogenic_distillation_shortcut"
+  },
+  {
+    "type": "class",
+    "name": "CryogenicDistillationShortcut",
+    "description": "Cryogenic distillation column as one hold-up with a Fenske top/bottom split.",
+    "path": "fusion/v0.3.0/api#CryogenicDistillationShortcut",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_06_isotope_separation_system.l1_cryogenic_distillation_shortcut"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#CryogenicDistillationShortcut.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_06_isotope_separation_system.l1_cryogenic_distillation_shortcut",
+    "parentClass": "CryogenicDistillationShortcut"
+  },
+  {
+    "type": "method",
+    "name": "split",
+    "description": "Top and bottom light-key fractions for a hold-up fraction ``x_mean``.",
+    "path": "fusion/v0.3.0/api#CryogenicDistillationShortcut.split",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_06_isotope_separation_system.l1_cryogenic_distillation_shortcut",
+    "parentClass": "CryogenicDistillationShortcut"
+  },
+  {
+    "type": "method",
+    "name": "_products",
+    "description": "Top and bottom flows of each species for the hold-ups [mol/s].",
+    "path": "fusion/v0.3.0/api#CryogenicDistillationShortcut._products",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_06_isotope_separation_system.l1_cryogenic_distillation_shortcut",
+    "parentClass": "CryogenicDistillationShortcut"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fc_07_isotope_adjustment_system.l0_isotope_adjustment_system",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fc_07_isotope_adjustment_system-l0_isotope_adjustment_system",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_07_isotope_adjustment_system.l0_isotope_adjustment_system"
+  },
+  {
+    "type": "class",
+    "name": "IsotopeAdjustmentSystem",
+    "description": "Isotope adjustment system as a residence time model (lowest fidelity).",
+    "path": "fusion/v0.3.0/api#IsotopeAdjustmentSystem",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_07_isotope_adjustment_system.l0_isotope_adjustment_system"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#IsotopeAdjustmentSystem.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_07_isotope_adjustment_system.l0_isotope_adjustment_system",
+    "parentClass": "IsotopeAdjustmentSystem"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fc_07_isotope_adjustment_system.l1_fuel_buffer_vessel",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fc_07_isotope_adjustment_system-l1_fuel_buffer_vessel",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_07_isotope_adjustment_system.l1_fuel_buffer_vessel"
+  },
+  {
+    "type": "class",
+    "name": "FuelBufferVessel",
+    "description": "Fuel buffer vessel: blends recycled fuel and holds its pressure and D/T ratio.",
+    "path": "fusion/v0.3.0/api#FuelBufferVessel",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_07_isotope_adjustment_system.l1_fuel_buffer_vessel"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#FuelBufferVessel.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_07_isotope_adjustment_system.l1_fuel_buffer_vessel",
+    "parentClass": "FuelBufferVessel"
+  },
+  {
+    "type": "method",
+    "name": "reset",
+    "description": "Reset the block and set the controller modes from the initial pressure.",
+    "path": "fusion/v0.3.0/api#FuelBufferVessel.reset",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_07_isotope_adjustment_system.l1_fuel_buffer_vessel",
+    "parentClass": "FuelBufferVessel"
+  },
+  {
+    "type": "method",
+    "name": "_set_initial_modes",
+    "description": "Make-up on below the low pressure, discharge on above the maximum.",
+    "path": "fusion/v0.3.0/api#FuelBufferVessel._set_initial_modes",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_07_isotope_adjustment_system.l1_fuel_buffer_vessel",
+    "parentClass": "FuelBufferVessel"
+  },
+  {
+    "type": "method",
+    "name": "_pressure",
+    "description": "Vessel pressure from the amounts of each species [Pa].",
+    "path": "fusion/v0.3.0/api#FuelBufferVessel._pressure",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_07_isotope_adjustment_system.l1_fuel_buffer_vessel",
+    "parentClass": "FuelBufferVessel"
+  },
+  {
+    "type": "method",
+    "name": "_fractions",
+    "description": "Atom fraction of each species in the vessel [-].",
+    "path": "fusion/v0.3.0/api#FuelBufferVessel._fractions",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_07_isotope_adjustment_system.l1_fuel_buffer_vessel",
+    "parentClass": "FuelBufferVessel"
+  },
+  {
+    "type": "method",
+    "name": "_makeup",
+    "description": "Make-up flows of D and T atoms [mol/s].",
+    "path": "fusion/v0.3.0/api#FuelBufferVessel._makeup",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_07_isotope_adjustment_system.l1_fuel_buffer_vessel",
+    "parentClass": "FuelBufferVessel"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fc_07_isotope_adjustment_system.l1_isotope_rebalancing_unit",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fc_07_isotope_adjustment_system-l1_isotope_rebalancing_unit",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_07_isotope_adjustment_system.l1_isotope_rebalancing_unit"
+  },
+  {
+    "type": "class",
+    "name": "IsotopeRebalancingUnit",
+    "description": "Isotope rebalancing unit: cycle-averaged TCAP columns that split light from heavy.",
+    "path": "fusion/v0.3.0/api#IsotopeRebalancingUnit",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_07_isotope_adjustment_system.l1_isotope_rebalancing_unit"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#IsotopeRebalancingUnit.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_07_isotope_adjustment_system.l1_isotope_rebalancing_unit",
+    "parentClass": "IsotopeRebalancingUnit"
+  },
+  {
+    "type": "method",
+    "name": "_rates",
+    "description": "Removal rate of each species, outflow plus decay [1/s].",
+    "path": "fusion/v0.3.0/api#IsotopeRebalancingUnit._rates",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_07_isotope_adjustment_system.l1_isotope_rebalancing_unit",
+    "parentClass": "IsotopeRebalancingUnit"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fc_08_storage_and_management.l0_storage_and_management",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fc_08_storage_and_management-l0_storage_and_management",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_08_storage_and_management.l0_storage_and_management"
+  },
+  {
+    "type": "class",
+    "name": "StorageAndManagement",
+    "description": "Fuel storage that accumulates its inflows and decays (lowest fidelity).",
+    "path": "fusion/v0.3.0/api#StorageAndManagement",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_08_storage_and_management.l0_storage_and_management"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#StorageAndManagement.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_08_storage_and_management.l0_storage_and_management",
+    "parentClass": "StorageAndManagement"
+  },
+  {
+    "type": "method",
+    "name": "_outlet_fractions",
+    "description": "",
+    "path": "fusion/v0.3.0/api#StorageAndManagement._outlet_fractions",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_08_storage_and_management.l0_storage_and_management",
+    "parentClass": "StorageAndManagement"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fc_08_storage_and_management.l1_hydride_bed",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fc_08_storage_and_management-l1_hydride_bed",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_08_storage_and_management.l1_hydride_bed"
+  },
+  {
+    "type": "class",
+    "name": "HydrideBed",
+    "description": "Metal hydride storage bed: tritium held in the solid, delivered by heating the bed.",
+    "path": "fusion/v0.3.0/api#HydrideBed",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_08_storage_and_management.l1_hydride_bed"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#HydrideBed.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_08_storage_and_management.l1_hydride_bed",
+    "parentClass": "HydrideBed"
+  },
+  {
+    "type": "method",
+    "name": "plateau_pressure",
+    "description": "Plateau pressure of the hydride at the temperature ``T`` [Pa].",
+    "path": "fusion/v0.3.0/api#HydrideBed.plateau_pressure",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_08_storage_and_management.l1_hydride_bed",
+    "parentClass": "HydrideBed"
+  },
+  {
+    "type": "method",
+    "name": "bed_pressure",
+    "description": "Equilibrium pressure over the bed, falling below the plateau end [Pa].",
+    "path": "fusion/v0.3.0/api#HydrideBed.bed_pressure",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_08_storage_and_management.l1_hydride_bed",
+    "parentClass": "HydrideBed"
+  },
+  {
+    "type": "method",
+    "name": "_outflow",
+    "description": "Flow delivered through the outlet [mol/s].",
+    "path": "fusion/v0.3.0/api#HydrideBed._outflow",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_08_storage_and_management.l1_hydride_bed",
+    "parentClass": "HydrideBed"
+  },
+  {
+    "type": "method",
+    "name": "_outflow_gradient",
+    "description": "Derivatives of the delivered flow wrt inventory and temperature.",
+    "path": "fusion/v0.3.0/api#HydrideBed._outflow_gradient",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_08_storage_and_management.l1_hydride_bed",
+    "parentClass": "HydrideBed"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fc_08_storage_and_management.l1_hydride_bed_delivery_lag",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fc_08_storage_and_management-l1_hydride_bed_delivery_lag",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_08_storage_and_management.l1_hydride_bed_delivery_lag"
+  },
+  {
+    "type": "class",
+    "name": "HydrideBedDeliveryLag",
+    "description": "Hydride bed delivery lag: the delivered flow follows the demand with a time constant.",
+    "path": "fusion/v0.3.0/api#HydrideBedDeliveryLag",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_08_storage_and_management.l1_hydride_bed_delivery_lag"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#HydrideBedDeliveryLag.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_08_storage_and_management.l1_hydride_bed_delivery_lag",
+    "parentClass": "HydrideBedDeliveryLag"
+  },
+  {
+    "type": "method",
+    "name": "_fraction",
+    "description": "Fraction of the lagged flow that the inventory can deliver [-].",
+    "path": "fusion/v0.3.0/api#HydrideBedDeliveryLag._fraction",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_08_storage_and_management.l1_hydride_bed_delivery_lag",
+    "parentClass": "HydrideBedDeliveryLag"
+  },
+  {
+    "type": "method",
+    "name": "_outflow",
+    "description": "Flow delivered by the bed [mol/s].",
+    "path": "fusion/v0.3.0/api#HydrideBedDeliveryLag._outflow",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_08_storage_and_management.l1_hydride_bed_delivery_lag",
+    "parentClass": "HydrideBedDeliveryLag"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fc_09_secondary_pump.l0_secondary_pump",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fc_09_secondary_pump-l0_secondary_pump",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_09_secondary_pump.l0_secondary_pump"
+  },
+  {
+    "type": "class",
+    "name": "SecondaryPump",
+    "description": "Secondary vacuum pump as a residence time model (lowest fidelity).",
+    "path": "fusion/v0.3.0/api#SecondaryPump",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_09_secondary_pump.l0_secondary_pump"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#SecondaryPump.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_09_secondary_pump.l0_secondary_pump",
+    "parentClass": "SecondaryPump"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fc_09_secondary_pump.l1_liquid_ring_pump_cascade",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fc_09_secondary_pump-l1_liquid_ring_pump_cascade",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_09_secondary_pump.l1_liquid_ring_pump_cascade"
+  },
+  {
+    "type": "class",
+    "name": "LiquidRingPumpCascade",
+    "description": "Liquid ring pump cascade: gas held in the ring line and transfer line.",
+    "path": "fusion/v0.3.0/api#LiquidRingPumpCascade",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_09_secondary_pump.l1_liquid_ring_pump_cascade"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#LiquidRingPumpCascade.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_09_secondary_pump.l1_liquid_ring_pump_cascade",
+    "parentClass": "LiquidRingPumpCascade"
+  },
+  {
+    "type": "method",
+    "name": "_pressure",
+    "description": "Ideal-gas pressure of the species ``amounts`` in ``volume`` [Pa].",
+    "path": "fusion/v0.3.0/api#LiquidRingPumpCascade._pressure",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_09_secondary_pump.l1_liquid_ring_pump_cascade",
+    "parentClass": "LiquidRingPumpCascade"
+  },
+  {
+    "type": "method",
+    "name": "_ring_flow",
+    "description": "Net flow of each species through the first stages [mol/s].",
+    "path": "fusion/v0.3.0/api#LiquidRingPumpCascade._ring_flow",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_09_secondary_pump.l1_liquid_ring_pump_cascade",
+    "parentClass": "LiquidRingPumpCascade"
+  },
+  {
+    "type": "method",
+    "name": "_ring_flow_jacobian",
+    "description": "Derivative of the first-stage flows with respect to ``ring`` [1/s].",
+    "path": "fusion/v0.3.0/api#LiquidRingPumpCascade._ring_flow_jacobian",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_09_secondary_pump.l1_liquid_ring_pump_cascade",
+    "parentClass": "LiquidRingPumpCascade"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fc_10_breeding_blanket.l0_breeding_blanket",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fc_10_breeding_blanket-l0_breeding_blanket",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_10_breeding_blanket.l0_breeding_blanket"
+  },
+  {
+    "type": "class",
+    "name": "BreedingBlanket",
+    "description": "Breeding blanket as a residence time model (lowest fidelity).",
+    "path": "fusion/v0.3.0/api#BreedingBlanket",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_10_breeding_blanket.l0_breeding_blanket"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#BreedingBlanket.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_10_breeding_blanket.l0_breeding_blanket",
+    "parentClass": "BreedingBlanket"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fc_10_breeding_blanket.l1_well_mixed_blanket",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fc_10_breeding_blanket-l1_well_mixed_blanket",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_10_breeding_blanket.l1_well_mixed_blanket"
+  },
+  {
+    "type": "class",
+    "name": "WellMixedBlanket",
+    "description": "Well-mixed liquid blanket that loses tritium through its wall to the coolant.",
+    "path": "fusion/v0.3.0/api#WellMixedBlanket",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_10_breeding_blanket.l1_well_mixed_blanket"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#WellMixedBlanket.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_10_breeding_blanket.l1_well_mixed_blanket",
+    "parentClass": "WellMixedBlanket"
+  },
+  {
+    "type": "method",
+    "name": "_flux",
+    "description": "Flux to the coolant [mol/m2/s] and its derivative [m/s] at the concentration.",
+    "path": "fusion/v0.3.0/api#WellMixedBlanket._flux",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_10_breeding_blanket.l1_well_mixed_blanket",
+    "parentClass": "WellMixedBlanket"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fc_11_tritium_extraction_system.cell_chain",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fc_11_tritium_extraction_system-cell_chain",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_11_tritium_extraction_system.cell_chain"
+  },
+  {
+    "type": "class",
+    "name": "CellChain",
+    "description": "Chain of ``n_cells`` well-mixed liquid cells with a flux out of each cell.",
+    "path": "fusion/v0.3.0/api#CellChain",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_11_tritium_extraction_system.cell_chain"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#CellChain.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_11_tritium_extraction_system.cell_chain",
+    "parentClass": "CellChain"
+  },
+  {
+    "type": "method",
+    "name": "_flux",
+    "description": "Flux out of the cells [mol/m2/s] and its derivative [m/s].",
+    "path": "fusion/v0.3.0/api#CellChain._flux",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_11_tritium_extraction_system.cell_chain",
+    "parentClass": "CellChain"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fc_11_tritium_extraction_system.l0_tritium_extraction_system",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fc_11_tritium_extraction_system-l0_tritium_extraction_system",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_11_tritium_extraction_system.l0_tritium_extraction_system"
+  },
+  {
+    "type": "class",
+    "name": "TritiumExtractionSystem",
+    "description": "Tritium extraction system as a residence time model with an efficiency.",
+    "path": "fusion/v0.3.0/api#TritiumExtractionSystem",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_11_tritium_extraction_system.l0_tritium_extraction_system"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#TritiumExtractionSystem.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_11_tritium_extraction_system.l0_tritium_extraction_system",
+    "parentClass": "TritiumExtractionSystem"
+  },
+  {
+    "type": "method",
+    "name": "_outlet_fractions",
+    "description": "",
+    "path": "fusion/v0.3.0/api#TritiumExtractionSystem._outlet_fractions",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_11_tritium_extraction_system.l0_tritium_extraction_system",
+    "parentClass": "TritiumExtractionSystem"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fc_11_tritium_extraction_system.l1_bubble_column_extractor",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fc_11_tritium_extraction_system-l1_bubble_column_extractor",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_11_tritium_extraction_system.l1_bubble_column_extractor"
+  },
+  {
+    "type": "class",
+    "name": "BubbleColumnExtractor",
+    "description": "Bubble column: purge gas bubbled through the breeder, closed-form efficiency.",
+    "path": "fusion/v0.3.0/api#BubbleColumnExtractor",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_11_tritium_extraction_system.l1_bubble_column_extractor"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#BubbleColumnExtractor.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_11_tritium_extraction_system.l1_bubble_column_extractor",
+    "parentClass": "BubbleColumnExtractor"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fc_11_tritium_extraction_system.l1_bubble_column_staged",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fc_11_tritium_extraction_system-l1_bubble_column_staged",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_11_tritium_extraction_system.l1_bubble_column_staged"
+  },
+  {
+    "type": "class",
+    "name": "BubbleColumnStaged",
+    "description": "Bubble column in stages, with the back-pressure of tritium in the purge gas.",
+    "path": "fusion/v0.3.0/api#BubbleColumnStaged",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_11_tritium_extraction_system.l1_bubble_column_staged"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#BubbleColumnStaged.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_11_tritium_extraction_system.l1_bubble_column_staged",
+    "parentClass": "BubbleColumnStaged"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fc_11_tritium_extraction_system.l1_gas_liquid_contactor",
+    "description": "Bubble column gas-liquid contactor model solver.",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fc_11_tritium_extraction_system-l1_gas_liquid_contactor",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_11_tritium_extraction_system.l1_gas_liquid_contactor"
+  },
+  {
+    "type": "class",
+    "name": "GasLiquidContactor",
+    "description": "Counter-current bubble column gas-liquid contactor for tritium extraction.",
+    "path": "fusion/v0.3.0/api#GasLiquidContactor",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_11_tritium_extraction_system.l1_gas_liquid_contactor"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#GasLiquidContactor.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_11_tritium_extraction_system.l1_gas_liquid_contactor",
+    "parentClass": "GasLiquidContactor"
+  },
+  {
+    "type": "method",
+    "name": "reset",
+    "description": "Reset the BVP warm-start and the dimensional results.",
+    "path": "fusion/v0.3.0/api#GasLiquidContactor.reset",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_11_tritium_extraction_system.l1_gas_liquid_contactor",
+    "parentClass": "GasLiquidContactor"
+  },
+  {
+    "type": "method",
+    "name": "_operating_point",
+    "description": "Parameters merged with the boundary data of the input `u`.",
+    "path": "fusion/v0.3.0/api#GasLiquidContactor._operating_point",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_11_tritium_extraction_system.l1_gas_liquid_contactor",
+    "parentClass": "GasLiquidContactor"
+  },
+  {
+    "type": "method",
+    "name": "_physics",
+    "description": "Physical properties and dimensionless groups for the input `u`.",
+    "path": "fusion/v0.3.0/api#GasLiquidContactor._physics",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_11_tritium_extraction_system.l1_gas_liquid_contactor",
+    "parentClass": "GasLiquidContactor"
+  },
+  {
+    "type": "method",
+    "name": "_ode",
+    "description": "Malara right-hand side, with dimensionless groups derived from `u`.",
+    "path": "fusion/v0.3.0/api#GasLiquidContactor._ode",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_11_tritium_extraction_system.l1_gas_liquid_contactor",
+    "parentClass": "GasLiquidContactor"
+  },
+  {
+    "type": "method",
+    "name": "_bc",
+    "description": "Malara boundary conditions, with groups derived from `u`.",
+    "path": "fusion/v0.3.0/api#GasLiquidContactor._bc",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_11_tritium_extraction_system.l1_gas_liquid_contactor",
+    "parentClass": "GasLiquidContactor"
+  },
+  {
+    "type": "method",
+    "name": "_validate_input",
+    "description": "Raise if the boundary data is outside its physical range.",
+    "path": "fusion/v0.3.0/api#GasLiquidContactor._validate_input",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_11_tritium_extraction_system.l1_gas_liquid_contactor",
+    "parentClass": "GasLiquidContactor"
+  },
+  {
+    "type": "method",
+    "name": "update",
+    "description": "Solve the BVP and expose the dimensional results at the output ports.",
+    "path": "fusion/v0.3.0/api#GasLiquidContactor.update",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_11_tritium_extraction_system.l1_gas_liquid_contactor",
+    "parentClass": "GasLiquidContactor"
+  },
+  {
+    "type": "method",
+    "name": "results",
+    "description": "Dimensional results of the most recent successful evaluation.",
+    "path": "fusion/v0.3.0/api#GasLiquidContactor.results",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_11_tritium_extraction_system.l1_gas_liquid_contactor",
+    "parentClass": "GasLiquidContactor"
+  },
+  {
+    "type": "class",
+    "name": "GLC",
+    "description": "Counter-current bubble column gas-liquid contactor, old name of GasLiquidContactor.",
+    "path": "fusion/v0.3.0/api#GLC",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_11_tritium_extraction_system.l1_gas_liquid_contactor"
+  },
+  {
+    "type": "function",
+    "name": "_calculate_properties",
+    "description": "Calculate temperature-dependent and geometry-dependent physical properties.",
+    "path": "fusion/v0.3.0/api#_calculate_properties",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_11_tritium_extraction_system.l1_gas_liquid_contactor"
+  },
+  {
+    "type": "function",
+    "name": "_calculate_dimensionless_groups",
+    "description": "Calculate the dimensionless groups for the ODE system.",
+    "path": "fusion/v0.3.0/api#_calculate_dimensionless_groups",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_11_tritium_extraction_system.l1_gas_liquid_contactor"
+  },
+  {
+    "type": "function",
+    "name": "_ode_system",
+    "description": "First-order ODE system (4 equations) of the dimensionless gas-liquid contactor model.",
+    "path": "fusion/v0.3.0/api#_ode_system",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_11_tritium_extraction_system.l1_gas_liquid_contactor"
+  },
+  {
+    "type": "function",
+    "name": "_boundary_conditions",
+    "description": "Boundary-condition residuals at xi=0 (Sa) and xi=1 (Sb).",
+    "path": "fusion/v0.3.0/api#_boundary_conditions",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_11_tritium_extraction_system.l1_gas_liquid_contactor"
+  },
+  {
+    "type": "function",
+    "name": "_gas_limited",
+    "description": "Closed-form outlet state in the gas-limited regime.",
+    "path": "fusion/v0.3.0/api#_gas_limited",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_11_tritium_extraction_system.l1_gas_liquid_contactor"
+  },
+  {
+    "type": "function",
+    "name": "_process_results",
+    "description": "Process the outlet state into dimensional results.",
+    "path": "fusion/v0.3.0/api#_process_results",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_11_tritium_extraction_system.l1_gas_liquid_contactor"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fc_11_tritium_extraction_system.l1_liquid_vacuum_contactor",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fc_11_tritium_extraction_system-l1_liquid_vacuum_contactor",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_11_tritium_extraction_system.l1_liquid_vacuum_contactor"
+  },
+  {
+    "type": "class",
+    "name": "LiquidVacuumContactor",
+    "description": "Liquid vacuum contactor: a breeder film whose free surface faces vacuum.",
+    "path": "fusion/v0.3.0/api#LiquidVacuumContactor",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_11_tritium_extraction_system.l1_liquid_vacuum_contactor"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#LiquidVacuumContactor.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_11_tritium_extraction_system.l1_liquid_vacuum_contactor",
+    "parentClass": "LiquidVacuumContactor"
+  },
+  {
+    "type": "method",
+    "name": "_flux",
+    "description": "Flux into vacuum [mol/m2/s] and its derivative [m/s] at the concentrations.",
+    "path": "fusion/v0.3.0/api#LiquidVacuumContactor._flux",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_11_tritium_extraction_system.l1_liquid_vacuum_contactor",
+    "parentClass": "LiquidVacuumContactor"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fc_11_tritium_extraction_system.l1_permeator_against_vacuum",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fc_11_tritium_extraction_system-l1_permeator_against_vacuum",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_11_tritium_extraction_system.l1_permeator_against_vacuum"
+  },
+  {
+    "type": "class",
+    "name": "PermeatorAgainstVacuum",
+    "description": "Permeator against vacuum: breeder flowing through tubes that tritium permeates.",
+    "path": "fusion/v0.3.0/api#PermeatorAgainstVacuum",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_11_tritium_extraction_system.l1_permeator_against_vacuum"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#PermeatorAgainstVacuum.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_11_tritium_extraction_system.l1_permeator_against_vacuum",
+    "parentClass": "PermeatorAgainstVacuum"
+  },
+  {
+    "type": "method",
+    "name": "_flux",
+    "description": "Flux into vacuum [mol/m2/s] and its derivative [m/s] at the concentrations.",
+    "path": "fusion/v0.3.0/api#PermeatorAgainstVacuum._flux",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_11_tritium_extraction_system.l1_permeator_against_vacuum",
+    "parentClass": "PermeatorAgainstVacuum"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fc_11_tritium_extraction_system.l1_vacuum_sieve_tray",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fc_11_tritium_extraction_system-l1_vacuum_sieve_tray",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_11_tritium_extraction_system.l1_vacuum_sieve_tray"
+  },
+  {
+    "type": "class",
+    "name": "VacuumSieveTray",
+    "description": "Vacuum sieve tray: breeder droplets that release tritium while they fall.",
+    "path": "fusion/v0.3.0/api#VacuumSieveTray",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_11_tritium_extraction_system.l1_vacuum_sieve_tray"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#VacuumSieveTray.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_11_tritium_extraction_system.l1_vacuum_sieve_tray",
+    "parentClass": "VacuumSieveTray"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fc_12_coolant_purification.l0_coolant_purification",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fc_12_coolant_purification-l0_coolant_purification",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_12_coolant_purification.l0_coolant_purification"
+  },
+  {
+    "type": "class",
+    "name": "CoolantPurification",
+    "description": "Coolant purification system as a residence time model (lowest fidelity).",
+    "path": "fusion/v0.3.0/api#CoolantPurification",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_12_coolant_purification.l0_coolant_purification"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#CoolantPurification.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_12_coolant_purification.l0_coolant_purification",
+    "parentClass": "CoolantPurification"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fc_12_coolant_purification.l1_bypass_coolant_purification",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fc_12_coolant_purification-l1_bypass_coolant_purification",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_12_coolant_purification.l1_bypass_coolant_purification"
+  },
+  {
+    "type": "class",
+    "name": "BypassCoolantPurification",
+    "description": "Coolant purification on a bypass: a fraction of the coolant flow is cleaned.",
+    "path": "fusion/v0.3.0/api#BypassCoolantPurification",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_12_coolant_purification.l1_bypass_coolant_purification"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#BypassCoolantPurification.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_12_coolant_purification.l1_bypass_coolant_purification",
+    "parentClass": "BypassCoolantPurification"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fc_12_coolant_purification.l1_regenerative_sorption_bed",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fc_12_coolant_purification-l1_regenerative_sorption_bed",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_12_coolant_purification.l1_regenerative_sorption_bed"
+  },
+  {
+    "type": "class",
+    "name": "RegenerativeSorptionBed",
+    "description": "Coolant purification by staggered sorption beds that adsorb, then regenerate.",
+    "path": "fusion/v0.3.0/api#RegenerativeSorptionBed",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_12_coolant_purification.l1_regenerative_sorption_bed"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#RegenerativeSorptionBed.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_12_coolant_purification.l1_regenerative_sorption_bed",
+    "parentClass": "RegenerativeSorptionBed"
+  },
+  {
+    "type": "method",
+    "name": "_phases_at_start",
+    "description": "Phase of each bed at t = 0, True when adsorbing.",
+    "path": "fusion/v0.3.0/api#RegenerativeSorptionBed._phases_at_start",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_12_coolant_purification.l1_regenerative_sorption_bed",
+    "parentClass": "RegenerativeSorptionBed"
+  },
+  {
+    "type": "method",
+    "name": "_switch",
+    "description": "Event action that sets the phase of one bed.",
+    "path": "fusion/v0.3.0/api#RegenerativeSorptionBed._switch",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_12_coolant_purification.l1_regenerative_sorption_bed",
+    "parentClass": "RegenerativeSorptionBed"
+  },
+  {
+    "type": "method",
+    "name": "_system_matrix",
+    "description": "Matrix of the coolant and bed balances for the current phases.",
+    "path": "fusion/v0.3.0/api#RegenerativeSorptionBed._system_matrix",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_12_coolant_purification.l1_regenerative_sorption_bed",
+    "parentClass": "RegenerativeSorptionBed"
+  },
+  {
+    "type": "method",
+    "name": "reset",
+    "description": "Reset the state and set the beds back to their phases at t = 0.",
+    "path": "fusion/v0.3.0/api#RegenerativeSorptionBed.reset",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_12_coolant_purification.l1_regenerative_sorption_bed",
+    "parentClass": "RegenerativeSorptionBed"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fc_13_heat_exchanger_permeation.l0_heat_exchanger_permeation",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fc_13_heat_exchanger_permeation-l0_heat_exchanger_permeation",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_13_heat_exchanger_permeation.l0_heat_exchanger_permeation"
+  },
+  {
+    "type": "class",
+    "name": "HeatExchangerPermeation",
+    "description": "Heat exchanger tritium holdup with a permeated fraction (lowest fidelity).",
+    "path": "fusion/v0.3.0/api#HeatExchangerPermeation",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_13_heat_exchanger_permeation.l0_heat_exchanger_permeation"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#HeatExchangerPermeation.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_13_heat_exchanger_permeation.l0_heat_exchanger_permeation",
+    "parentClass": "HeatExchangerPermeation"
+  },
+  {
+    "type": "method",
+    "name": "_outlet_fractions",
+    "description": "",
+    "path": "fusion/v0.3.0/api#HeatExchangerPermeation._outlet_fractions",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_13_heat_exchanger_permeation.l0_heat_exchanger_permeation",
+    "parentClass": "HeatExchangerPermeation"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fc_13_heat_exchanger_permeation.l1_double_wall_permeation",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fc_13_heat_exchanger_permeation-l1_double_wall_permeation",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_13_heat_exchanger_permeation.l1_double_wall_permeation"
+  },
+  {
+    "type": "class",
+    "name": "DoubleWallPermeation",
+    "description": "Double-wall heat exchanger: tritium permeating into a swept gas gap.",
+    "path": "fusion/v0.3.0/api#DoubleWallPermeation",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_13_heat_exchanger_permeation.l1_double_wall_permeation"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#DoubleWallPermeation.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_13_heat_exchanger_permeation.l1_double_wall_permeation",
+    "parentClass": "DoubleWallPermeation"
+  },
+  {
+    "type": "method",
+    "name": "_inner_flux",
+    "description": "Flux into the gap [mol/m2/s] and its derivatives wrt c [m/s] and p [mol/m2/s/Pa].",
+    "path": "fusion/v0.3.0/api#DoubleWallPermeation._inner_flux",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_13_heat_exchanger_permeation.l1_double_wall_permeation",
+    "parentClass": "DoubleWallPermeation"
+  },
+  {
+    "type": "method",
+    "name": "_outer_flux",
+    "description": "Flux through the outer wall [mol/m2/s] and its derivative [mol/m2/s/Pa].",
+    "path": "fusion/v0.3.0/api#DoubleWallPermeation._outer_flux",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_13_heat_exchanger_permeation.l1_double_wall_permeation",
+    "parentClass": "DoubleWallPermeation"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fc_13_heat_exchanger_permeation.l1_steam_generator_permeation",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fc_13_heat_exchanger_permeation-l1_steam_generator_permeation",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_13_heat_exchanger_permeation.l1_steam_generator_permeation"
+  },
+  {
+    "type": "class",
+    "name": "SteamGeneratorPermeation",
+    "description": "Steam generator: tritium permeating from the coolant gas into the steam.",
+    "path": "fusion/v0.3.0/api#SteamGeneratorPermeation",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_13_heat_exchanger_permeation.l1_steam_generator_permeation"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#SteamGeneratorPermeation.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_13_heat_exchanger_permeation.l1_steam_generator_permeation",
+    "parentClass": "SteamGeneratorPermeation"
+  },
+  {
+    "type": "method",
+    "name": "_flux",
+    "description": "Flux into the steam [mol/m2/s] and its derivative [mol/m2/s/Pa].",
+    "path": "fusion/v0.3.0/api#SteamGeneratorPermeation._flux",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_13_heat_exchanger_permeation.l1_steam_generator_permeation",
+    "parentClass": "SteamGeneratorPermeation"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fc_14_plasma_facing_component.l0_plasma_facing_component",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fc_14_plasma_facing_component-l0_plasma_facing_component",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_14_plasma_facing_component.l0_plasma_facing_component"
+  },
+  {
+    "type": "class",
+    "name": "PlasmaFacingComponent",
+    "description": "Plasma facing component as a residence time model (lowest fidelity).",
+    "path": "fusion/v0.3.0/api#PlasmaFacingComponent",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_14_plasma_facing_component.l0_plasma_facing_component"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#PlasmaFacingComponent.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_14_plasma_facing_component.l0_plasma_facing_component",
+    "parentClass": "PlasmaFacingComponent"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fc_14_plasma_facing_component.l1_plasma_facing_delay_lag",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fc_14_plasma_facing_component-l1_plasma_facing_delay_lag",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_14_plasma_facing_component.l1_plasma_facing_delay_lag"
+  },
+  {
+    "type": "class",
+    "name": "PlasmaFacingDelayLag",
+    "description": "Plasma facing component with a dead time and a first-order lag.",
+    "path": "fusion/v0.3.0/api#PlasmaFacingDelayLag",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_14_plasma_facing_component.l1_plasma_facing_delay_lag"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#PlasmaFacingDelayLag.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_14_plasma_facing_component.l1_plasma_facing_delay_lag",
+    "parentClass": "PlasmaFacingDelayLag"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fc_14_plasma_facing_component.l1_plasma_facing_implantation",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fc_14_plasma_facing_component-l1_plasma_facing_implantation",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_14_plasma_facing_component.l1_plasma_facing_implantation"
+  },
+  {
+    "type": "class",
+    "name": "PlasmaFacingImplantation",
+    "description": "Plasma facing wall at steady state: implanted tritium recycled or permeated.",
+    "path": "fusion/v0.3.0/api#PlasmaFacingImplantation",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_14_plasma_facing_component.l1_plasma_facing_implantation"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#PlasmaFacingImplantation.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_14_plasma_facing_component.l1_plasma_facing_implantation",
+    "parentClass": "PlasmaFacingImplantation"
+  },
+  {
+    "type": "method",
+    "name": "recombination_coefficient",
+    "description": "Recombination coefficient at a surface temperature, Eq. 26 [m4/mol/s].",
+    "path": "fusion/v0.3.0/api#PlasmaFacingImplantation.recombination_coefficient",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_14_plasma_facing_component.l1_plasma_facing_implantation",
+    "parentClass": "PlasmaFacingImplantation"
+  },
+  {
+    "type": "method",
+    "name": "_parameters",
+    "description": "Flux phi, W, alpha, gamma and the exponents x0/delta, x0/x_s at an inflow.",
+    "path": "fusion/v0.3.0/api#PlasmaFacingImplantation._parameters",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_14_plasma_facing_component.l1_plasma_facing_implantation",
+    "parentClass": "PlasmaFacingImplantation"
+  },
+  {
+    "type": "method",
+    "name": "permeated_fraction",
+    "description": "Fraction of the implanted tritium that permeates, Eq. 31 [-].",
+    "path": "fusion/v0.3.0/api#PlasmaFacingImplantation.permeated_fraction",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_14_plasma_facing_component.l1_plasma_facing_implantation",
+    "parentClass": "PlasmaFacingImplantation"
+  },
+  {
+    "type": "method",
+    "name": "mean_concentration",
+    "description": "Hydrogen concentration averaged over the wall, from Eq. 32 [mol/m3].",
+    "path": "fusion/v0.3.0/api#PlasmaFacingImplantation.mean_concentration",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_14_plasma_facing_component.l1_plasma_facing_implantation",
+    "parentClass": "PlasmaFacingImplantation"
+  },
+  {
+    "type": "function",
+    "name": "_mean_exp",
+    "description": "Mean of exp(z x) over x in [0, 1], (e^z - 1) / z.",
+    "path": "fusion/v0.3.0/api#_mean_exp",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_14_plasma_facing_component.l1_plasma_facing_implantation"
+  },
+  {
+    "type": "function",
+    "name": "_mean_exp_derivative",
+    "description": "Derivative of ``_mean_exp`` with respect to z, the mean of x exp(z x).",
+    "path": "fusion/v0.3.0/api#_mean_exp_derivative",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_14_plasma_facing_component.l1_plasma_facing_implantation"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fc_14_plasma_facing_component.l1_plasma_facing_trapping",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fc_14_plasma_facing_component-l1_plasma_facing_trapping",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_14_plasma_facing_component.l1_plasma_facing_trapping"
+  },
+  {
+    "type": "class",
+    "name": "PlasmaFacingTrapping",
+    "description": "Plasma facing component with mobile tritium and tritium held in traps.",
+    "path": "fusion/v0.3.0/api#PlasmaFacingTrapping",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_14_plasma_facing_component.l1_plasma_facing_trapping"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#PlasmaFacingTrapping.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_14_plasma_facing_component.l1_plasma_facing_trapping",
+    "parentClass": "PlasmaFacingTrapping"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fc_15_water_detritiation_system.l0_water_detritiation_system",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fc_15_water_detritiation_system-l0_water_detritiation_system",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_15_water_detritiation_system.l0_water_detritiation_system"
+  },
+  {
+    "type": "class",
+    "name": "WaterDetritiationSystem",
+    "description": "Water detritiation system as a residence time model (lowest fidelity).",
+    "path": "fusion/v0.3.0/api#WaterDetritiationSystem",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_15_water_detritiation_system.l0_water_detritiation_system"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#WaterDetritiationSystem.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_15_water_detritiation_system.l0_water_detritiation_system",
+    "parentClass": "WaterDetritiationSystem"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fc_15_water_detritiation_system.l1_water_detritiation_cece",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fc_15_water_detritiation_system-l1_water_detritiation_cece",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_15_water_detritiation_system.l1_water_detritiation_cece"
+  },
+  {
+    "type": "class",
+    "name": "WaterDetritiationCECE",
+    "description": "Water detritiation by combined electrolysis and catalytic exchange (CECE).",
+    "path": "fusion/v0.3.0/api#WaterDetritiationCECE",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_15_water_detritiation_system.l1_water_detritiation_cece"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#WaterDetritiationCECE.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_15_water_detritiation_system.l1_water_detritiation_cece",
+    "parentClass": "WaterDetritiationCECE"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fc_15_water_detritiation_system.l1_water_detritiation_staged_column",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fc_15_water_detritiation_system-l1_water_detritiation_staged_column",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_15_water_detritiation_system.l1_water_detritiation_staged_column"
+  },
+  {
+    "type": "class",
+    "name": "WaterDetritiationStagedColumn",
+    "description": "Water detritiation by CECE with a dynamic exchange column of N stages.",
+    "path": "fusion/v0.3.0/api#WaterDetritiationStagedColumn",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_15_water_detritiation_system.l1_water_detritiation_staged_column"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#WaterDetritiationStagedColumn.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_15_water_detritiation_system.l1_water_detritiation_staged_column",
+    "parentClass": "WaterDetritiationStagedColumn"
+  },
+  {
+    "type": "method",
+    "name": "_matrix",
+    "description": "System matrix of the linear stage and electrolyser balances [1/s].",
+    "path": "fusion/v0.3.0/api#WaterDetritiationStagedColumn._matrix",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_15_water_detritiation_system.l1_water_detritiation_staged_column",
+    "parentClass": "WaterDetritiationStagedColumn"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fc_16_gas_detritiation_system.l0_gas_detritiation_system",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fc_16_gas_detritiation_system-l0_gas_detritiation_system",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_16_gas_detritiation_system.l0_gas_detritiation_system"
+  },
+  {
+    "type": "class",
+    "name": "GasDetritiationSystem",
+    "description": "Gas detritiation system as a residence time model (lowest fidelity).",
+    "path": "fusion/v0.3.0/api#GasDetritiationSystem",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_16_gas_detritiation_system.l0_gas_detritiation_system"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#GasDetritiationSystem.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_16_gas_detritiation_system.l0_gas_detritiation_system",
+    "parentClass": "GasDetritiationSystem"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fc_16_gas_detritiation_system.l1_gas_detritiation_oxidiser_dryer",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fc_16_gas_detritiation_system-l1_gas_detritiation_oxidiser_dryer",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_16_gas_detritiation_system.l1_gas_detritiation_oxidiser_dryer"
+  },
+  {
+    "type": "class",
+    "name": "GasDetritiationOxidiserDryer",
+    "description": "Gas detritiation by catalytic oxidation and adsorption on swapping dryer beds.",
+    "path": "fusion/v0.3.0/api#GasDetritiationOxidiserDryer",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_16_gas_detritiation_system.l1_gas_detritiation_oxidiser_dryer"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#GasDetritiationOxidiserDryer.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_16_gas_detritiation_system.l1_gas_detritiation_oxidiser_dryer",
+    "parentClass": "GasDetritiationOxidiserDryer"
+  },
+  {
+    "type": "method",
+    "name": "_hto_to_dryer",
+    "description": "Tritium reaching the dryer as HTO, after the catalyst [mol/s].",
+    "path": "fusion/v0.3.0/api#GasDetritiationOxidiserDryer._hto_to_dryer",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_16_gas_detritiation_system.l1_gas_detritiation_oxidiser_dryer",
+    "parentClass": "GasDetritiationOxidiserDryer"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fc_16_gas_detritiation_system.l1_gas_detritiation_wet_scrubber",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fc_16_gas_detritiation_system-l1_gas_detritiation_wet_scrubber",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_16_gas_detritiation_system.l1_gas_detritiation_wet_scrubber"
+  },
+  {
+    "type": "class",
+    "name": "GasDetritiationWetScrubber",
+    "description": "Gas detritiation by isotope exchange between humid gas and water in a column.",
+    "path": "fusion/v0.3.0/api#GasDetritiationWetScrubber",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_16_gas_detritiation_system.l1_gas_detritiation_wet_scrubber"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#GasDetritiationWetScrubber.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_16_gas_detritiation_system.l1_gas_detritiation_wet_scrubber",
+    "parentClass": "GasDetritiationWetScrubber"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fc_17_air_detritiation_system.l0_air_detritiation_system",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fc_17_air_detritiation_system-l0_air_detritiation_system",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_17_air_detritiation_system.l0_air_detritiation_system"
+  },
+  {
+    "type": "class",
+    "name": "AirDetritiationSystem",
+    "description": "Air detritiation system as a residence time model (lowest fidelity).",
+    "path": "fusion/v0.3.0/api#AirDetritiationSystem",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_17_air_detritiation_system.l0_air_detritiation_system"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#AirDetritiationSystem.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_17_air_detritiation_system.l0_air_detritiation_system",
+    "parentClass": "AirDetritiationSystem"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fc_17_air_detritiation_system.l1_air_detritiation_room",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fc_17_air_detritiation_system-l1_air_detritiation_room",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_17_air_detritiation_system.l1_air_detritiation_room"
+  },
+  {
+    "type": "class",
+    "name": "AirDetritiationRoom",
+    "description": "Room air with HT to HTO conversion, wall soaking and a detritiation clean-up.",
+    "path": "fusion/v0.3.0/api#AirDetritiationRoom",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_17_air_detritiation_system.l1_air_detritiation_room"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#AirDetritiationRoom.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_17_air_detritiation_system.l1_air_detritiation_room",
+    "parentClass": "AirDetritiationRoom"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fc_18_stack.l0_stack",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fc_18_stack-l0_stack",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_18_stack.l0_stack"
+  },
+  {
+    "type": "class",
+    "name": "Stack",
+    "description": "Stack that accumulates the tritium released to the environment.",
+    "path": "fusion/v0.3.0/api#Stack",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_18_stack.l0_stack"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#Stack.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_18_stack.l0_stack",
+    "parentClass": "Stack"
+  },
+  {
+    "type": "method",
+    "name": "_outlet_fractions",
+    "description": "",
+    "path": "fusion/v0.3.0/api#Stack._outlet_fractions",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_18_stack.l0_stack",
+    "parentClass": "Stack"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fc_18_stack.l1_stack_plume_dose",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fc_18_stack-l1_stack_plume_dose",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_18_stack.l1_stack_plume_dose"
+  },
+  {
+    "type": "class",
+    "name": "StackPlumeDose",
+    "description": "Dose rate downwind of the stack from a sector-averaged Gaussian plume.",
+    "path": "fusion/v0.3.0/api#StackPlumeDose",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_18_stack.l1_stack_plume_dose"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#StackPlumeDose.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_18_stack.l1_stack_plume_dose",
+    "parentClass": "StackPlumeDose"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.fc_18_stack.l1_stack_release_dose",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-fc_18_stack-l1_stack_release_dose",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_18_stack.l1_stack_release_dose"
+  },
+  {
+    "type": "class",
+    "name": "StackReleaseDose",
+    "description": "Stack that counts the tritium released as HT and HTO and the dose it gives.",
+    "path": "fusion/v0.3.0/api#StackReleaseDose",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_18_stack.l1_stack_release_dose"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#StackReleaseDose.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_18_stack.l1_stack_release_dose",
+    "parentClass": "StackReleaseDose"
+  },
+  {
+    "type": "method",
+    "name": "_reset_period",
+    "description": "Set the release of the current accounting period to zero.",
+    "path": "fusion/v0.3.0/api#StackReleaseDose._reset_period",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.fc_18_stack.l1_stack_release_dose",
+    "parentClass": "StackReleaseDose"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.measurement.bubbler",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-measurement-bubbler",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.measurement.bubbler"
+  },
+  {
+    "type": "class",
+    "name": "Bubbler4",
+    "description": "Tritium bubbling system with sequential vial collection stages.",
+    "path": "fusion/v0.3.0/api#Bubbler4",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.measurement.bubbler"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#Bubbler4.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.measurement.bubbler",
+    "parentClass": "Bubbler4"
+  },
+  {
+    "type": "method",
+    "name": "_create_reset_event_vial",
+    "description": "Define event action function and return a `ScheduleList` event",
+    "path": "fusion/v0.3.0/api#Bubbler4._create_reset_event_vial",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.measurement.bubbler",
+    "parentClass": "Bubbler4"
+  },
+  {
+    "type": "method",
+    "name": "_create_reset_events",
+    "description": "Create reset events for all vials based on the replacement times.",
+    "path": "fusion/v0.3.0/api#Bubbler4._create_reset_events",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.measurement.bubbler",
+    "parentClass": "Bubbler4"
+  },
+  {
+    "type": "module",
+    "name": "pathsim_fusion.tritium.measurement.ionisation_chamber",
+    "description": "",
+    "path": "fusion/v0.3.0/api#pathsim_fusion-tritium-measurement-ionisation_chamber",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.measurement.ionisation_chamber"
+  },
+  {
+    "type": "class",
+    "name": "IonisationChamber",
+    "description": "Flow-through ionisation chamber for tritium detection.",
+    "path": "fusion/v0.3.0/api#IonisationChamber",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.measurement.ionisation_chamber"
+  },
+  {
+    "type": "method",
+    "name": "__init__",
+    "description": "",
+    "path": "fusion/v0.3.0/api#IonisationChamber.__init__",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.measurement.ionisation_chamber",
+    "parentClass": "IonisationChamber"
+  },
+  {
+    "type": "method",
+    "name": "_efficiency",
+    "description": "Detection efficiency at a given concentration.",
+    "path": "fusion/v0.3.0/api#IonisationChamber._efficiency",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.measurement.ionisation_chamber",
+    "parentClass": "IonisationChamber"
+  },
+  {
+    "type": "method",
+    "name": "_eval",
+    "description": "",
+    "path": "fusion/v0.3.0/api#IonisationChamber._eval",
+    "packageId": "fusion",
+    "moduleName": "pathsim_fusion.tritium.measurement.ionisation_chamber",
+    "parentClass": "IonisationChamber"
+  },
+  {
+    "type": "example",
+    "name": "A Minimal Tritium Fuel Cycle",
+    "description": "The simplest closed tritium fuel cycle has four components: a storage that holds the fuel, the plasma that burns a small part of it, a breeding blanket that breeds new tritium, and an extraction sy...",
+    "path": "fusion/v0.3.0/examples/fuel-cycle-basic",
+    "packageId": "fusion",
+    "moduleName": "advanced",
+    "tags": []
+  },
+  {
+    "type": "example",
+    "name": "ARC Fuel Cycle against TMAP8",
+    "description": "The ARC fuel cycle of Meschini et al., Nucl. Fusion 63, 126005 (2023), is one of the benchmark cases of TMAP8, the tritium transport code of Idaho National Laboratory. The TMAP8 repository stores i...",
+    "path": "fusion/v0.3.0/examples/a9-fuel-cycle-arc-tmap8",
+    "packageId": "fusion",
+    "moduleName": "advanced",
+    "tags": []
+  },
+  {
+    "type": "example",
+    "name": "ARC Fuel Cycle with a Bubble Column",
+    "description": "Delaporte-Mathurin et al. (2026, arXiv:2603.25751) built the residence time model of the ARC fuel cycle in PathView and replaced the tritium extraction system by a model of a bubble column, the Gas...",
+    "path": "fusion/v0.3.0/examples/a8-fuel-cycle-arc-glc",
+    "packageId": "fusion",
+    "moduleName": "advanced",
+    "tags": []
+  },
+  {
+    "type": "example",
+    "name": "ARC Tritium Fuel Cycle",
+    "description": "The residence time model of the tritium fuel cycle of an ARC-class fusion power plant, from Meschini et al., Nucl. Fusion 63, 126005 (2023), built from the fuel cycle component blocks of pathsim_fu...",
+    "path": "fusion/v0.3.0/examples/fuel-cycle-arc",
+    "packageId": "fusion",
+    "moduleName": "advanced",
+    "tags": []
+  },
+  {
+    "type": "example",
+    "name": "Fuel Cycle of Abdou et al. (2021)",
+    "description": "Abdou et al., Nucl. Fusion 61, 013001 (2021), assessed tritium self-sufficiency with a residence time model of the fuel cycle of a 3 GW fusion plant. TMAP8, the tritium transport code of Idaho Nati...",
+    "path": "fusion/v0.3.0/examples/a15-fuel-cycle-abdou",
+    "packageId": "fusion",
+    "moduleName": "advanced",
+    "tags": []
+  },
+  {
+    "type": "example",
+    "name": "Plant Power Balance at L0",
+    "description": "At the lowest fidelity the balance of plant only passes power: heat from the reactor, through the exchangers to the power cycle, out as electricity, less what the plant uses itself. That is enough ...",
+    "path": "fusion/v0.3.0/examples/plant-power-balance-l0",
+    "packageId": "fusion",
+    "moduleName": "advanced",
+    "tags": []
+  },
+  {
+    "type": "example",
+    "name": "Pulse and Dwell Power Schedule",
+    "description": "A tokamak with inductive current drive cannot burn continuously. It alternates a burn at full power with a dwell, in which the central solenoid is recharged and only the decay heat of the blanket r...",
+    "path": "fusion/v0.3.0/examples/pulsed-power-source",
+    "packageId": "fusion",
+    "moduleName": "advanced",
+    "tags": []
+  },
+  {
+    "type": "example",
+    "name": "Steam Turbine Governor",
+    "description": "The governor positions the turbine steam valves. It keeps the shaft speed, and with it the grid frequency, near its set point, and sets how much power the unit delivers. When the frequency falls it...",
+    "path": "fusion/v0.3.0/examples/turbine-governor",
+    "packageId": "fusion",
+    "moduleName": "advanced",
+    "tags": []
+  },
+  {
+    "type": "example",
+    "name": "Turbine-Generator Shaft and Grid Frequency",
+    "description": "The turbine rotors and the generator rotor of a power plant are bolted into one long shaft that turns in step with the grid. Its kinetic energy is what keeps the frequency from jumping when the bal...",
+    "path": "fusion/v0.3.0/examples/shaft-generator",
+    "packageId": "fusion",
+    "moduleName": "advanced",
+    "tags": []
+  },
+  {
+    "type": "example",
+    "name": "Tritium Detection with an Ionisation Chamber",
+    "description": "A flow-through ionisation chamber measures the tritium concentration of a gas stream, for example the purge gas of a breeding blanket. The stream passes through the chamber unchanged, and the chamb...",
+    "path": "fusion/v0.3.0/examples/ionisation-chamber",
+    "packageId": "fusion",
+    "moduleName": "fusion",
+    "tags": [
+      "tritium",
+      "detection"
+    ]
+  },
+  {
+    "type": "example",
+    "name": "Tritium Sampling with a Bubbler",
+    "description": "A bubbler collects tritium from a gas stream for measurement and inventory tracking. The gas bubbles through a series of liquid filled vials. Soluble tritium (HTO) is retained in the vials, insolub...",
+    "path": "fusion/v0.3.0/examples/bubbler",
+    "packageId": "fusion",
+    "moduleName": "fusion",
+    "tags": [
+      "tritium",
+      "sampling",
+      "events"
+    ]
+  }
+]
