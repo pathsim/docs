@@ -8,7 +8,7 @@
 	import { processCrossRefs, lookupRef, crossrefIndexStore } from '$lib/utils/crossref';
 	import { searchTarget } from '$lib/stores/searchNavigation';
 	import { createCopyButton } from '$lib/utils/copyButton';
-	import { formatParameterLists } from '$lib/utils/docstringHtml';
+	import { formatDocstring } from '$lib/utils/docstringHtml';
 
 	interface Props {
 		html: string;
@@ -296,7 +296,7 @@
 			hasRendered = true;
 			tick().then(() => {
 				if (!container) return;
-				formatParameterLists(container);
+				formatDocstring(container);
 				linkParameterTypes();
 				renderMath();
 				renderCodeBlocks();
@@ -380,7 +380,7 @@
 
 	/* Code block styles are in app.css */
 
-	/* Parameter lists (definition lists restructured by formatParameterLists):
+	/* Parameter lists (definition lists and footnotes restructured by formatDocstring):
 	   a panel with one row per entry, the name and the type left of the
 	   description, stacked when the documentation is narrow */
 	.docstring-content :global(.param-list) {
