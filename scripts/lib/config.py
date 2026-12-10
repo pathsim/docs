@@ -248,6 +248,17 @@ CATEGORY_MAPPINGS = {
     # Fusion
     "ionisation_chamber": ("fusion", ["tritium", "detection"]),
     "bubbler": ("fusion", ["tritium", "sampling", "events"]),
+    "fuel_cycle_basic": ("fusion", ["tritium", "fuel-cycle", "basics"]),
+    "fuel_cycle_arc": ("fusion", ["tritium", "fuel-cycle"]),
+    "a8_fuel_cycle_arc_glc": ("fusion", ["tritium", "fuel-cycle", "benchmark"]),
+    "a9_fuel_cycle_arc_tmap8": ("fusion", ["tritium", "fuel-cycle", "benchmark"]),
+    "a15_fuel_cycle_abdou": ("fusion", ["tritium", "fuel-cycle", "benchmark"]),
+
+    # Fusion Power Plant
+    "pulsed_power_source": ("fusion-power", ["power", "pulsed"]),
+    "shaft_generator": ("fusion-power", ["power", "grid", "frequency"]),
+    "turbine_governor": ("fusion-power", ["power", "control", "frequency"]),
+    "plant_power_balance_l0": ("fusion-power", ["power", "energy-balance"]),
 }
 
 # Non-executable notebooks
@@ -277,6 +288,7 @@ CATEGORIES = [
     {"id": "rf-engineering", "title": "RF Engineering", "order": 8},
     {"id": "fmu", "title": "FMU Integration", "order": 9},
     {"id": "fusion", "title": "Fusion Fuel Cycle", "order": 10},
+    {"id": "fusion-power", "title": "Fusion Power Plant", "order": 11},
 ]
 
 # Execution settings
