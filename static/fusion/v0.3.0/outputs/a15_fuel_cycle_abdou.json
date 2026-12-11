@@ -1,7 +1,24 @@
 {
-  "cells": {},
-  "executedAt": "2026-12-10T22:05:44.501241+00:00",
-  "duration": 305187,
-  "success": false,
-  "error": "edtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/nbconvert/preprocessors/execute.py\", line 111, in preprocess\n    self.preprocess_cell(cell, resources, index)\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/nbconvert/preprocessors/execute.py\", line 132, in preprocess_cell\n    cell = self.execute_cell(cell, index, store_history=True)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/jupyter_core/utils/__init__.py\", line 165, in wrapped\n    return loop.run_until_complete(inner)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/asyncio/base_events.py\", line 654, in run_until_complete\n    return future.result()\n           ^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/nbclient/client.py\", line 1005, in async_execute_cell\n    exec_reply = await self.task_poll_for_reply\n                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/nbclient/client.py\", line 806, in _async_poll_for_reply\n    error_on_timeout_execute_reply = await self._async_handle_timeout(timeout, cell)\n                                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/nbclient/client.py\", line 856, in _async_handle_timeout\n    raise CellTimeoutError.error_from_timeout_and_cell(\nnbclient.exceptions.CellTimeoutError: A cell timed out while it was being executed, after 300 seconds.\nThe message was: Cell execution timed out.\nHere is a preview of the cell contents:\n-------------------\n['sco = Scope(labels=names)', '', 'connections = [', '    Connection(plasma, fuelling, breeding, to_fw, to_div, to_vp),', '    # plasma and breeding']\n...\n['    tolerance_fpi=1e-7,', '    log=True,', ')', '', 'sim.run(duration)']\n-------------------"
+  "cells": {
+    "9": {
+      "stdout": "13:25:21 - INFO - LOGGING (log: True)\n13:25:21 - INFO - BLOCKS (total: 21, dynamic: 11, static: 10, eventful: 0)\n13:25:21 - INFO - GRAPH (nodes: 21, edges: 42, alg. depth: 2, loop depth: 0, runtime: 0.676ms)\n13:25:21 - INFO - STARTING -> TRANSIENT (Duration: 946080000.00s)\n13:27:43 - INFO - --------------------   1% | 02:21<14:21 | 16.8 it/s\n13:27:47 - INFO - --------------------   2% | 02:26<10.2s | 43.7 it/s\n13:27:48 - INFO - #-------------------   5% | 02:27<25.1s | 21.6 it/s\n13:27:49 - INFO - #-------------------   8% | 02:28<7.4s | 26.6 it/s\n13:27:50 - INFO - ##------------------  11% | 02:29<22.9s | 21.3 it/s\n13:27:52 - INFO - ##------------------  12% | 02:30<22.4s | 27.2 it/s\n13:27:53 - INFO - ###-----------------  16% | 02:31<9.9s | 21.7 it/s\n13:27:54 - INFO - ###-----------------  19% | 02:32<01:46 | 24.4 it/s\n13:27:55 - INFO - ####----------------  20% | 02:33<7.2s | 51.4 it/s\n13:27:56 - INFO - ####----------------  21% | 02:34<17.3s | 52.0 it/s\n13:27:57 - INFO - ######--------------  30% | 02:35<10.7s | 18.5 it/s\n13:27:58 - INFO - ######--------------  31% | 02:36<21.2s | 39.7 it/s\n13:27:59 - INFO - ######--------------  34% | 02:37<22.2s | 19.4 it/s\n13:28:00 - INFO - #######-------------  37% | 02:38<8.3s | 20.1 it/s\n13:28:01 - INFO - #######-------------  39% | 02:39<8.3s | 27.3 it/s\n13:28:02 - INFO - ########------------  40% | 02:40<8.4s | 23.6 it/s\n13:28:03 - INFO - ########------------  42% | 02:41<13.1s | 28.0 it/s\n13:28:03 - INFO - ############--------  63% | 02:42<0.1s | 46.0 it/s\n13:28:03 - INFO - ################----  81% | 02:42<0.1s | 33.6 it/s\n13:28:05 - INFO - #################---  87% | 02:43<3.8s | 18.1 it/s\n13:28:06 - INFO - #################---  88% | 02:44<3.2s | 32.2 it/s\n13:28:07 - INFO - ##################--  90% | 02:45<1.1s | 29.8 it/s\n13:28:07 - INFO - #################### 100% | 02:45<--:-- | 57.1 it/s\n13:28:07 - INFO - FINISHED -> TRANSIENT (total steps: 1669, successful: 492, runtime: 165440.13 ms)\n",
+      "stderr": null,
+      "figures": []
+    },
+    "13": {
+      "stdout": null,
+      "stderr": null,
+      "figures": [
+        "a15_fuel_cycle_abdou_0.svg"
+      ]
+    },
+    "15": {
+      "stdout": "                      PathSim/paper  PathSim/TMAP8\nbreeding zone               1.2e-01        4.7e-02\ntritium extraction          8.9e-02        8.0e-02\nisotope separation          4.4e-02        7.6e-03\nstorage                     4.9e-02        4.4e-02\n\nstorage after 30 years: PathSim 1312 kg, TMAP8 1256 kg\nlowest storage inventory: 127.4 kg after 3.8 days\n",
+      "stderr": null,
+      "figures": []
+    }
+  },
+  "executedAt": "2026-12-11T13:28:08.294105+00:00",
+  "duration": 169295,
+  "success": true
 }
