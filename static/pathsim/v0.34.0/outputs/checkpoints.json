@@ -1,0 +1,36 @@
+{
+  "cells": {
+    "9": {
+      "stdout": "09:09:29 - INFO - LOGGING (log: True)\n09:09:29 - INFO - BLOCKS (total: 4, dynamic: 2, static: 2, eventful: 0)\n09:09:29 - INFO - GRAPH (nodes: 4, edges: 6, alg. depth: 2, loop depth: 0, runtime: 0.063ms)\n09:09:29 - INFO - STARTING -> TRANSIENT (Duration: 60.00s)\n09:09:29 - INFO - --------------------   1% | 0.0s<0.5s | 11318.7 it/s\n09:09:29 - INFO - ####----------------  20% | 0.1s<0.4s | 11428.8 it/s\n09:09:29 - INFO - ########------------  40% | 0.3s<0.3s | 11504.8 it/s\n09:09:29 - INFO - ############--------  60% | 0.4s<0.2s | 11128.4 it/s\n09:09:29 - INFO - ################----  80% | 0.5s<0.1s | 11350.6 it/s\n09:09:29 - INFO - FINISHED -> TRANSIENT (total steps: 6000, successful: 6000, runtime: 573.80 ms)\n",
+      "stderr": null,
+      "figures": [
+        "checkpoints_0.svg"
+      ]
+    },
+    "12": {
+      "stdout": "Checkpoint saved at t = 60.0s\n",
+      "stderr": null,
+      "figures": []
+    },
+    "14": {
+      "stdout": "PathSim version: 0.34.0\nSimulation time: 60.0s\nSolver: SSPRK22\nBlocks saved:\n  ODE_0 (ODE)\n  ODE_1 (ODE)\n  Function_0 (Function)\n  Scope_0 (Scope)\n",
+      "stderr": null,
+      "figures": []
+    },
+    "17": {
+      "stdout": "09:09:30 - INFO - LOGGING (log: True)\n09:09:30 - INFO - BLOCKS (total: 4, dynamic: 2, static: 2, eventful: 0)\n09:09:30 - INFO - GRAPH (nodes: 4, edges: 6, alg. depth: 2, loop depth: 0, runtime: 0.051ms)\n09:09:30 - INFO - STARTING -> TRANSIENT (Duration: 60.00s)\n09:09:30 - INFO - --------------------   1% | 0.0s<0.5s | 11399.0 it/s\n09:09:30 - INFO - ####----------------  20% | 0.1s<0.4s | 11382.0 it/s\n09:09:30 - INFO - ########------------  40% | 0.2s<0.3s | 11023.6 it/s\n09:09:30 - INFO - ############--------  60% | 0.3s<0.2s | 12581.9 it/s\n09:09:30 - INFO - ################----  80% | 0.4s<0.1s | 11974.7 it/s\n09:09:30 - INFO - #################### 100% | 0.5s<--:-- | 16250.8 it/s\n09:09:30 - INFO - FINISHED -> TRANSIENT (total steps: 6000, successful: 6000, runtime: 529.51 ms)\n09:09:30 - INFO - LOGGING (log: True)\n09:09:30 - INFO - BLOCKS (total: 4, dynamic: 2, static: 2, eventful: 0)\n09:09:30 - INFO - GRAPH (nodes: 4, edges: 6, alg. depth: 2, loop depth: 0, runtime: 0.038ms)\n09:09:30 - INFO - STARTING -> TRANSIENT (Duration: 60.00s)\n09:09:30 - INFO - --------------------   1% | 0.0s<0.3s | 18935.5 it/s\n09:09:30 - INFO - ####----------------  20% | 0.1s<0.4s | 11548.6 it/s\n09:09:30 - INFO - ########------------  40% | 0.2s<0.3s | 10578.2 it/s\n09:09:30 - INFO - ############--------  60% | 0.3s<0.2s | 11551.7 it/s\n09:09:30 - INFO - ################----  80% | 0.4s<0.1s | 12614.6 it/s\n09:09:31 - INFO - #################### 100% | 0.5s<--:-- | 10757.7 it/s\n09:09:31 - INFO - FINISHED -> TRANSIENT (total steps: 6000, successful: 6000, runtime: 538.92 ms)\n09:09:31 - INFO - LOGGING (log: True)\n09:09:31 - INFO - BLOCKS (total: 4, dynamic: 2, static: 2, eventful: 0)\n09:09:31 - INFO - GRAPH (nodes: 4, edges: 6, alg. depth: 2, loop depth: 0, runtime: 0.044ms)\n09:09:31 - INFO - STARTING -> TRANSIENT (Duration: 60.00s)\n09:09:31 - INFO - --------------------   1% | 0.0s<0.4s | 14639.8 it/s\n09:09:31 - INFO - ####----------------  20% | 0.1s<0.4s | 13528.8 it/s\n09:09:31 - INFO - ########------------  40% | 0.2s<0.2s | 16405.8 it/s\n09:09:31 - INFO - ############--------  60% | 0.3s<0.2s | 12460.6 it/s\n09:09:31 - INFO - ################----  80% | 0.4s<0.1s | 12386.3 it/s\n09:09:31 - INFO - #################### 100% | 0.5s<--:-- | 11990.4 it/s\n09:09:31 - INFO - FINISHED -> TRANSIENT (total steps: 6000, successful: 6000, runtime: 541.01 ms)\n",
+      "stderr": null,
+      "figures": []
+    },
+    "19": {
+      "stdout": null,
+      "stderr": null,
+      "figures": [
+        "checkpoints_1.svg"
+      ]
+    }
+  },
+  "executedAt": "2026-12-12T09:09:32.250288+00:00",
+  "duration": 5569,
+  "success": true
+}
