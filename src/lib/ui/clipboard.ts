@@ -28,5 +28,3 @@ export async function copyToClipboard(
 		return false;
 	}
 }
-
-export const copy = copyToClipboard;

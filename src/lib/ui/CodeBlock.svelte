@@ -93,16 +93,6 @@
 			// Create theme compartment for efficient theme switching
 			themeCompartment = new cmModules.Compartment();
 
-			// Setup update listener for editable mode
-			const updateListener = editable
-				? cmModules.EditorView.updateListener.of((update) => {
-						if (update.docChanged) {
-							currentCode = update.state.doc.toString();
-							onchange?.(currentCode);
-						}
-					})
-				: [];
-
 			// Create keymaps for run actions and navigation
 			// Ctrl+Enter: Run and advance to next cell
 			// Ctrl+Shift+Enter: Run only (stay in current cell)
@@ -119,14 +109,15 @@
 
 			editorView = new cmModules.EditorView({
 				doc: code,
-				extensions: [
-					createEditorExtensions(cmModules, isDark, {
-						readOnly: !editable,
-						themeCompartment,
-						keymaps: runKeymaps
-					}),
-					...(Array.isArray(updateListener) ? updateListener : [updateListener])
-				],
+				extensions: createEditorExtensions(cmModules, isDark, {
+					readOnly: !editable,
+					themeCompartment,
+					keymaps: runKeymaps,
+					onDocChange: editable ? (value) => {
+						currentCode = value;
+						onchange?.(value);
+					} : undefined
+				}),
 				parent: editorContainer
 			});
 
