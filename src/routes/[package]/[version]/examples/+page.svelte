@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { onDestroy } from 'svelte';
 	import { base } from '$app/paths';
-	import Tooltip from '$lib/components/common/Tooltip.svelte';
 	import { packages, type PackageId } from '$lib/config/packages';
 	import { groupByCategory, type NotebookMeta, type Category } from '$lib/notebook/manifest';
 	import { exampleGroupsStore } from '$lib/stores/examplesContext';
@@ -51,8 +50,6 @@
 	<title>{pkg.name} - Examples ({data.resolvedTag})</title>
 	<meta name="description" content="{pkg.name} example notebooks" />
 </svelte:head>
-
-<Tooltip />
 
 <div class="hero">
 	<img src="{base}/{pkg.logo}" alt={pkg.name} class="hero-logo" />

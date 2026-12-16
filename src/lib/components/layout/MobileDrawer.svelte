@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { base } from '$app/paths';
-	import Icon from '$lib/components/common/Icon.svelte';
+	import Icon from '$lib/ui/Icon.svelte';
 	import Sidebar from './Sidebar.svelte';
 	import { packages, packageOrder, type PackageId } from '$lib/config/packages';
 
@@ -12,31 +12,24 @@
 
 	let { open, packageId, onClose }: Props = $props();
 
-	// Close on escape key
-	function handleKeydown(event: KeyboardEvent) {
-		if (event.key === 'Escape') {
-			onClose();
-		}
+	function showDrawer(dialog: HTMLDialogElement) {
+		dialog.showModal();
+		return { destroy: () => dialog.close() };
 	}
-
-	// Prevent body scroll when open
-	$effect(() => {
-		if (open) {
-			document.body.style.overflow = 'hidden';
-		} else {
-			document.body.style.overflow = '';
-		}
-		return () => {
-			document.body.style.overflow = '';
-		};
-	});
 </script>
 
-<svelte:window onkeydown={handleKeydown} />
-
 {#if open}
-	<div class="drawer-backdrop" onclick={onClose} role="presentation"></div>
-	<div class="drawer" role="dialog" aria-modal="true" aria-label="Navigation menu">
+	<dialog
+		class="drawer"
+		use:showDrawer
+		aria-label="Navigation menu"
+		onclose={onClose}
+		onpointerdown={(event) => {
+			if (event.target === event.currentTarget && event.clientX > event.currentTarget.getBoundingClientRect().right) {
+				onClose();
+			}
+		}}
+	>
 		<div class="drawer-header">
 			<span class="drawer-title">Navigation</span>
 			<button class="icon-btn" onclick={onClose} aria-label="Close menu">
@@ -45,13 +38,14 @@
 		</div>
 		<div class="drawer-content">
 			<!-- Package selector for mobile -->
-			<nav class="mobile-package-nav">
+			<nav class="mobile-package-nav" aria-label="Packages">
 				{#each packageOrder as id}
 					{@const pkg = packages[id]}
 					<a
 						href="{base}/{pkg.docs}"
 						class="mobile-package-link"
 						class:active={packageId === id}
+						aria-current={packageId === id ? 'location' : undefined}
 						onclick={onClose}
 					>
 						{pkg.name}
@@ -61,19 +55,16 @@
 
 			{#if packageId}
 				<div class="drawer-divider"></div>
-				<Sidebar {packageId} />
+				<Sidebar {packageId} onNavigate={onClose} />
 			{/if}
 		</div>
-	</div>
+	</dialog>
 {/if}
 
 <style>
-	.drawer-backdrop {
-		position: fixed;
-		inset: 0;
-		background: rgba(0, 0, 0, 0.5);
+	.drawer::backdrop {
+		background: color-mix(in srgb, var(--surface) 50%, transparent);
 		backdrop-filter: blur(4px);
-		z-index: 200;
 	}
 
 	.drawer {
@@ -84,11 +75,22 @@
 		width: 300px;
 		max-width: 85vw;
 		background: var(--surface);
+		border: none;
 		border-right: 1px solid var(--border);
-		z-index: 201;
+		height: 100%;
+		max-height: none;
+		margin: 0;
+		padding: 0;
+		color: inherit;
 		display: flex;
 		flex-direction: column;
-		animation: slideIn 0.2s ease;
+		animation: slideIn var(--transition-normal);
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		.drawer {
+			animation: none;
+		}
 	}
 
 	@keyframes slideIn {

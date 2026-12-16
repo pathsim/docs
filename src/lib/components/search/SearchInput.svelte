@@ -1,22 +1,34 @@
 <script lang="ts">
-	import Icon from '$lib/components/common/Icon.svelte';
+	import Icon from '$lib/ui/Icon.svelte';
 
 	interface Props {
 		value: string;
 		isSearching?: boolean;
 		placeholder?: string;
-		inputRef?: HTMLInputElement | null;
-		onkeydown?: (event: KeyboardEvent) => void;
 	}
 
-	let {
-		value = $bindable(''),
-		isSearching = false,
-		placeholder = 'Search docs...',
-		inputRef = $bindable(null),
-		onkeydown
-	}: Props = $props();
+	let { value = $bindable(''), isSearching = false, placeholder = 'Search docs...' }: Props = $props();
+	let input: HTMLInputElement;
+
+	function focusSearch(event: KeyboardEvent) {
+		if ((event.ctrlKey || event.metaKey) && event.key === 'f' && input.getClientRects().length) {
+			event.preventDefault();
+			input.focus();
+		}
+	}
+
+	function clearSearch(event: KeyboardEvent) {
+		if (event.key !== 'Escape') return;
+		if (value) {
+			event.preventDefault();
+			value = '';
+		} else {
+			input.blur();
+		}
+	}
 </script>
+
+<svelte:window onkeydown={focusSearch} />
 
 <div class="search-input-wrapper">
 	<span class="search-icon"><Icon name="search" size={14} /></span>
@@ -24,14 +36,15 @@
 		type="text"
 		{placeholder}
 		bind:value
-		bind:this={inputRef}
+		bind:this={input}
+		aria-label={placeholder}
 		class="search-input"
-		{onkeydown}
+		onkeydown={clearSearch}
 	/>
 	{#if isSearching}
 		<span class="search-spinner"></span>
 	{:else if value}
-		<button class="clear-btn" onclick={() => (value = '')}>
+		<button class="clear-btn" aria-label="Clear search" onclick={() => (value = '')}>
 			<Icon name="x" size={12} />
 		</button>
 	{/if}
@@ -43,6 +56,7 @@
 		align-items: center;
 		gap: var(--space-sm);
 		flex: 1;
+		min-width: 0;
 	}
 
 	.search-icon {
@@ -52,6 +66,7 @@
 
 	.search-input {
 		flex: 1;
+		min-width: 0;
 		background: transparent;
 		border: none;
 		border-radius: 0;

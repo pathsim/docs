@@ -33,132 +33,6 @@ npm run build
 npm run preview
 ```
 
-## Project Structure
-
-```
-src/
-├── lib/
-│   ├── api/               # API data system
-│   │   ├── versions.ts    # Version loading utilities, manifest types
-│   │   └── generated/     # TypeScript types (index.ts)
-│   ├── components/
-│   │   ├── api/           # API documentation components
-│   │   │   ├── ModuleDoc.svelte
-│   │   │   ├── ClassDoc.svelte
-│   │   │   ├── FunctionDoc.svelte
-│   │   │   ├── DocstringRenderer.svelte
-│   │   │   ├── TypeRef.svelte
-│   │   │   └── ApiToc.svelte
-│   │   ├── common/        # Shared UI components
-│   │   │   ├── Icon.svelte
-│   │   │   ├── Tooltip.svelte
-│   │   │   ├── CodeBlock.svelte
-│   │   │   ├── NotebookCell.svelte
-│   │   │   ├── MarkdownRenderer.svelte
-│   │   │   └── RstRenderer.svelte
-│   │   ├── layout/        # Page layout
-│   │   │   ├── Header.svelte
-│   │   │   ├── Sidebar.svelte      # Includes version selector
-│   │   │   ├── MobileDrawer.svelte
-│   │   │   └── DocLayout.svelte
-│   │   ├── notebook/      # Jupyter notebook rendering
-│   │   │   ├── Notebook.svelte
-│   │   │   ├── CodeCell.svelte
-│   │   │   ├── MarkdownCell.svelte
-│   │   │   └── CellOutput.svelte
-│   │   ├── examples/      # Examples page components
-│   │   │   └── ExamplesToc.svelte
-│   │   ├── search/        # Search UI components
-│   │   │   ├── SearchInput.svelte
-│   │   │   └── SearchResult.svelte
-│   │   └── pages/         # Full page components
-│   │       ├── PackageOverview.svelte
-│   │       └── PackageApi.svelte
-│   ├── config/            # Centralized configuration
-│   │   ├── packages.ts    # Package metadata, links, features, installation
-│   │   ├── pyodide.ts     # Python runtime config
-│   │   └── links.ts       # External URLs
-│   ├── notebook/          # Notebook parsing and loading
-│   │   ├── types.ts
-│   │   ├── parser.ts
-│   │   └── loader.ts      # Version manifest and notebook loading
-│   ├── pyodide/           # Python execution (Web Worker)
-│   │   ├── index.ts       # Main thread bridge
-│   │   ├── worker.ts      # Web Worker implementation
-│   │   └── types.ts       # Message protocol types
-│   ├── semantic/          # Semantic search (client-side)
-│   │   ├── model.ts       # Embedding model loader (e5-small-v2)
-│   │   ├── similarity.ts  # Cosine similarity search
-│   │   └── index.ts       # Public API
-│   ├── stores/            # Svelte stores
-│   │   ├── apiContext.ts
-│   │   ├── examplesContext.ts
-│   │   ├── notebookStore.ts
-│   │   ├── pyodideStore.ts
-│   │   ├── versionStore.ts        # Per-package version persistence
-│   │   ├── packageVersionsStore.ts # Pyodide package versions
-│   │   ├── searchNavigation.ts
-│   │   └── themeStore.ts
-│   └── utils/
-│       ├── search.ts      # Search with dynamic index loading
-│       ├── crossref.ts    # Cross-reference linking
-│       ├── codemirror.ts  # Editor setup
-│       └── clipboard.ts
-├── routes/
-│   ├── +page.svelte       # Home (search, package cards)
-│   ├── +layout.svelte     # Root layout
-│   ├── pathsim/           # Static package routes (overview only)
-│   │   └── +page.svelte
-│   ├── chem/
-│   │   └── +page.svelte
-│   ├── vehicle/
-│   │   └── +page.svelte
-│   └── [package]/         # Dynamic versioned routes
-│       ├── +layout.ts     # Package layout loader
-│       ├── [version]/
-│       │   ├── +layout.ts     # Version validation, manifest loading
-│       │   ├── +layout.svelte # Version context provider
-│       │   ├── api/
-│       │   │   ├── +page.ts   # Load versioned API data
-│       │   │   └── +page.svelte
-│       │   └── examples/
-│       │       ├── +page.ts   # Load versioned notebook list
-│       │       ├── +page.svelte
-│       │       └── [slug]/
-│       │           ├── +page.ts   # Load versioned notebook
-│       │           └── +page.svelte
-└── app.css                # Global design system
-
-scripts/
-├── build.py               # Main build script (API, notebooks, indexes)
-├── build-indexes.py       # Standalone index generation
-├── build-embeddings.py    # Generate semantic search embeddings
-├── rebuild-manifests.py   # Rebuild notebook manifests (metadata only)
-├── requirements.txt
-└── lib/
-    ├── config.py          # Build configuration (min versions, paths)
-    ├── api.py             # API extraction using Griffe
-    ├── notebooks.py       # Notebook processing (incl. thumbnail extraction)
-    ├── git.py             # Git operations (tags, checkout)
-    └── executor.py        # Parallel execution utilities
-
-static/
-├── {package}/             # Per-package versioned content
-│   ├── manifest.json      # Package manifest (versions, latest)
-│   └── {tag}/             # Per-version content (e.g., v0.16.4)
-│       ├── api.json           # API documentation
-│       ├── manifest.json      # Notebook metadata (incl. thumbnails)
-│       ├── search-index.json  # Versioned keyword search index
-│       ├── crossref-index.json # Versioned crossref index
-│       ├── embeddings-index.json # Versioned semantic search embeddings
-│       ├── notebooks/         # Jupyter notebook files
-│       ├── outputs/           # Pre-computed cell outputs
-│       └── figures/           # Pre-rendered figures
-└── *.png                  # Logo files
-```
-
----
-
 ## Architecture Overview
 
 ### Data Flow
@@ -459,30 +333,9 @@ export const TIMEOUTS = { INIT: 120000, EXECUTION: 60000 };
 
 ## Design System
 
-Global styles in `app.css` with CSS custom properties:
-
-### Colors
-
-| Variable | Dark | Light |
-|----------|------|-------|
-| `--surface` | #08080c | #f0f0f4 |
-| `--surface-raised` | #1c1c26 | #ffffff |
-| `--text` | #f0f0f5 | #1a1a1f |
-| `--accent` | #0070c0 | #0070c0 |
-
-### Typography
-
-- **UI Font**: Inter
-- **Code Font**: JetBrains Mono
-- **Sizes**: 12px (base), 14px (md), 16px (lg)
-
-### Components
-
-- `.panel`, `.tile`, `.card` - Container styles
-- `.elevated` - Subtle shadow effect
-- `.crossref` - Cross-reference link styling
-
----
+The site uses the components and design tokens from [pathsim/ui](https://github.com/pathsim/ui).
+The docs profile lives in `src/lib/ui` and includes its source revision in `vendor.json`.
+Documentation-specific styles live in `src/app.css`.
 
 ## Deployment
 

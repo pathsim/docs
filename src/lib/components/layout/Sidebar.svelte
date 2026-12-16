@@ -1,29 +1,26 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
 	import { base } from '$app/paths';
 	import { page } from '$app/stores';
-	import { goto } from '$app/navigation';
-	import Icon from '$lib/components/common/Icon.svelte';
+	import Icon from '$lib/ui/Icon.svelte';
+	import { selectedTag } from '$lib/stores/versionStore';
 	import VersionSelector from './VersionSelector.svelte';
 	import { getSidebarItems, type PackageId } from '$lib/config/packages';
 	import { apiModulesStore } from '$lib/stores/apiContext';
 	import { ApiToc } from '$lib/components/api';
 	import ExamplesToc from '$lib/components/examples/ExamplesToc.svelte';
-	import type { SearchResult } from '$lib/utils/search';
 	import { createDebouncedSearch } from '$lib/stores/searchHook.svelte';
-	import { searchTarget } from '$lib/stores/searchNavigation';
 	import { exampleGroupsStore } from '$lib/stores/examplesContext';
-	import type { PackageManifest } from '$lib/api/versions';
 	import { versionHasExamples, versionHasApi, packageHasRoadmap } from '$lib/api/versions';
 	import { SearchInput, SearchResult as SearchResultComponent } from '$lib/components/search';
 
 	interface Props {
 		packageId: PackageId;
-		manifest?: PackageManifest;
-		currentTag?: string;
+		onNavigate?: () => void;
 	}
 
-	let { packageId, manifest, currentTag }: Props = $props();
+	let { packageId, onNavigate }: Props = $props();
+	let manifest = $derived($page.data.manifest);
+	let currentTag = $derived($selectedTag);
 
 	// Check if current version has examples
 	let hasExamples = $derived(
@@ -53,55 +50,13 @@
 
 	// Use shared search hook
 	const searchState = createDebouncedSearch({ limit: 15 });
-	let searchInput = $state<HTMLInputElement | null>(null);
-
-	function handleGlobalKeydown(event: KeyboardEvent) {
-		if ((event.ctrlKey || event.metaKey) && event.key === 'f') {
-			event.preventDefault();
-			searchInput?.focus();
-		}
-	}
-
-	onMount(() => {
-		window.addEventListener('keydown', handleGlobalKeydown);
-		return () => {
-			window.removeEventListener('keydown', handleGlobalKeydown);
-		};
-	});
 
 	// Check if we're on an API page or examples page
 	let isApiPage = $derived($page.url.pathname.includes('/api'));
 	let isExamplesPage = $derived($page.url.pathname.includes('/examples'));
-	let isVersionedPage = $derived(isApiPage || isExamplesPage);
-
-	// Check if we're on an overview page (no /api or /examples in path)
-	let isOverviewPage = $derived(!isApiPage && !$page.url.pathname.includes('/examples'));
 
 	function isActive(path: string): boolean {
 		return $page.url.pathname === `${base}/${path}`;
-	}
-
-	function handleSearchKeydown(event: KeyboardEvent) {
-		if (event.key === 'Escape') {
-			if (searchState.query) {
-				searchState.clear();
-			} else {
-				searchInput?.blur();
-			}
-			event.stopPropagation();
-		}
-	}
-
-	function handleResultClick(result: SearchResult) {
-		searchState.clear();
-		// Set the target element to expand/scroll to
-		searchTarget.set({
-			name: result.name,
-			type: result.type,
-			parentClass: result.parentClass,
-			source: 'search'
-		});
-		goto(`${base}/${result.path}`);
 	}
 </script>
 
@@ -110,9 +65,7 @@
 		<div class="search-container">
 			<SearchInput
 				bind:value={searchState.query}
-				bind:inputRef={searchInput}
 				isSearching={searchState.isSearching}
-				onkeydown={handleSearchKeydown}
 			/>
 		</div>
 
@@ -120,7 +73,7 @@
 			<nav class="sidebar-nav search-results">
 				{#if searchState.results.length > 0}
 					{#each searchState.results as result}
-						<SearchResultComponent {result} variant="list" onclick={() => handleResultClick(result)} />
+						<SearchResultComponent {result} variant="list" onclick={() => { searchState.select(result); onNavigate?.(); }} />
 					{/each}
 				{:else}
 					<div class="no-results">No results found</div>
@@ -134,7 +87,7 @@
 
 			<nav class="sidebar-nav">
 				{#each items as item}
-					<a href="{base}/{item.path}" class="sidebar-item" class:active={isActive(item.path)}>
+					<a href="{base}/{item.path}" onclick={onNavigate} class="sidebar-item" class:active={isActive(item.path)}>
 						{#if item.icon}
 							<Icon name={item.icon} size={14} />
 						{/if}
@@ -148,7 +101,7 @@
 
 	{#if !searchState.showResults && isApiPage && $apiModulesStore.length > 0}
 		<div class="sidebar-scrollable with-separator">
-			<ApiToc modules={$apiModulesStore} />
+			<ApiToc {onNavigate} modules={$apiModulesStore} />
 		</div>
 	{:else if !searchState.showResults && isExamplesPage && $exampleGroupsStore.length > 0}
 		<div class="sidebar-scrollable with-separator">

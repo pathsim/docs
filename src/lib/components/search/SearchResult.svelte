@@ -1,5 +1,5 @@
 <script lang="ts">
-	import Icon from '$lib/components/common/Icon.svelte';
+	import Icon from '$lib/ui/Icon.svelte';
 	import { getTypeIcon, type SearchResult } from '$lib/utils/search';
 
 	interface Props {

@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
 /**
  * Color definitions for PathSim Documentation
  * Matches PathView design system

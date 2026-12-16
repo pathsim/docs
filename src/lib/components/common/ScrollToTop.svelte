@@ -1,6 +1,6 @@
 <script lang="ts">
 	import { onMount, onDestroy } from 'svelte';
-	import Icon from './Icon.svelte';
+	import Icon from '$lib/ui/Icon.svelte';
 
 	let visible = $state(false);
 	let scrollContainer: HTMLElement | null = null;

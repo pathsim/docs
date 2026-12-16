@@ -4,7 +4,9 @@
  * Key: 'pathsim-docs-versions'
  * Value: { pathsim: "v0.16.4", chem: "v0.14.0", ... }
  */
-import { writable, get } from 'svelte/store';
+import { page } from '$app/stores';
+import { preferredTag } from '$lib/api/versions';
+import { derived, writable } from 'svelte/store';
 import type { PackageId } from '$lib/config/packages';
 
 const STORAGE_KEY = 'pathsim-docs-versions';
@@ -52,13 +54,6 @@ const createVersionStore = () => {
 		},
 
 		/**
-		 * Get the version for a specific package
-		 */
-		getVersion(packageId: PackageId): string | undefined {
-			return get(this)[packageId];
-		},
-
-		/**
 		 * Get the version synchronously (for server-side or initial load)
 		 */
 		getVersionSync(packageId: PackageId): string | undefined {
@@ -102,3 +97,11 @@ const createVersionStore = () => {
 };
 
 export const versionStore = createVersionStore();
+
+// Versioned routes take precedence over the stored overview preference.
+export const selectedTag = derived([page, versionStore], ([$page, versions]) => {
+	const { manifest, packageId, resolvedTag } = $page.data;
+	if (resolvedTag) return resolvedTag;
+	if (!manifest || !packageId) return undefined;
+	return preferredTag(manifest, versions[packageId as PackageId]);
+});

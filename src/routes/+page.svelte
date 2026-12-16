@@ -1,14 +1,11 @@
 <script lang="ts">
-	import { onMount } from 'svelte';
 	import { base } from '$app/paths';
 	import { goto } from '$app/navigation';
-	import Icon from '$lib/components/common/Icon.svelte';
-	import Tooltip, { tooltip } from '$lib/components/common/Tooltip.svelte';
+	import Icon from '$lib/ui/Icon.svelte';
+	import { tooltip } from '$lib/ui/Tooltip.svelte';
 	import { packages, packageOrder, nav } from '$lib/config/packages';
-	import type { SearchResult } from '$lib/utils/search';
 	import { createDebouncedSearch } from '$lib/stores/searchHook.svelte';
-	import { searchTarget } from '$lib/stores/searchNavigation';
-	import { SearchResult as SearchResultComponent } from '$lib/components/search';
+	import { SearchInput, SearchResult as SearchResultComponent } from '$lib/components/search';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
@@ -19,7 +16,7 @@
 			startViewTransition?: (cb: () => Promise<void>) => { finished: Promise<void> };
 		};
 
-		if (!doc.startViewTransition) {
+		if (!doc.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
 			goto(path);
 			return;
 		}
@@ -29,44 +26,6 @@
 
 	// Use shared search hook
 	const searchState = createDebouncedSearch({ limit: 8 });
-	let searchInput = $state<HTMLInputElement | null>(null);
-
-	function handleGlobalKeydown(event: KeyboardEvent) {
-		if ((event.ctrlKey || event.metaKey) && event.key === 'f') {
-			event.preventDefault();
-			searchInput?.focus();
-		}
-	}
-
-	onMount(() => {
-		window.addEventListener('keydown', handleGlobalKeydown);
-
-		return () => {
-			window.removeEventListener('keydown', handleGlobalKeydown);
-		};
-	});
-
-	function handleSearchKeydown(event: KeyboardEvent) {
-		if (event.key === 'Escape') {
-			if (searchState.query) {
-				searchState.clear();
-			} else {
-				searchInput?.blur();
-			}
-			event.stopPropagation();
-		}
-	}
-
-	function handleResultClick(result: SearchResult) {
-		searchState.clear();
-		searchTarget.set({
-			name: result.name,
-			type: result.type,
-			parentClass: result.parentClass,
-			source: 'search'
-		});
-		goto(`${base}/${result.path}`);
-	}
 </script>
 
 <svelte:head>
@@ -74,8 +33,6 @@
 	<meta name="description" content="Documentation for PathSim — a Python framework for simulating dynamical systems using block diagrams. API reference, interactive examples, and guides." />
 	<link rel="canonical" href="https://docs.pathsim.org/" />
 </svelte:head>
-
-<Tooltip />
 
 <div class="page-wrapper">
 	<main>
@@ -87,21 +44,11 @@
 			</p>
 			<div class="hero-search">
 				<div class="search-box elevated">
-					<Icon name="search" size={16} />
-					<input
-						type="text"
+					<SearchInput
 						placeholder="Search the API..."
 						bind:value={searchState.query}
-						bind:this={searchInput}
-						onkeydown={handleSearchKeydown}
+						isSearching={searchState.isSearching}
 					/>
-					{#if searchState.isSearching}
-						<span class="search-spinner"></span>
-					{:else if searchState.query}
-						<button class="clear-btn" onclick={() => searchState.clear()}>
-							<Icon name="x" size={14} />
-						</button>
-					{/if}
 				</div>
 			</div>
 			<div class="hero-actions">
@@ -138,7 +85,7 @@
 				{#if searchState.results.length > 0}
 					<div class="results-grid">
 						{#each searchState.results as result}
-							<SearchResultComponent {result} variant="card" onclick={() => handleResultClick(result)} />
+							<SearchResultComponent {result} variant="card" onclick={() => searchState.select(result)} />
 						{/each}
 					</div>
 				{:else}
@@ -161,29 +108,29 @@
 							<span>{pkg.shortName}</span>
 							<div class="header-actions">
 								{#if packageFlags[pkgId].hasApi}
-									<a href="{base}/{pkg.api}" class="icon-btn" use:tooltip={'API'}>
+									<a href="{base}/{pkg.api}" class="icon-btn" aria-label="{pkg.name} API" use:tooltip={'API'}>
 										<Icon name="braces" size={14} />
 									</a>
 								{/if}
-								<a href="{base}/{pkg.docs}" class="icon-btn" use:tooltip={'Docs'}>
+								<a href="{base}/{pkg.docs}" class="icon-btn" aria-label="{pkg.name} Docs" use:tooltip={'Docs'}>
 									<Icon name="book" size={14} />
 								</a>
 								{#if pkg.pypi}
-									<a href={pkg.pypi} class="icon-btn" use:tooltip={'PyPI'}>
+									<a href={pkg.pypi} class="icon-btn" aria-label="{pkg.name} PyPI" use:tooltip={'PyPI'}>
 										<Icon name="package" size={14} />
 									</a>
 								{/if}
 								{#if packageFlags[pkgId].hasExamples}
-									<a href="{base}/{pkgId}/examples" class="icon-btn" use:tooltip={'Examples'}>
+									<a href="{base}/{pkgId}/examples" class="icon-btn" aria-label="{pkg.name} Examples" use:tooltip={'Examples'}>
 										<Icon name="play" size={14} />
 									</a>
 								{/if}
 								{#if packageFlags[pkgId].hasRoadmap}
-									<a href="{base}/{pkgId}/roadmap" class="icon-btn" use:tooltip={'Roadmap'}>
+									<a href="{base}/{pkgId}/roadmap" class="icon-btn" aria-label="{pkg.name} Roadmap" use:tooltip={'Roadmap'}>
 										<Icon name="roadmap" size={14} />
 									</a>
 								{/if}
-								<a href={pkg.github} class="icon-btn" use:tooltip={'GitHub'}>
+								<a href={pkg.github} class="icon-btn" aria-label="{pkg.name} GitHub" use:tooltip={'GitHub'}>
 									<Icon name="github" size={14} />
 								</a>
 							</div>
@@ -259,35 +206,6 @@
 	.search-box:focus-within {
 		border-color: var(--accent);
 		box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 25%, transparent);
-	}
-
-	.search-box input {
-		flex: 1;
-		background: transparent;
-		border: none;
-		box-shadow: none;
-		font-size: var(--font-base);
-		color: var(--text);
-		outline: none;
-	}
-
-	.search-box input::placeholder {
-		color: var(--text-muted);
-	}
-
-	.search-box .clear-btn {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		background: none;
-		border: none;
-		color: var(--text-muted);
-		padding: 2px;
-		cursor: pointer;
-	}
-
-	.search-box .clear-btn:hover {
-		color: var(--text);
 	}
 
 	/* Search Results Section */

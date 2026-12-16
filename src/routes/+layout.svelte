@@ -4,96 +4,51 @@
 	import { base } from '$app/paths';
 	import { page } from '$app/stores';
 	import { afterNavigate } from '$app/navigation';
-	import Tooltip from '$lib/components/common/Tooltip.svelte';
+	import Header from '$lib/ui/Header.svelte';
+	import Tooltip, { tooltip } from '$lib/ui/Tooltip.svelte';
 
-	import { Header, MobileDrawer } from '$lib/components/layout';
-	import { packageOrder, type PackageId } from '$lib/config/packages';
+	import { MobileDrawer } from '$lib/components/layout';
+	import { packages, packageOrder, nav } from '$lib/config/packages';
 	import { CDN } from '$lib/config/cdn';
-	import { getPackageManifest } from '$lib/api/versions';
+	import { getPackageManifest, preferredTag } from '$lib/api/versions';
 	import { initializeSearch } from '$lib/utils/search';
-	import { initializeCrossref } from '$lib/utils/crossref';
+	import { initializeCrossref, handleCrossRefClick } from '$lib/utils/crossref';
 	import { versionStore } from '$lib/stores/versionStore';
 
 	let { children } = $props();
 
-	let theme = $state<'dark' | 'light'>('dark');
 	let mobileMenuOpen = $state(false);
-
-	// Determine current package from URL
-	let currentPackage = $derived.by(() => {
-		const path = $page.url.pathname;
-		for (const id of packageOrder) {
-			if (path.startsWith(`${base}/${id}`)) {
-				return id;
-			}
-		}
-		return null;
-	});
+	let currentPackage = $derived($page.data.packageId ?? null);
 
 	onMount(() => {
-		const urlTheme = new URL(window.location.href).searchParams.get('theme');
-		if (urlTheme === 'dark' || urlTheme === 'light') {
-			theme = urlTheme;
-			localStorage.setItem('theme', urlTheme);
-		} else {
-			const saved = localStorage.getItem('theme');
-			if (saved === 'light' || saved === 'dark') {
-				theme = saved;
-			} else if (window.matchMedia('(prefers-color-scheme: light)').matches) {
-				theme = 'light';
-			}
-		}
-		document.documentElement.setAttribute('data-theme', theme);
-
-		// Initialize version store from localStorage
 		versionStore.initialize();
+		const manifests = Promise.all(packageOrder.map(async (packageId) => {
+			try {
+				return { packageId, manifest: await getPackageManifest(packageId, fetch) };
+			} catch {
+				return null;
+			}
+		}));
 
-		// Initialize search indexes for all packages
-		initializeAllPackageIndexes();
+		// Serialize changes so an earlier load cannot overwrite a newer selection.
+		let pending = Promise.resolve();
+		return versionStore.subscribe((versions) => {
+			pending = pending.then(async () => {
+				const packages = (await manifests).flatMap((entry) => {
+					if (!entry) return [];
+					const { packageId, manifest } = entry;
+					return [{ packageId, tag: preferredTag(manifest, versions[packageId]) }];
+				});
+				await Promise.all([initializeSearch(packages), initializeCrossref(packages)]);
+			}).catch((error) => console.error('Could not load documentation indexes', error));
+		});
 	});
 
-	async function initializeAllPackageIndexes() {
-		// Fetch all package versions in parallel
-		const packagePromises = packageOrder.map(async (pkgId) => {
-			// Check stored version first
-			let tag = versionStore.getVersion(pkgId);
-			if (!tag) {
-				try {
-					const manifest = await getPackageManifest(pkgId, fetch);
-					tag = manifest.latestTag;
-				} catch {
-					return null; // Package not available
-				}
-			}
-			return { packageId: pkgId, tag };
-		});
-
-		const results = await Promise.all(packagePromises);
-		const packages = results.filter((p): p is { packageId: PackageId; tag: string } => p !== null);
-
-		// Initialize search and crossref with all packages
-		await Promise.all([initializeSearch(packages), initializeCrossref(packages)]);
-	}
-
-	function toggleTheme(e: MouseEvent) {
-		const apply = () => {
-			theme = theme === 'dark' ? 'light' : 'dark';
-			document.documentElement.setAttribute('data-theme', theme);
-			localStorage.setItem('theme', theme);
-		};
-
-		if (!document.startViewTransition) { apply(); return; }
-
-		const x = e.clientX, y = e.clientY;
-		const maxRadius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
-		const transition = document.startViewTransition(apply);
-		transition.ready.then(() => {
-			document.documentElement.animate(
-				{ clipPath: [`circle(0px at ${x}px ${y}px)`, `circle(${maxRadius}px at ${x}px ${y}px)`] },
-				{ duration: 500, easing: 'ease-out', pseudoElement: '::view-transition-new(root)' }
-			);
-		});
-	}
+	$effect(() => {
+		if (currentPackage && $page.data.resolvedTag) {
+			versionStore.setVersion(currentPackage, $page.data.resolvedTag);
+		}
+	});
 
 	function openMobileMenu() {
 		mobileMenuOpen = true;
@@ -134,12 +89,38 @@
 	})}</script>`}
 </svelte:head>
 
+<svelte:document onclick={handleCrossRefClick} />
+
 <Tooltip />
 
 <a href="#main-content" class="skip-link">Skip to main content</a>
 
 <div class="app">
-	<Header onMenuClick={openMobileMenu} onThemeToggle={toggleTheme} {theme} />
+	<Header
+		brand={{ href: `${base}/`, label: 'Docs', icon: 'book' }}
+		links={[
+			{ href: nav.home, label: 'Home', icon: 'home' },
+			{ href: nav.editor, label: 'Editor', icon: 'play' },
+			{ href: nav.github, label: 'GitHub', icon: 'github' }
+		]}
+		onMenuClick={openMobileMenu}
+		menuOpen={mobileMenuOpen}
+	>
+		<nav class="package-tabs" aria-label="Packages">
+			{#each packageOrder as id}
+				{@const pkg = packages[id]}
+				<a
+					href="{base}/{pkg.docs}"
+					class="package-tab"
+					class:active={currentPackage === id}
+					aria-current={currentPackage === id ? 'location' : undefined}
+					use:tooltip={pkg.name}
+				>
+					{pkg.shortName}
+				</a>
+			{/each}
+		</nav>
+	</Header>
 	<div id="main-content" class="main-content">
 		{@render children()}
 	</div>
@@ -149,7 +130,7 @@
 
 <style>
 	.app {
-		height: 100vh;
+		height: 100dvh;
 		min-width: var(--app-min-width);
 		display: flex;
 		flex-direction: column;
@@ -163,5 +144,47 @@
 		overflow: hidden;
 		min-height: 0;
 		min-width: 0;
+	}
+
+	.package-tabs {
+		display: flex;
+		align-items: center;
+		gap: var(--space-xs);
+	}
+
+	@media (max-width: 768px) {
+		.package-tabs {
+			display: none;
+		}
+	}
+
+	/* Pill-style tabs matching pathview results panel */
+	.package-tab {
+		display: flex;
+		align-items: center;
+		height: var(--space-xl);
+		padding: 0 var(--space-sm);
+		font-size: var(--font-base);
+		font-weight: 500;
+		background: var(--surface);
+		border: 1px solid var(--border);
+		border-radius: var(--radius-lg);
+		color: var(--text-muted);
+		text-decoration: none;
+		white-space: nowrap;
+		transition: all var(--transition-fast);
+	}
+
+	.package-tab:hover {
+		background: var(--surface-hover);
+		border-color: var(--border-focus);
+		color: var(--text);
+		text-decoration: none;
+	}
+
+	.package-tab.active {
+		background: var(--accent-bg);
+		border-color: var(--accent);
+		color: var(--accent);
 	}
 </style>

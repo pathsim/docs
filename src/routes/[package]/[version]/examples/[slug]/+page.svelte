@@ -3,7 +3,6 @@
 	import { base } from '$app/paths';
 	import { Notebook } from '$lib/components/notebook';
 	import NotebookControls from '$lib/components/notebook/NotebookControls.svelte';
-	import Tooltip from '$lib/components/common/Tooltip.svelte';
 	import { packageVersionsStore } from '$lib/stores/packageVersionsStore';
 	import { exampleGroupsStore } from '$lib/stores/examplesContext';
 	import { notebookStore } from '$lib/stores/notebookStore';
@@ -87,8 +86,6 @@
 	<meta name="description" content={data.meta.description} />
 	<link rel="canonical" href="https://docs.pathsim.org/{data.packageId}/latest/examples/{data.meta.slug}" />
 </svelte:head>
-
-<Tooltip />
 
 <div class="notebook-page">
 	<NotebookControls

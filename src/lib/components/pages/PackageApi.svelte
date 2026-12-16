@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { onMount, onDestroy } from 'svelte';
 	import { base } from '$app/paths';
-	import Tooltip from '$lib/components/common/Tooltip.svelte';
 	import { packages, type PackageId } from '$lib/config/packages';
 	import type { APIPackage, APIModule } from '$lib/api/generated';
 	import { ModuleDoc } from '$lib/components/api';
@@ -106,8 +105,6 @@
 	<meta name="description" content="{pkg.name} API reference documentation — classes, methods, and parameters." />
 	<link rel="canonical" href="https://docs.pathsim.org/{packageId}/latest/api" />
 </svelte:head>
-
-<Tooltip />
 
 <div class="api-page">
 	<div class="hero">

@@ -2,8 +2,7 @@
 	import { onMount, onDestroy } from 'svelte';
 	import { base } from '$app/paths';
 	import { goto } from '$app/navigation';
-	import Icon from '$lib/components/common/Icon.svelte';
-	import Tooltip from '$lib/components/common/Tooltip.svelte';
+	import Icon from '$lib/ui/Icon.svelte';
 	import { packages, type PackageId } from '$lib/config/packages';
 	import {
 		loadManifest,
@@ -63,8 +62,6 @@
 	<meta name="description" content="Interactive example notebooks for {pkg.name} — tutorials, simulations, and code walkthroughs." />
 	<link rel="canonical" href="https://docs.pathsim.org/{packageId}/latest/examples" />
 </svelte:head>
-
-<Tooltip />
 
 <div class="hero">
 	<img src="{base}/{pkg.logo}" alt={pkg.name} class="hero-logo" />

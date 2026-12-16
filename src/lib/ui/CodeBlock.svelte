@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <script lang="ts">
 	/**
 	 * CodeBlock - Static code display component
@@ -11,9 +12,9 @@
 		createEditorExtensions,
 		createThemeExtensions,
 		type CodeMirrorModules
-	} from '$lib/utils/codemirror';
-	import { theme } from '$lib/stores/themeStore';
-	import { copyToClipboard as copy } from '$lib/utils/clipboard';
+	} from './codemirror';
+	import { theme } from './themeStore';
+	import { copyToClipboard as copy } from './clipboard';
 
 	interface Props {
 		/** The code to display */
@@ -84,6 +85,7 @@
 		if (!editorContainer) return;
 
 		loadCodeMirrorModules().then((modules) => {
+			if (!editorContainer) return;
 			cmModules = modules;
 
 			const isDark = $theme === 'dark';
@@ -125,7 +127,7 @@
 					}),
 					...(Array.isArray(updateListener) ? updateListener : [updateListener])
 				],
-				parent: editorContainer!
+				parent: editorContainer
 			});
 
 			loading = false;
@@ -166,7 +168,7 @@
 			{#if headerActions}
 				{@render headerActions()}
 			{/if}
-			<button class="icon-btn" class:copied onclick={handleCopy} use:tooltip={copied ? 'Copied!' : 'Copy'}>
+			<button class="icon-btn" class:copied aria-label="Copy code" onclick={handleCopy} use:tooltip={copied ? 'Copied!' : 'Copy'}>
 				<Icon name={copied ? 'check' : 'copy'} size={14} />
 			</button>
 		</div>
@@ -177,7 +179,3 @@
 		{/if}
 	</div>
 </div>
-
-<style>
-	/* Styles handled by global .code-panel rules in app.css */
-</style>

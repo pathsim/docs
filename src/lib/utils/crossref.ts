@@ -4,6 +4,8 @@
  * Indexes are loaded per-version from static/{package}/{tag}/crossref-index.json
  */
 
+import { goto } from '$app/navigation';
+import { searchTarget } from '$lib/stores/searchNavigation';
 import { writable, get } from 'svelte/store';
 import type { PackageId } from '$lib/config/packages';
 import { loadMergedCrossrefIndex } from './indexLoader';
@@ -185,4 +187,23 @@ export function resetCrossref(): void {
 	crossrefIndexStore.set(new Map());
 	initialized = false;
 	initPromise = null;
+}
+
+// Delegate clicks from the HTML produced by the documentation renderers.
+export function handleCrossRefClick(event: MouseEvent) {
+	if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+	const link = event.target instanceof Element ? event.target.closest('a.crossref') : null;
+	const href = link?.getAttribute('href');
+	if (!link || !href) return;
+
+	event.preventDefault();
+	const hash = href.indexOf('#');
+	if (hash >= 0) {
+		const type = link.classList.contains('crossref-class') ? 'class'
+			: link.classList.contains('crossref-function') ? 'function'
+			: link.classList.contains('crossref-method') ? 'method'
+			: 'module';
+		searchTarget.set({ name: href.slice(hash + 1), type, source: 'crossref' });
+	}
+	goto(href);
 }

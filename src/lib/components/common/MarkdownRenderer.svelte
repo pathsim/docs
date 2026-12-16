@@ -3,17 +3,11 @@
 	 * MarkdownRenderer - Renders markdown content with same styling as DocstringRenderer
 	 * Mirrors DocstringRenderer functionality: KaTeX math, CodeMirror code blocks, cross-refs
 	 */
-	import { onMount, tick } from 'svelte';
+	import { mountCodeBlocks } from '$lib/utils/codeUtils';
 	import { base } from '$app/paths';
-	import { goto } from '$app/navigation';
 	import { marked } from 'marked';
-	import { loadKatex, getKatexCssUrl } from '$lib/utils/katexLoader';
-	import { loadCodeMirrorModules, createEditorExtensions, type CodeMirrorModules } from '$lib/utils/codemirror';
-	import { detectLanguage } from '$lib/utils/codeUtils';
-	import { theme } from '$lib/stores/themeStore';
+	import { loadKatex } from '$lib/utils/katexLoader';
 	import { processCrossRefs, crossrefIndexStore } from '$lib/utils/crossref';
-	import { searchTarget } from '$lib/stores/searchNavigation';
-	import { createCopyButton } from '$lib/utils/copyButton';
 
 	interface Props {
 		/** Markdown source to render */
@@ -56,11 +50,6 @@
 
 		return result;
 	}
-
-	let container: HTMLDivElement | undefined = $state();
-	let cmModules: CodeMirrorModules | null = null;
-	let editorViews: import('@codemirror/view').EditorView[] = [];
-	let codeBlocks: { wrapper: HTMLElement; code: string }[] = [];
 
 	// Configure marked
 	marked.setOptions({
@@ -133,8 +122,8 @@
 	/**
 	 * Render math by replacing placeholders with KaTeX HTML
 	 */
-	async function renderMath() {
-		if (!container || mathBlocks.size === 0) return;
+	async function renderMath(container: HTMLElement) {
+		if (mathBlocks.size === 0) return;
 
 		const k = await loadKatex();
 
@@ -169,179 +158,21 @@
 		container.innerHTML = innerHTML;
 	}
 
-	/**
-	 * Render code blocks with CodeMirror
-	 */
-	async function renderCodeBlocks() {
-		if (!container) return;
-
-		// Clean up existing editors
-		for (const view of editorViews) {
-			view.destroy();
-		}
-		editorViews = [];
-		codeBlocks = [];
-
-		cmModules = await loadCodeMirrorModules();
-		const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
-
-		const preElements = container.querySelectorAll('pre');
-
-		for (const preEl of preElements) {
-			if (preEl.classList.contains('cm-processed')) continue;
-
-			const codeEl = preEl.querySelector('code');
-			const code = codeEl ? codeEl.textContent : preEl.textContent;
-			if (!code?.trim()) continue;
-
-			preEl.classList.add('cm-processed');
-
-			const trimmedCode = code.trim();
-			const language = detectLanguage(trimmedCode);
-
-			// Create wrapper div
-			const wrapper = document.createElement('div');
-			wrapper.className = 'code-block-wrapper';
-
-			// Create header
-			const header = document.createElement('div');
-			header.className = 'code-block-header';
-
-			const label = document.createElement('span');
-			label.className = 'label-uppercase';
-			label.textContent = language === 'console' ? 'CONSOLE' : 'PYTHON';
-			header.appendChild(label);
-
-			header.appendChild(createCopyButton(trimmedCode));
-			wrapper.appendChild(header);
-
-			// Create editor container
-			const editorDiv = document.createElement('div');
-			editorDiv.className = 'cm-container';
-			wrapper.appendChild(editorDiv);
-
-			preEl.parentNode?.replaceChild(wrapper, preEl);
-
-			codeBlocks.push({ wrapper, code: trimmedCode });
-
-			const view = new cmModules.EditorView({
-				doc: trimmedCode,
-				extensions: createEditorExtensions(cmModules, isDark, { readOnly: true }),
-				parent: editorDiv
-			});
-
-			editorViews.push(view);
-		}
+	function enhance(container: HTMLElement) {
+		// Math rendering replaces the HTML, so editors must mount afterwards.
+		let cleanup: (() => void) | undefined;
+		renderMath(container).then(() => {
+			if (container.isConnected) cleanup = mountCodeBlocks(container);
+		});
+		return { destroy: () => cleanup?.() };
 	}
-
-	/**
-	 * Update code blocks on theme change
-	 */
-	async function updateCodeBlockTheme() {
-		if (!cmModules || codeBlocks.length === 0) return;
-
-		const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
-
-		for (const view of editorViews) {
-			view.destroy();
-		}
-		editorViews = [];
-
-		for (const { wrapper, code } of codeBlocks) {
-			const editorDiv = wrapper.querySelector('.cm-container');
-			if (!editorDiv) continue;
-
-			editorDiv.innerHTML = '';
-
-			const view = new cmModules.EditorView({
-				doc: code,
-				extensions: createEditorExtensions(cmModules, isDark, { readOnly: true }),
-				parent: editorDiv as HTMLElement
-			});
-
-			editorViews.push(view);
-		}
-	}
-
-	/**
-	 * Handle clicks on cross-reference links
-	 */
-	function handleCrossRefClick(event: MouseEvent) {
-		const target = event.target as HTMLElement;
-		const link = target.closest('a.crossref') as HTMLAnchorElement;
-
-		if (link) {
-			event.preventDefault();
-			const href = link.getAttribute('href');
-			if (!href) return;
-
-			// Extract the target name from the hash
-			const hashIndex = href.indexOf('#');
-			if (hashIndex >= 0) {
-				const targetName = href.slice(hashIndex + 1);
-				const linkType = link.classList.contains('crossref-class') ? 'class'
-					: link.classList.contains('crossref-function') ? 'function'
-					: link.classList.contains('crossref-method') ? 'method'
-					: 'module';
-
-				// Set search target to trigger expansion/scroll
-				searchTarget.set({
-					name: targetName,
-					type: linkType as 'class' | 'function' | 'method' | 'module',
-					source: 'crossref'
-				});
-			}
-
-			// Navigate to the path
-			goto(href);
-		}
-	}
-
-	let hasRendered = false;
-
-	onMount(() => {
-		// Add KaTeX CSS
-		if (!document.querySelector('link[href*="katex"]')) {
-			const link = document.createElement('link');
-			link.rel = 'stylesheet';
-			link.href = getKatexCssUrl();
-			document.head.appendChild(link);
-		}
-
-		return () => {
-			for (const view of editorViews) {
-				view.destroy();
-			}
-			editorViews = [];
-			codeBlocks = [];
-		};
-	});
-
-	// Watch for theme changes
-	$effect(() => {
-		const currentTheme = $theme;
-		if (codeBlocks.length > 0) {
-			updateCodeBlockTheme();
-		}
-	});
-
-	// Render when container and html are ready
-	$effect(() => {
-		const currentHtml = html;
-
-		if (currentHtml && container && !hasRendered) {
-			hasRendered = true;
-			tick().then(() => {
-				renderMath();
-				renderCodeBlocks();
-			});
-		}
-	});
 </script>
 
-<div class="markdown-content" bind:this={container} onclick={handleCrossRefClick}>
-	{@html html}
-</div>
+{#key processedMarkdown}
+	<div class="markdown-content" use:enhance>
+		{@html html}
+	</div>
+{/key}
 
 <style>
 	/* Base styling - matches DocstringRenderer exactly */

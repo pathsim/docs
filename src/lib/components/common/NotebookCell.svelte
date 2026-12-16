@@ -5,9 +5,9 @@
 	 */
 	import { onMount, onDestroy } from 'svelte';
 	import { get } from 'svelte/store';
-	import CodeBlock from './CodeBlock.svelte';
-	import Icon from './Icon.svelte';
-	import { tooltip } from './Tooltip.svelte';
+	import CodeBlock from '$lib/ui/CodeBlock.svelte';
+	import Icon from '$lib/ui/Icon.svelte';
+	import { tooltip } from '$lib/ui/Tooltip.svelte';
 	import { notebookStore, type CellStatus } from '$lib/stores/notebookStore';
 	import { notebookSettingsStore } from '$lib/stores/notebookSettingsStore';
 	import { pyodideState } from '$lib/stores/pyodideStore';
@@ -229,15 +229,15 @@
 		{#snippet headerActions()}
 			{#if executable}
 				{#if isRunning}
-					<button class="icon-btn" disabled use:tooltip={'Running...'}>
+					<button class="icon-btn" disabled aria-label="Running..." use:tooltip={'Running...'}>
 						<Icon name="loader" size={14} />
 					</button>
 				{:else if isPending}
-					<button class="icon-btn" disabled use:tooltip={'Waiting...'}>
+					<button class="icon-btn" disabled aria-label="Waiting..." use:tooltip={'Waiting...'}>
 						<Icon name="loader" size={14} />
 					</button>
 				{:else}
-					<button class="icon-btn" onclick={handleRun} disabled={isBlocked} use:tooltip={isBlocked ? 'Execution in progress...' : 'Run cell'}>
+					<button class="icon-btn" onclick={handleRun} disabled={isBlocked} aria-label="Run cell" use:tooltip={isBlocked ? 'Execution in progress...' : 'Run cell'}>
 						<Icon name="play" size={14} />
 					</button>
 				{/if}

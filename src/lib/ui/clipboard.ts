@@ -1,6 +1,7 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
 // Clipboard utility for copy operations with feedback
 
-import { COPY_FEEDBACK_DURATION } from '$lib/config/timing';
+const COPY_FEEDBACK_DURATION = 2000;
 
 /**
  * Copy text to clipboard and manage feedback state
@@ -28,16 +29,4 @@ export async function copyToClipboard(
 	}
 }
 
-/**
- * Simple copy without state management
- * @param text - Text to copy
- * @returns Promise resolving to success boolean
- */
-export async function copy(text: string): Promise<boolean> {
-	try {
-		await navigator.clipboard.writeText(text);
-		return true;
-	} catch {
-		return false;
-	}
-}
+export const copy = copyToClipboard;

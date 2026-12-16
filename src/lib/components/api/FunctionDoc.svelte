@@ -1,12 +1,11 @@
 <script lang="ts">
-	import { onDestroy, tick } from 'svelte';
+	import { tick } from 'svelte';
 	import type { APIFunction, APIMethod } from '$lib/api/generated';
 	import DocstringRenderer from './DocstringRenderer.svelte';
 	import TypeRef from './TypeRef.svelte';
-	import Icon from '$lib/components/common/Icon.svelte';
-	import { tooltip } from '$lib/components/common/Tooltip.svelte';
-	import { loadCodeMirrorModules, createEditorExtensions, type CodeMirrorModules } from '$lib/utils/codemirror';
-	import { theme } from '$lib/stores/themeStore';
+	import Icon from '$lib/ui/Icon.svelte';
+	import { tooltip } from '$lib/ui/Tooltip.svelte';
+	import CodeBlock from '$lib/ui/CodeBlock.svelte';
 	import { searchTarget, clearSearchTarget } from '$lib/stores/searchNavigation';
 
 	interface Props {
@@ -25,12 +24,6 @@
 	let viewMode = $state<'docs' | 'source'>('docs');
 	let tileElement: HTMLDivElement | undefined = $state();
 
-	// CodeMirror state
-	let editorContainer = $state<HTMLDivElement | undefined>(undefined);
-	let editorView: import('@codemirror/view').EditorView | null = null;
-	let cmModules: CodeMirrorModules | null = null;
-	let editorLoading = $state(false);
-
 	// Get method type badge if applicable
 	let methodType = $derived((func as APIMethod).method_type);
 	let showBadge = $derived(isMethod && methodType && methodType !== 'method');
@@ -39,47 +32,6 @@
 		e.stopPropagation();
 		viewMode = viewMode === 'docs' ? 'source' : 'docs';
 	}
-
-	// Initialize CodeMirror when switching to source view
-	$effect(() => {
-		if (viewMode === 'source' && func.source && editorContainer && !editorView) {
-			editorLoading = true;
-			loadCodeMirrorModules().then((modules) => {
-				cmModules = modules;
-				const isDark = $theme === 'dark';
-				editorView = new cmModules.EditorView({
-					doc: func.source || '',
-					extensions: createEditorExtensions(cmModules, isDark, { readOnly: true }),
-					parent: editorContainer!
-				});
-				editorLoading = false;
-			});
-		}
-	});
-
-	// Update editor theme when it changes
-	$effect(() => {
-		const currentTheme = $theme;
-		if (viewMode === 'source' && editorView && cmModules && editorContainer) {
-			const isDark = currentTheme === 'dark';
-			editorView.destroy();
-			editorView = new cmModules.EditorView({
-				doc: func.source || '',
-				extensions: createEditorExtensions(cmModules, isDark, { readOnly: true }),
-				parent: editorContainer
-			});
-		}
-	});
-
-	// Cleanup editor when collapsed or view changes
-	$effect(() => {
-		if (!isExpanded || viewMode !== 'source') {
-			if (editorView) {
-				editorView.destroy();
-				editorView = null;
-			}
-		}
-	});
 
 	// Watch for search navigation target
 	$effect(() => {
@@ -99,14 +51,10 @@
 			});
 		}
 	});
-
-	onDestroy(() => {
-		editorView?.destroy();
-	});
 </script>
 
 <div class="tile method-tile elevated" id={elementId} bind:this={tileElement}>
-	<button class="panel-header method-header" class:expanded={isExpanded} onclick={() => (isExpanded = !isExpanded)}>
+	<button class="panel-header method-header" aria-expanded={isExpanded} class:expanded={isExpanded} onclick={() => (isExpanded = !isExpanded)}>
 		<div class="method-header-content">
 			<code class="method-name">{func.name}</code>
 			{#if func.signature}
@@ -124,6 +72,7 @@
 					class="icon-btn view-toggle-btn"
 					onclick={toggleView}
 					onkeydown={(e) => e.key === 'Enter' && toggleView(e)}
+					aria-label={viewMode === 'docs' ? 'View source' : 'View docs'}
 					use:tooltip={viewMode === 'docs' ? 'View source' : 'View docs'}
 				>
 					<Icon name={viewMode === 'docs' ? 'braces' : 'book'} size={14} />
@@ -151,11 +100,9 @@
 					</div>
 				{/if}
 			</div>
-		{:else}
-			<div class="panel-body source-body" bind:this={editorContainer}>
-				{#if editorLoading}
-					<div class="loading">Loading...</div>
-				{/if}
+		{:else if func.source}
+			<div class="source-panel source-panel-md">
+				<CodeBlock code={func.source} title="Source" />
 			</div>
 		{/if}
 	{/if}
@@ -248,27 +195,6 @@
 		color: var(--text-muted);
 		margin: 0;
 		line-height: 1.5;
-	}
-
-	/* Source view - no padding, CodeMirror fills the space */
-	.source-body {
-		padding: 0;
-	}
-
-	.source-body :global(.cm-editor) {
-		height: auto;
-		max-height: 400px;
-		border-radius: 0 0 var(--radius-md) var(--radius-md);
-	}
-
-	.source-body .loading {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		height: 100px;
-		color: var(--text-muted);
-		font-size: var(--font-base);
-		background: var(--surface);
 	}
 
 	.method-returns {

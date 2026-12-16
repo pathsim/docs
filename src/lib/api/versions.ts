@@ -16,6 +16,11 @@ export interface PackageManifest {
 	hasRoadmap?: boolean;
 }
 
+// A saved preference may refer to a release no longer in the manifest.
+export function preferredTag(manifest: PackageManifest, saved?: string): string {
+	return manifest.versions.find(({ tag }) => tag === saved)?.tag ?? manifest.latestTag;
+}
+
 /**
  * Fetch the package manifest (list of versions)
  * Path: /{package}/manifest.json

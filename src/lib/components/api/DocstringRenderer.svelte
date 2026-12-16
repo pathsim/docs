@@ -1,14 +1,11 @@
 <script lang="ts">
-	import { onMount, tick } from 'svelte';
+	import { mountCodeBlocks } from '$lib/utils/codeUtils';
 	import { base } from '$app/paths';
 	import { goto } from '$app/navigation';
-	import { loadKatex, getKatexCssUrl } from '$lib/utils/katexLoader';
-	import { loadCodeMirrorModules, createEditorExtensions, type CodeMirrorModules } from '$lib/utils/codemirror';
-	import { theme } from '$lib/stores/themeStore';
+	import { loadKatex } from '$lib/utils/katexLoader';
 	import { processCrossRefs, lookupRef, crossrefIndexStore } from '$lib/utils/crossref';
 	import { searchTarget } from '$lib/stores/searchNavigation';
-	import { createCopyButton } from '$lib/utils/copyButton';
-	import { formatDocstring } from '$lib/utils/docstringHtml';
+	import { formatDocstring } from '$lib/ui/docstringHtml';
 
 	interface Props {
 		html: string;
@@ -49,20 +46,9 @@
 		});
 	}
 
-	let container: HTMLDivElement | undefined = $state();
-	let katexLoaded = $state(false);
-	let cmModules: CodeMirrorModules | null = null;
-	let editorViews: import('@codemirror/view').EditorView[] = [];
-
-	// Store code content and container refs for theme switching
-	let codeBlocks: { wrapper: HTMLElement; code: string }[] = [];
-
 	// Render math with KaTeX (same approach as PathView)
-	async function renderMath() {
-		if (!container) return;
-
+	async function renderMath(container: HTMLElement) {
 		const k = await loadKatex();
-		katexLoaded = true;
 
 		// Find all math elements - docutils MathJax output uses <div class="math"> with LaTeX content
 		const mathElements = container.querySelectorAll('.math');
@@ -109,9 +95,7 @@
 	}
 
 	// Link the class names in the parameter types to their API pages
-	function linkParameterTypes() {
-		if (!container) return;
-
+	function linkParameterTypes(container: HTMLElement) {
 		for (const typeEl of container.querySelectorAll<HTMLElement>('.param-type')) {
 			// Split by type syntax characters while preserving them
 			const tokens = (typeEl.textContent || '').split(/(\[|\]|,\s*|\s*\|\s*)/);
@@ -145,202 +129,19 @@
 		}
 	}
 
-	// Detect language from code content
-	function detectLanguage(code: string): 'python' | 'console' {
-		// Check for Python REPL prompts
-		if (code.includes('>>>') || code.includes('...')) {
-			return 'console';
-		}
-		return 'python';
-	}
-
-	// Render code blocks with CodeMirror
-	async function renderCodeBlocks() {
-		if (!container) return;
-
-		// Clean up existing editors
-		for (const view of editorViews) {
-			view.destroy();
-		}
-		editorViews = [];
-		codeBlocks = [];
-
-		cmModules = await loadCodeMirrorModules();
-		const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
-
-		// Find all pre elements that contain code
-		// Handles: <pre><code>...</code></pre> and <pre class="code">...</pre>
-		const preElements = container.querySelectorAll('pre');
-
-		for (const preEl of preElements) {
-			// Skip if already processed or is math content
-			if (preEl.classList.contains('cm-processed')) continue;
-			if (preEl.classList.contains('math')) continue;
-
-			// Get code content - either from nested code element or directly from pre
-			const codeEl = preEl.querySelector('code');
-			const code = codeEl ? codeEl.textContent : preEl.textContent;
-			if (!code?.trim()) continue;
-
-			// Mark as processed
-			preEl.classList.add('cm-processed');
-
-			const trimmedCode = code.trim();
-			const language = detectLanguage(trimmedCode);
-
-			// Create wrapper div
-			const wrapper = document.createElement('div');
-			wrapper.className = 'code-block-wrapper';
-
-			// Create header
-			const header = document.createElement('div');
-			header.className = 'code-block-header';
-
-			const label = document.createElement('span');
-			label.className = 'label-uppercase';
-			label.textContent = language === 'console' ? 'CONSOLE' : 'PYTHON';
-			header.appendChild(label);
-
-			header.appendChild(createCopyButton(trimmedCode));
-			wrapper.appendChild(header);
-
-			// Create editor container
-			const editorDiv = document.createElement('div');
-			editorDiv.className = 'cm-container';
-			wrapper.appendChild(editorDiv);
-
-			// Replace pre with wrapper
-			preEl.parentNode?.replaceChild(wrapper, preEl);
-
-			// Store code and wrapper for theme switching
-			codeBlocks.push({ wrapper, code: trimmedCode });
-
-			// Create CodeMirror editor
-			const view = new cmModules.EditorView({
-				doc: trimmedCode,
-				extensions: createEditorExtensions(cmModules, isDark, { readOnly: true }),
-				parent: editorDiv
-			});
-
-			editorViews.push(view);
-		}
-	}
-
-	// Update existing code blocks with new theme
-	async function updateCodeBlockTheme() {
-		if (!cmModules || codeBlocks.length === 0) return;
-
-		const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
-
-		// Destroy old editors
-		for (const view of editorViews) {
-			view.destroy();
-		}
-		editorViews = [];
-
-		// Recreate editors with new theme
-		for (const { wrapper, code } of codeBlocks) {
-			const editorDiv = wrapper.querySelector('.cm-container');
-			if (!editorDiv) continue;
-
-			// Clear old editor content
-			editorDiv.innerHTML = '';
-
-			// Create new editor with updated theme
-			const view = new cmModules.EditorView({
-				doc: code,
-				extensions: createEditorExtensions(cmModules, isDark, { readOnly: true }),
-				parent: editorDiv as HTMLElement
-			});
-
-			editorViews.push(view);
-		}
-	}
-
-	// Track if we've done initial render
-	let hasRendered = false;
-
-	onMount(() => {
-		// Add KaTeX CSS
-		if (!document.querySelector('link[href*="katex"]')) {
-			const link = document.createElement('link');
-			link.rel = 'stylesheet';
-			link.href = getKatexCssUrl();
-			document.head.appendChild(link);
-		}
-
-		return () => {
-			for (const view of editorViews) {
-				view.destroy();
-			}
-			editorViews = [];
-			codeBlocks = [];
-		};
-	});
-
-	// Watch for theme changes to update code block themes
-	$effect(() => {
-		const currentTheme = $theme;
-		// Only update if we have existing editors
-		if (codeBlocks.length > 0) {
-			updateCodeBlockTheme();
-		}
-	});
-
-	// Render when container is ready and html is set
-	$effect(() => {
-		// Access html to create dependency
-		const currentHtml = html;
-
-		if (currentHtml && container && !hasRendered) {
-			hasRendered = true;
-			tick().then(() => {
-				if (!container) return;
-				formatDocstring(container);
-				linkParameterTypes();
-				renderMath();
-				renderCodeBlocks();
-			});
-		}
-	});
-
-	// Handle clicks on cross-reference links
-	function handleCrossRefClick(event: MouseEvent) {
-		const target = event.target as HTMLElement;
-		const link = target.closest('a.crossref') as HTMLAnchorElement;
-
-		if (link) {
-			event.preventDefault();
-			const href = link.getAttribute('href');
-			if (!href) return;
-
-			// Extract the target name from the hash
-			const hashIndex = href.indexOf('#');
-			if (hashIndex >= 0) {
-				const targetName = href.slice(hashIndex + 1);
-				const linkType = link.classList.contains('crossref-class') ? 'class'
-					: link.classList.contains('crossref-function') ? 'function'
-					: link.classList.contains('crossref-method') ? 'method'
-					: 'module';
-
-				// Set search target to trigger expansion/scroll
-				searchTarget.set({
-					name: targetName,
-					type: linkType as 'class' | 'function' | 'method' | 'module',
-					source: 'crossref'
-				});
-			}
-
-			// Navigate to the path
-			goto(href);
-		}
+	function enhance(container: HTMLElement) {
+		formatDocstring(container);
+		linkParameterTypes(container);
+		void renderMath(container);
+		return { destroy: mountCodeBlocks(container) };
 	}
 </script>
 
-<!-- svelte-ignore a11y_no_static_element_interactions a11y_click_events_have_key_events -->
-<div class="docstring-content" bind:this={container} onclick={handleCrossRefClick}>
-	{@html processedHtml}
-</div>
+{#key processedHtml}
+	<div class="docstring-content" use:enhance>
+		{@html processedHtml}
+	</div>
+{/key}
 
 <style>
 	.docstring-content {
@@ -514,11 +315,6 @@
 
 	.docstring-content :global(strong) {
 		font-weight: 600;
-	}
-
-	/* KaTeX styling - use default sizing (~1.21em for better math readability) */
-	.docstring-content :global(.katex) {
-		/* Let KaTeX use its default font-size */
 	}
 
 	.docstring-content :global(.katex-display) {
