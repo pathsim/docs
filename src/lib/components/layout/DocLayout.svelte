@@ -2,21 +2,18 @@
 	import { Sidebar } from './index';
 	import ScrollToTop from '$lib/components/common/ScrollToTop.svelte';
 	import type { PackageId } from '$lib/config/packages';
-	import type { PackageManifest } from '$lib/api/versions';
 	import type { Snippet } from 'svelte';
 
 	interface Props {
 		packageId: PackageId;
-		manifest?: PackageManifest;
-		currentTag?: string;
 		children: Snippet;
 	}
 
-	let { packageId, manifest, currentTag, children }: Props = $props();
+	let { packageId, children }: Props = $props();
 </script>
 
 <div class="doc-layout">
-	<Sidebar {packageId} {manifest} {currentTag} />
+	<Sidebar {packageId} />
 	<div class="doc-main">
 		<div class="doc-content">
 			<article class="prose">

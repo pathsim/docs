@@ -4,7 +4,7 @@
 	 * Parses .ipynb and renders all cell types with execution support
 	 */
 	import { onMount } from 'svelte';
-	import Icon from '$lib/components/common/Icon.svelte';
+	import Icon from '$lib/ui/Icon.svelte';
 	import MarkdownCell from './MarkdownCell.svelte';
 	import CodeCell from './CodeCell.svelte';
 	import RawCell from './RawCell.svelte';

@@ -1,7 +1,7 @@
 <script lang="ts">
 	import { onDestroy } from 'svelte';
 	import type { APIModule } from '$lib/api/generated';
-	import Icon from '$lib/components/common/Icon.svelte';
+	import Icon from '$lib/ui/Icon.svelte';
 	import { searchTarget } from '$lib/stores/searchNavigation';
 
 	// Track navigation timeout for cleanup
@@ -28,7 +28,7 @@
 
 	interface Props {
 		modules: APIModule[];
-		onNavigate?: (id: string) => void;
+		onNavigate?: () => void;
 	}
 
 	interface TreeNode {
@@ -99,28 +99,15 @@
 		if (element) {
 			element.scrollIntoView({ block: 'start' });
 			activeId = id;
-			onNavigate?.(id);
 		}
 	}
 
-	/**
-	 * Navigate to a class - sets searchTarget to trigger ClassDoc expansion
-	 */
-	function navigateToClass(className: string) {
+	function navigateToSymbol(name: string, type: 'class' | 'function') {
 		isNavigating = true;
-		activeId = className; // Set immediately for visual feedback
-		searchTarget.set({ name: className, type: 'class', source: 'toc' });
+		activeId = name;
+		searchTarget.set({ name, type, source: 'toc' });
 		setNavigationTimeout();
-	}
-
-	/**
-	 * Navigate to a function - sets searchTarget to trigger scroll
-	 */
-	function navigateToFunction(funcName: string) {
-		isNavigating = true;
-		activeId = funcName; // Set immediately for visual feedback
-		searchTarget.set({ name: funcName, type: 'function', source: 'toc' });
-		setNavigationTimeout();
+		onNavigate?.();
 	}
 
 	function getModuleId(moduleName: string): string {
@@ -302,7 +289,7 @@
 								class="api-toc-class"
 								class:active={activeId === cls.name}
 								style="--depth: {depth + 1}"
-								onclick={() => navigateToClass(cls.name)}
+								onclick={() => navigateToSymbol(cls.name, 'class')}
 							>
 								{cls.name}
 							</button>
@@ -316,7 +303,7 @@
 								class="api-toc-function"
 								class:active={activeId === func.name}
 								style="--depth: {depth + 1}"
-								onclick={() => navigateToFunction(func.name)}
+								onclick={() => navigateToSymbol(func.name, 'function')}
 							>
 								{func.name}()
 							</button>

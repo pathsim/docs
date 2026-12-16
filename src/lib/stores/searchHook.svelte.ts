@@ -4,6 +4,9 @@
  */
 
 import { search, hybridSearch, type SearchResult } from '$lib/utils/search';
+import { base } from '$app/paths';
+import { goto } from '$app/navigation';
+import { searchTarget } from './searchNavigation';
 import { SEARCH_DEBOUNCE_MS } from '$lib/config/timing';
 
 export interface SearchOptions {
@@ -77,6 +80,11 @@ export function createDebouncedSearch(options: SearchOptions = {}) {
 		get results() { return searchResults; },
 		get isSearching() { return isSearching; },
 		get showResults() { return showResults; },
-		clear() { searchQuery = ''; }
+		select(result: SearchResult) {
+			searchQuery = '';
+			const { name, type, parentClass, path } = result;
+			searchTarget.set({ name, type, parentClass, source: 'search' });
+			goto(`${base}/${path}`);
+		}
 	};
 }

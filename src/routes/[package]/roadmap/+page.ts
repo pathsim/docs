@@ -27,7 +27,6 @@ export const load: PageLoad = async ({ params, fetch }) => {
 		return {
 			packageId: packageId as PackageId,
 			manifest,
-			resolvedTag: manifest.latestTag,
 			roadmap
 		};
 	} catch (e) {

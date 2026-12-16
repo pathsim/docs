@@ -4,16 +4,11 @@
 	 * Handles basic RST patterns: images, admonitions, cross-refs, text
 	 * For full RST rendering, content should be pre-processed to HTML
 	 */
-	import { onMount, tick } from 'svelte';
+	import CodeBlock from '$lib/ui/CodeBlock.svelte';
+	import { mountCodeBlocks, detectLanguage } from '$lib/utils/codeUtils';
 	import { base } from '$app/paths';
-	import { goto } from '$app/navigation';
-	import { loadKatex, getKatexCssUrl } from '$lib/utils/katexLoader';
-	import { loadCodeMirrorModules, createEditorExtensions, type CodeMirrorModules } from '$lib/utils/codemirror';
-	import { detectLanguage } from '$lib/utils/codeUtils';
-	import { theme } from '$lib/stores/themeStore';
+	import { loadKatex } from '$lib/utils/katexLoader';
 	import { processCrossRefs, crossrefIndexStore } from '$lib/utils/crossref';
-	import { searchTarget } from '$lib/stores/searchNavigation';
-	import { createCopyButton } from '$lib/utils/copyButton';
 
 	interface Props {
 		/** RST source or pre-processed HTML */
@@ -25,11 +20,6 @@
 	}
 
 	let { content, isHtml = false, basePath = '' }: Props = $props();
-
-	let container: HTMLDivElement | undefined = $state();
-	let cmModules: CodeMirrorModules | null = null;
-	let editorViews: import('@codemirror/view').EditorView[] = [];
-	let codeBlocks: { wrapper: HTMLElement; code: string }[] = [];
 
 	// RST parsing types
 	interface ImageDirective {
@@ -264,40 +254,6 @@
 		return blocks;
 	}
 
-	/**
-	 * Handle clicks on cross-reference links
-	 */
-	function handleCrossRefClick(event: MouseEvent) {
-		const target = event.target as HTMLElement;
-		const link = target.closest('a.crossref') as HTMLAnchorElement;
-
-		if (link) {
-			event.preventDefault();
-			const href = link.getAttribute('href');
-			if (!href) return;
-
-			// Extract the target name from the hash
-			const hashIndex = href.indexOf('#');
-			if (hashIndex >= 0) {
-				const targetName = href.slice(hashIndex + 1);
-				const linkType = link.classList.contains('crossref-class') ? 'class'
-					: link.classList.contains('crossref-function') ? 'function'
-					: link.classList.contains('crossref-method') ? 'method'
-					: 'module';
-
-				// Set search target to trigger expansion/scroll
-				searchTarget.set({
-					name: targetName,
-					type: linkType as 'class' | 'function' | 'method' | 'module',
-					source: 'crossref'
-				});
-			}
-
-			// Navigate to the path
-			goto(href);
-		}
-	}
-
 	// Parse RST if not already HTML (reactive to crossref store)
 	let parsedBlocks = $derived.by(() => {
 		// Subscribe to crossref store to trigger re-processing when index loads
@@ -318,9 +274,7 @@
 	/**
 	 * Render math with KaTeX
 	 */
-	async function renderMath() {
-		if (!container) return;
-
+	async function renderMath(container: HTMLElement) {
 		const k = await loadKatex();
 
 		// Render math blocks
@@ -345,169 +299,55 @@
 		}
 	}
 
-	/**
-	 * Render code blocks with CodeMirror
-	 */
-	async function renderCodeBlocks() {
-		if (!container) return;
-
-		for (const view of editorViews) {
-			view.destroy();
-		}
-		editorViews = [];
-		codeBlocks = [];
-
-		cmModules = await loadCodeMirrorModules();
-		const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
-
-		const preElements = container.querySelectorAll('pre.code-block:not(.cm-processed)');
-
-		for (const preEl of preElements) {
-			const code = preEl.textContent || '';
-			if (!code.trim()) continue;
-
-			preEl.classList.add('cm-processed');
-
-			const trimmedCode = code.trim();
-			const language = detectLanguage(trimmedCode);
-
-			const wrapper = document.createElement('div');
-			wrapper.className = 'code-block-wrapper';
-
-			const header = document.createElement('div');
-			header.className = 'code-block-header';
-
-			const label = document.createElement('span');
-			label.className = 'label-uppercase';
-			label.textContent = language === 'console' ? 'CONSOLE' : 'PYTHON';
-			header.appendChild(label);
-
-			header.appendChild(createCopyButton(trimmedCode));
-			wrapper.appendChild(header);
-
-			const editorDiv = document.createElement('div');
-			editorDiv.className = 'cm-container';
-			wrapper.appendChild(editorDiv);
-
-			preEl.parentNode?.replaceChild(wrapper, preEl);
-
-			codeBlocks.push({ wrapper, code: trimmedCode });
-
-			const view = new cmModules.EditorView({
-				doc: trimmedCode,
-				extensions: createEditorExtensions(cmModules, isDark, { readOnly: true }),
-				parent: editorDiv
-			});
-
-			editorViews.push(view);
-		}
+	function enhance(container: HTMLElement) {
+		void renderMath(container);
+		if (isHtml) return { destroy: mountCodeBlocks(container) };
 	}
-
-	async function updateCodeBlockTheme() {
-		if (!cmModules || codeBlocks.length === 0) return;
-
-		const isDark = document.documentElement.getAttribute('data-theme') !== 'light';
-
-		for (const view of editorViews) {
-			view.destroy();
-		}
-		editorViews = [];
-
-		for (const { wrapper, code } of codeBlocks) {
-			const editorDiv = wrapper.querySelector('.cm-container');
-			if (!editorDiv) continue;
-
-			editorDiv.innerHTML = '';
-
-			const view = new cmModules.EditorView({
-				doc: code,
-				extensions: createEditorExtensions(cmModules, isDark, { readOnly: true }),
-				parent: editorDiv as HTMLElement
-			});
-
-			editorViews.push(view);
-		}
-	}
-
-	let hasRendered = false;
-
-	onMount(() => {
-		if (!document.querySelector('link[href*="katex"]')) {
-			const link = document.createElement('link');
-			link.rel = 'stylesheet';
-			link.href = getKatexCssUrl();
-			document.head.appendChild(link);
-		}
-
-		return () => {
-			for (const view of editorViews) {
-				view.destroy();
-			}
-			editorViews = [];
-			codeBlocks = [];
-		};
-	});
-
-	$effect(() => {
-		const currentTheme = $theme;
-		if (codeBlocks.length > 0) {
-			updateCodeBlockTheme();
-		}
-	});
-
-	$effect(() => {
-		const _ = content;
-		if (container && !hasRendered) {
-			hasRendered = true;
-			tick().then(() => {
-				renderMath();
-				renderCodeBlocks();
-			});
-		}
-	});
 </script>
 
-<div class="rst-content" bind:this={container} onclick={handleCrossRefClick}>
-	{#if isHtml}
-		{@html content}
-	{:else}
-		{#each parsedBlocks as block}
-			{#if block.type === 'section'}
-				{#if block.level === 2}
-					<h2>{block.title}</h2>
-				{:else if block.level === 3}
-					<h3>{block.title}</h3>
-				{:else if block.level === 4}
-					<h4>{block.title}</h4>
-				{:else if block.level === 5}
-					<h5>{block.title}</h5>
-				{:else}
-					<h6>{block.title}</h6>
+{#key isHtml ? content : parsedBlocks}
+	<div class="rst-content" use:enhance>
+		{#if isHtml}
+			{@html content}
+		{:else}
+			{#each parsedBlocks as block}
+				{#if block.type === 'section'}
+					{#if block.level === 2}
+						<h2>{block.title}</h2>
+					{:else if block.level === 3}
+						<h3>{block.title}</h3>
+					{:else if block.level === 4}
+						<h4>{block.title}</h4>
+					{:else if block.level === 5}
+						<h5>{block.title}</h5>
+					{:else}
+						<h6>{block.title}</h6>
+					{/if}
+				{:else if block.type === 'paragraph'}
+					<p>{@html block.content}</p>
+				{:else if block.type === 'image'}
+					<div class="image-block align-{block.align || 'center'}">
+						<img
+							src={resolveImagePath(block.src)}
+							alt={block.alt || 'Image'}
+							class={block.width ? 'has-width' : ''}
+							style:--img-width="{block.width}px"
+						/>
+					</div>
+				{:else if block.type === 'admonition'}
+					<div class="admonition {block.kind}">
+						<div class="admonition-title">{block.kind}</div>
+						<div class="admonition-body">{block.content}</div>
+					</div>
+				{:else if block.type === 'code'}
+					<CodeBlock code={block.content} title={detectLanguage(block.content)} />
+				{:else if block.type === 'math'}
+					<div class="math-block" data-latex={block.content}>{block.content}</div>
 				{/if}
-			{:else if block.type === 'paragraph'}
-				<p>{@html block.content}</p>
-			{:else if block.type === 'image'}
-				<div class="image-block align-{block.align || 'center'}">
-					<img
-						src={resolveImagePath(block.src)}
-						alt={block.alt || 'Image'}
-						class={block.width ? 'has-width' : ''}
-						style:--img-width="{block.width}px"
-					/>
-				</div>
-			{:else if block.type === 'admonition'}
-				<div class="admonition {block.kind}">
-					<div class="admonition-title">{block.kind}</div>
-					<div class="admonition-body">{block.content}</div>
-				</div>
-			{:else if block.type === 'code'}
-				<pre class="code-block">{block.content}</pre>
-			{:else if block.type === 'math'}
-				<div class="math-block" data-latex={block.content}>{block.content}</div>
-			{/if}
-		{/each}
-	{/if}
-</div>
+			{/each}
+		{/if}
+	</div>
+{/key}
 
 <style>
 	/* Base styling - matches DocstringRenderer exactly */
@@ -528,18 +368,6 @@
 	}
 
 	/* Code block styles are in app.css */
-
-	/* Fallback pre for code blocks before CodeMirror */
-	.rst-content :global(pre.code-block) {
-		margin: var(--space-md) 0;
-		padding: var(--space-md);
-		background: var(--surface);
-		border: 1px solid var(--border);
-		border-radius: var(--radius-lg);
-		font-family: var(--font-mono);
-		font-size: var(--font-base);
-		overflow-x: auto;
-	}
 
 	/* Image blocks */
 	.image-block {

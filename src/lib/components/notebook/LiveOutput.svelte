@@ -2,8 +2,8 @@
 	/**
 	 * LiveOutput - Displays execution output from Pyodide (error, stdout, stderr, plots)
 	 */
-	import Icon from '$lib/components/common/Icon.svelte';
-	import { tooltip } from '$lib/components/common/Tooltip.svelte';
+	import Icon from '$lib/ui/Icon.svelte';
+	import { tooltip } from '$lib/ui/Tooltip.svelte';
 
 	interface Props {
 		/** Error from execution */
@@ -51,7 +51,7 @@
 		<div class="panel-header">
 			<span>Error</span>
 			<div class="header-actions">
-				<button class="icon-btn" onclick={onClear} use:tooltip={'Clear'}>
+				<button class="icon-btn" onclick={onClear} aria-label="Clear" use:tooltip={'Clear'}>
 					<Icon name="x" size={14} />
 				</button>
 			</div>
@@ -73,7 +73,7 @@
 				{#if duration !== null}
 					<span class="duration">{duration}ms</span>
 				{/if}
-				<button class="icon-btn" onclick={onClear} use:tooltip={'Clear'}>
+				<button class="icon-btn" onclick={onClear} aria-label="Clear" use:tooltip={'Clear'}>
 					<Icon name="x" size={14} />
 				</button>
 			</div>
@@ -89,7 +89,7 @@
 		<div class="panel-header">
 			<span>Stderr</span>
 			<div class="header-actions">
-				<button class="icon-btn" onclick={onClear} use:tooltip={'Clear'}>
+				<button class="icon-btn" onclick={onClear} aria-label="Clear" use:tooltip={'Clear'}>
 					<Icon name="x" size={14} />
 				</button>
 			</div>
@@ -105,10 +105,10 @@
 		<div class="panel-header">
 			<span>Plot</span>
 			<div class="header-actions">
-				<button class="icon-btn" onclick={downloadAllPlots} use:tooltip={'Download SVG'}>
+				<button class="icon-btn" onclick={downloadAllPlots} aria-label="Download SVG" use:tooltip={'Download SVG'}>
 					<Icon name="download" size={14} />
 				</button>
-				<button class="icon-btn" onclick={onClear} use:tooltip={'Clear'}>
+				<button class="icon-btn" onclick={onClear} aria-label="Clear" use:tooltip={'Clear'}>
 					<Icon name="x" size={14} />
 				</button>
 			</div>

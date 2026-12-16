@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <script lang="ts">
 	/**
 	 * CodeBlock - Static code display component
@@ -11,9 +12,9 @@
 		createEditorExtensions,
 		createThemeExtensions,
 		type CodeMirrorModules
-	} from '$lib/utils/codemirror';
-	import { theme } from '$lib/stores/themeStore';
-	import { copyToClipboard as copy } from '$lib/utils/clipboard';
+	} from './codemirror';
+	import { theme } from './themeStore';
+	import { copyToClipboard as copy } from './clipboard';
 
 	interface Props {
 		/** The code to display */
@@ -84,22 +85,13 @@
 		if (!editorContainer) return;
 
 		loadCodeMirrorModules().then((modules) => {
+			if (!editorContainer) return;
 			cmModules = modules;
 
 			const isDark = $theme === 'dark';
 
 			// Create theme compartment for efficient theme switching
 			themeCompartment = new cmModules.Compartment();
-
-			// Setup update listener for editable mode
-			const updateListener = editable
-				? cmModules.EditorView.updateListener.of((update) => {
-						if (update.docChanged) {
-							currentCode = update.state.doc.toString();
-							onchange?.(currentCode);
-						}
-					})
-				: [];
 
 			// Create keymaps for run actions and navigation
 			// Ctrl+Enter: Run and advance to next cell
@@ -117,15 +109,16 @@
 
 			editorView = new cmModules.EditorView({
 				doc: code,
-				extensions: [
-					createEditorExtensions(cmModules, isDark, {
-						readOnly: !editable,
-						themeCompartment,
-						keymaps: runKeymaps
-					}),
-					...(Array.isArray(updateListener) ? updateListener : [updateListener])
-				],
-				parent: editorContainer!
+				extensions: createEditorExtensions(cmModules, isDark, {
+					readOnly: !editable,
+					themeCompartment,
+					keymaps: runKeymaps,
+					onDocChange: editable ? (value) => {
+						currentCode = value;
+						onchange?.(value);
+					} : undefined
+				}),
+				parent: editorContainer
 			});
 
 			loading = false;
@@ -166,7 +159,7 @@
 			{#if headerActions}
 				{@render headerActions()}
 			{/if}
-			<button class="icon-btn" class:copied onclick={handleCopy} use:tooltip={copied ? 'Copied!' : 'Copy'}>
+			<button class="icon-btn" class:copied aria-label="Copy code" onclick={handleCopy} use:tooltip={copied ? 'Copied!' : 'Copy'}>
 				<Icon name={copied ? 'check' : 'copy'} size={14} />
 			</button>
 		</div>
@@ -177,7 +170,3 @@
 		{/if}
 	</div>
 </div>
-
-<style>
-	/* Styles handled by global .code-panel rules in app.css */
-</style>

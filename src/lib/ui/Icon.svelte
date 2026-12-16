@@ -1,3 +1,4 @@
+<!-- SPDX-License-Identifier: MIT -->
 <script lang="ts">
 	interface Props {
 		name: string;
@@ -85,6 +86,14 @@
 		<line x1="12" y1="17" x2="12" y2="22"/>
 		<path d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24Z"/>
 	</svg>
+{:else if name === 'palette'}
+	<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/>
+		<circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/>
+		<circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/>
+		<circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/>
+		<circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/>
+	</svg>
 {:else if name === 'pin-filled'}
 	<svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 		<line x1="12" y1="17" x2="12" y2="22"/>
@@ -112,6 +121,16 @@
 	<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 		<polyline points="18 15 12 9 6 15"/>
 	</svg>
+{:else if name === 'chevrons-up-down'}
+	<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<path d="m7 15 5 5 5-5"/>
+		<path d="m7 9 5-5 5 5"/>
+	</svg>
+{:else if name === 'chevrons-down-up'}
+	<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<path d="m7 20 5-5 5 5"/>
+		<path d="m7 4 5 5 5-5"/>
+	</svg>
 {:else if name === 'chevron-right'}
 	<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 		<polyline points="9 18 15 12 9 6"/>
@@ -131,6 +150,13 @@
 		<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
 		<polyline points="17 8 12 3 7 8"/>
 		<line x1="12" y1="3" x2="12" y2="15"/>
+	</svg>
+{:else if name === 'upload-plus'}
+	<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+		<polyline points="17 8 12 3 7 8"/>
+		<line x1="12" y1="3" x2="12" y2="15"/>
+		<circle cx="22" cy="3" r="1.5" fill="currentColor" stroke="none"/>
 	</svg>
 {:else if name === 'play'}
 	<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -298,11 +324,6 @@
 		<rect x="3" y="3" width="18" height="18" rx="2"/>
 		<rect x="12" y="12" width="7" height="7" rx="1"/>
 	</svg>
-{:else if name === 'roadmap'}
-	<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-		<line x1="7" y1="3" x2="7" y2="21"/>
-		<path d="M7 5h10l-3 4 3 4H7"/>
-	</svg>
 {:else if name === 'zoom-in'}
 	<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 		<circle cx="11" cy="11" r="8"/>
@@ -319,11 +340,6 @@
 {:else if name === 'square'}
 	<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 		<rect x="3" y="3" width="18" height="18" rx="2"/>
-	</svg>
-{:else if name === 'check-square'}
-	<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-		<polyline points="9 11 12 14 22 4"/>
-		<path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>
 	</svg>
 {:else if name === 'skip-forward'}
 	<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -400,13 +416,6 @@
 		<polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
 		<line x1="12" y1="22.08" x2="12" y2="12"/>
 	</svg>
-{:else if name === 'package'}
-	<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-		<line x1="16.5" y1="9.4" x2="7.5" y2="4.21"/>
-		<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/>
-		<polyline points="3.27 6.96 12 12.01 20.73 6.96"/>
-		<line x1="12" y1="22.08" x2="12" y2="12"/>
-	</svg>
 {:else if name === 'flask'}
 	<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
 		<path d="M9 3h6"/>
@@ -425,6 +434,24 @@
 		<circle cx="8.5" cy="8.5" r="1.5"/>
 		<polyline points="21 15 16 10 5 21"/>
 	</svg>
+{:else if name === 'tag'}
+	<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/>
+		<line x1="7" y1="7" x2="7.01" y2="7"/>
+	</svg>
+{:else if name === 'stage'}
+	<!-- Arrow pointing down into a horizontal line (apply/stage changes) -->
+	<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<polyline points="7 10 12 15 17 10"/>
+		<line x1="12" y1="15" x2="12" y2="3"/>
+		<line x1="4" y1="21" x2="20" y2="21"/>
+	</svg>
+{:else if name === 'codegen'}
+	<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<path d="M7 3H6a2 2 0 0 0-2 2v5a2 2 0 0 1-2 2 2 2 0 0 1 2 2v5a2 2 0 0 0 2 2h1"/>
+		<path d="M17 3h1a2 2 0 0 1 2 2v5a2 2 0 0 0 2 2 2 2 0 0 0-2 2v5a2 2 0 0 1-2 2h-1"/>
+		<text x="12" y="16" text-anchor="middle" fill="currentColor" stroke="none" font-size="12" font-weight="700" font-family="var(--font-mono), monospace">C</text>
+	</svg>
 {:else if name === 'font-size-increase'}
 	<svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" stroke="none">
 		<text x="2" y="18" font-size="16" font-weight="700" font-family="system-ui, sans-serif">A</text>
@@ -434,6 +461,42 @@
 	<svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" stroke="none">
 		<text x="2" y="18" font-size="11" font-weight="700" font-family="system-ui, sans-serif">A</text>
 		<text x="10" y="18" font-size="11" font-weight="700" font-family="system-ui, sans-serif">a</text>
+	</svg>
+{:else if name === 'compass'}
+	<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<circle cx="12" cy="12" r="10"/>
+		<polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/>
+	</svg>
+{:else if name === 'shapes'}
+	<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<circle cx="6" cy="18" r="3.5"/>
+		<rect x="13" y="13" width="8" height="8" rx="1"/>
+		<polygon points="12 1 18 10 6 10"/>
+	</svg>
+{:else if name === 'play-circle'}
+	<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<circle cx="12" cy="12" r="10"/>
+		<polygon points="10 8 16 12 10 16 10 8"/>
+	</svg>
+{:else if name === 'mail'}
+	<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 9 7 9-7"/>
+	</svg>
+{:else if name === 'package'}
+	<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<path d="m12 2 10 5v10l-10 5-10-5V7zM2 7l10 5 10-5M12 12v10M7 4.5l10 5"/>
+	</svg>
+{:else if name === 'roadmap'}
+	<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<path d="M5 22V2m0 2h15l-4 5 4 5H5"/>
+	</svg>
+{:else if name === 'check-square'}
+	<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<path d="M20 12v8H4V4h12M9 10l4 4 9-10"/>
+	</svg>
+{:else if name === 'scale'}
+	<svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+		<path d="M12 3v18M6 21h12M3 7l18-2M5 7l-4 9q4 4 8 0L5 7m14-2-4 9q4 4 8 0l-4-9"/>
 	</svg>
 {:else}
 	<span class="text-icon">{name}</span>

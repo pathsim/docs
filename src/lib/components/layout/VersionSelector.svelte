@@ -1,8 +1,9 @@
 <script lang="ts">
 	import { base } from '$app/paths';
 	import { page } from '$app/stores';
+	import { versionStore } from '$lib/stores/versionStore';
 	import { goto } from '$app/navigation';
-	import Icon from '$lib/components/common/Icon.svelte';
+	import Icon from '$lib/ui/Icon.svelte';
 	import type { PackageId } from '$lib/config/packages';
 	import type { PackageManifest } from '$lib/api/versions';
 	import { isLatestTag, versionHasExamples } from '$lib/api/versions';
@@ -22,12 +23,8 @@
 		dropdownOpen = !dropdownOpen;
 	}
 
-	async function selectVersion(tag: string) {
+	function selectVersion(tag: string) {
 		dropdownOpen = false;
-
-		// Update stored version preference
-		const { versionStore } = await import('$lib/stores/versionStore');
-		versionStore.setVersion(packageId, tag);
 
 		// Check if the new version has examples
 		const newVersionHasExamples = versionHasExamples(tag, manifest);
@@ -50,17 +47,13 @@
 					goto(`${base}/${packageId}/${tag}/examples${hash}`, { invalidateAll: true });
 				}
 			} else {
-				// New version has no examples - go to overview
+				versionStore.setVersion(packageId, tag);
 				goto(`${base}/${packageId}`, { invalidateAll: true });
 			}
-		} else if (pathname.includes('/roadmap')) {
-			// Roadmap is unversioned — stay on the same page
 		} else if (pathname.includes('/api')) {
 			goto(`${base}/${packageId}/${tag}/api${hash}`, { invalidateAll: true });
 		} else {
-			// On overview page - reload to pick up new version
-			const { invalidateAll } = await import('$app/navigation');
-			await invalidateAll();
+			versionStore.setVersion(packageId, tag);
 		}
 	}
 
@@ -72,6 +65,7 @@
 
 	function handleKeydown(event: KeyboardEvent) {
 		if (event.key === 'Escape') {
+			event.preventDefault();
 			dropdownOpen = false;
 		}
 	}
@@ -143,7 +137,7 @@
 
 	.version-selector-trigger:hover {
 		color: var(--text);
-		border-color: var(--border-hover);
+		border-color: var(--border-focus);
 	}
 
 	.version-text {

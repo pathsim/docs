@@ -25,17 +25,10 @@
 		}
 		return () => el.removeAttribute('data-package');
 	});
-
-	// Get version data from page.data. On a versioned URL ([version]/+layout.ts)
-	// the active tag is exposed as `resolvedTag`; on the unversioned overview
-	// ([package]/+layout.ts) it's `selectedTag`. Either is fine — pick the one
-	// that's defined.
-	let manifest = $derived($page.data.manifest);
-	let currentTag = $derived($page.data.resolvedTag ?? $page.data.selectedTag);
 </script>
 
 {#if isValidPackage}
-	<DocLayout {packageId} {manifest} {currentTag}>
+	<DocLayout {packageId}>
 		{@render children()}
 	</DocLayout>
 {:else}

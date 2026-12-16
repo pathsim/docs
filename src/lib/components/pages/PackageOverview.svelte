@@ -1,11 +1,11 @@
 <script lang="ts">
 	import { onDestroy } from 'svelte';
 	import { base } from '$app/paths';
-	import Icon from '$lib/components/common/Icon.svelte';
-	import Tooltip, { tooltip } from '$lib/components/common/Tooltip.svelte';
+	import Icon from '$lib/ui/Icon.svelte';
+	import { tooltip } from '$lib/ui/Tooltip.svelte';
 	import NotebookCell from '$lib/components/common/NotebookCell.svelte';
 	import { packages, type PackageId, type InstallOption } from '$lib/config/packages';
-	import { copyToClipboard } from '$lib/utils/clipboard';
+	import { copyToClipboard } from '$lib/ui/clipboard';
 	import { type PackageManifest, versionHasExamples, versionHasApi, packageHasRoadmap } from '$lib/api/versions';
 	import { packageVersionsStore } from '$lib/stores/packageVersionsStore';
 
@@ -130,8 +130,6 @@
 	<meta name="description" content="{pkg.name} - {pkg.description}" />
 	<link rel="canonical" href="https://docs.pathsim.org/{packageId}" />
 </svelte:head>
-
-<Tooltip />
 
 <div class="hero">
 	<img src="{base}/{pkg.logo}" alt={pkg.name} class="hero-logo" />

@@ -1,8 +1,8 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
 /**
  * Shared CodeMirror utilities for consistent editor setup
  */
 
-import { SYNTAX_COLORS } from './colors';
 
 // Cached CodeMirror modules
 let cachedModules: CodeMirrorModules | null = null;
@@ -55,44 +55,19 @@ export async function loadCodeMirrorModules(): Promise<CodeMirrorModules> {
 	return cachedModules;
 }
 
-/**
- * Create syntax highlighting style for the given theme
- */
-export function createHighlightStyle(modules: CodeMirrorModules, isDark: boolean) {
-	const { HighlightStyle, tags } = modules;
-	const varColor = isDark ? SYNTAX_COLORS.variable.dark : SYNTAX_COLORS.variable.light;
-	const punctColor = isDark ? SYNTAX_COLORS.punctuation.dark : SYNTAX_COLORS.punctuation.light;
-	const commentColor = isDark ? SYNTAX_COLORS.comment.dark : SYNTAX_COLORS.comment.light;
-
+function createHighlightStyle(modules: CodeMirrorModules) {
+	const { HighlightStyle, tags: t } = modules;
 	return HighlightStyle.define([
-		{ tag: tags.keyword, color: SYNTAX_COLORS.keyword },
-		{ tag: tags.operator, color: SYNTAX_COLORS.operator },
-		{ tag: tags.special(tags.variableName), color: SYNTAX_COLORS.special },
-		{ tag: tags.typeName, color: SYNTAX_COLORS.special },
-		{ tag: tags.atom, color: SYNTAX_COLORS.number },
-		{ tag: tags.number, color: SYNTAX_COLORS.number },
-		{ tag: tags.bool, color: SYNTAX_COLORS.number },
-		{ tag: tags.string, color: SYNTAX_COLORS.string },
-		{ tag: tags.character, color: SYNTAX_COLORS.string },
-		{ tag: tags.regexp, color: SYNTAX_COLORS.string },
-		{ tag: tags.escape, color: SYNTAX_COLORS.operator },
-		{ tag: tags.variableName, color: varColor },
-		{ tag: tags.definition(tags.variableName), color: varColor },
-		{ tag: tags.propertyName, color: varColor },
-		{ tag: tags.function(tags.variableName), color: SYNTAX_COLORS.function },
-		{ tag: tags.function(tags.propertyName), color: SYNTAX_COLORS.function },
-		{ tag: tags.definition(tags.function(tags.variableName)), color: SYNTAX_COLORS.function },
-		{ tag: tags.labelName, color: varColor },
-		{ tag: tags.comment, color: commentColor, fontStyle: 'italic' },
-		{ tag: tags.blockComment, color: commentColor, fontStyle: 'italic' },
-		{ tag: tags.docComment, color: commentColor, fontStyle: 'italic' },
-		{ tag: tags.invalid, color: '#ffffff', backgroundColor: SYNTAX_COLORS.invalid },
-		{ tag: tags.punctuation, color: punctColor },
-		{ tag: tags.bracket, color: punctColor },
-		{ tag: tags.className, color: SYNTAX_COLORS.special },
-		{ tag: tags.attributeName, color: varColor },
-		{ tag: tags.attributeValue, color: SYNTAX_COLORS.string },
-		{ tag: tags.self, color: SYNTAX_COLORS.special }
+		{ tag: t.keyword, color: 'var(--syntax-keyword)' },
+		{ tag: [t.operator, t.escape, t.function(t.variableName), t.function(t.propertyName),
+			t.definition(t.function(t.variableName))], color: 'var(--link)' },
+		{ tag: [t.special(t.variableName), t.typeName, t.className, t.self], color: 'var(--syntax-type)' },
+		{ tag: [t.atom, t.number, t.bool], color: 'var(--syntax-number)' },
+		{ tag: [t.string, t.character, t.regexp, t.attributeValue], color: 'var(--syntax-string)' },
+		{ tag: [t.variableName, t.definition(t.variableName), t.propertyName, t.labelName,
+			t.attributeName, t.punctuation, t.bracket], color: 'var(--text)' },
+		{ tag: [t.comment, t.blockComment, t.docComment], color: 'var(--text-muted)', fontStyle: 'italic' },
+		{ tag: t.invalid, color: 'white', backgroundColor: 'var(--syntax-invalid)' }
 	]);
 }
 
@@ -120,7 +95,7 @@ export function createThemeExtensions(
 	const { oneDark, syntaxHighlighting } = modules;
 
 	const extensions: import('@codemirror/state').Extension[] = [
-		syntaxHighlighting(createHighlightStyle(modules, isDark))
+		syntaxHighlighting(createHighlightStyle(modules))
 	];
 
 	if (isDark) {

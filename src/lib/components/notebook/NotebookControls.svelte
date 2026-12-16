@@ -3,8 +3,8 @@
 	 * NotebookControls - Control panel for interactive notebook execution
 	 * Provides Run All button and execution settings
 	 */
-	import Icon from '$lib/components/common/Icon.svelte';
-	import { tooltip } from '$lib/components/common/Tooltip.svelte';
+	import Icon from '$lib/ui/Icon.svelte';
+	import { tooltip } from '$lib/ui/Tooltip.svelte';
 	import { notebookStore } from '$lib/stores/notebookStore';
 	import { notebookSettingsStore } from '$lib/stores/notebookSettingsStore';
 
@@ -55,6 +55,7 @@
 				class:running={isExecuting}
 				onclick={handleRunAll}
 				disabled={viewOnly || isExecuting}
+				aria-label="Run all cells"
 				use:tooltip={viewOnly ? 'Not available for this example' : isExecuting ? 'Running...' : 'Run all cells'}
 			>
 				{#if isExecuting}
@@ -66,10 +67,11 @@
 
 			<button
 				class="icon-btn"
+				aria-pressed={forcePrerequisites}
 				class:active={forcePrerequisites}
 				onclick={toggleForcePrerequisites}
 				disabled={viewOnly}
-				use:tooltip={'Force execution order'}
+				aria-label="Force execution order" use:tooltip={'Force execution order'}
 			>
 				<Icon name="layers" size={18} />
 			</button>
@@ -79,7 +81,7 @@
 					class="icon-btn"
 					href={downloadUrl}
 					download
-					use:tooltip={'Download notebook'}
+					aria-label="Download notebook" use:tooltip={'Download notebook'}
 				>
 					<Icon name="download" size={18} />
 				</a>
@@ -145,7 +147,7 @@
 	.icon-btn:hover:not(:disabled) {
 		background: var(--surface-raised);
 		color: var(--text);
-		border-color: var(--border-hover);
+		border-color: var(--border-focus);
 	}
 
 	.icon-btn:disabled {

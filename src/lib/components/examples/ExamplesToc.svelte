@@ -4,7 +4,7 @@
 	 * Shows categories with nested examples (styled like ApiToc)
 	 */
 	import { base } from '$app/paths';
-	import Icon from '$lib/components/common/Icon.svelte';
+	import Icon from '$lib/ui/Icon.svelte';
 	import type { GroupedExamples } from '$lib/stores/examplesContext';
 
 	interface Props {
