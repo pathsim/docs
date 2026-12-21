@@ -1,5 +1,6 @@
 // Version loading utilities for versioned API documentation
 import { base } from '$app/paths';
+import { apiPath } from './payload';
 import type { APIPackage } from './generated';
 
 export interface VersionInfo {
@@ -41,7 +42,7 @@ export async function getPackageManifest(
 
 /**
  * Fetch API data for a specific package version
- * Path: /{package}/{tag}/api.json
+ * Path: /{package}/{tag}/api-data/index.json
  */
 export async function getApiData(
 	packageId: string,
@@ -49,7 +50,7 @@ export async function getApiData(
 	fetch: typeof globalThis.fetch
 ): Promise<APIPackage> {
 	const normalizedTag = normalizeTag(tag);
-	const url = `${base}/${packageId}/${normalizedTag}/api.json`;
+	const url = base + apiPath(packageId, normalizedTag, 'index');
 	const response = await fetch(url);
 
 	if (!response.ok) {
