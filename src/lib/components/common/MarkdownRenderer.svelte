@@ -4,6 +4,7 @@
 	 * Mirrors DocstringRenderer functionality: KaTeX math, CodeMirror code blocks, cross-refs
 	 */
 	import { mountCodeBlocks } from '$lib/utils/codeUtils';
+	import { page } from '$app/state';
 	import { base } from '$app/paths';
 	import { marked } from 'marked';
 	import { loadKatex } from '$lib/utils/katexLoader';
@@ -101,7 +102,7 @@
 		// Protect math blocks before marked processes them
 		const { text: protected_, blocks } = protectMath(mathConverted);
 		const rawHtml = marked.parse(protected_, { async: false }) as string;
-		return { html: processCrossRefs(rawHtml, base), mathBlocks: blocks };
+		return { html: processCrossRefs(rawHtml, base, page.data.packageId), mathBlocks: blocks };
 	});
 
 	let html = $derived(processedMarkdown.html);

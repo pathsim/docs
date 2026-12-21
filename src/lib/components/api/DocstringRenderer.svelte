@@ -1,9 +1,10 @@
 <script lang="ts">
 	import { mountCodeBlocks } from '$lib/utils/codeUtils';
+	import { page } from '$app/state';
 	import { base } from '$app/paths';
 	import { goto } from '$app/navigation';
 	import { loadKatex } from '$lib/utils/katexLoader';
-	import { processCrossRefs, lookupRef, crossrefIndexStore } from '$lib/utils/crossref';
+	import { processCrossRefs, lookupType, crossrefIndexStore } from '$lib/utils/crossref';
 	import { searchTarget } from '$lib/stores/searchNavigation';
 	import { formatDocstring } from '$lib/ui/docstringHtml';
 
@@ -14,10 +15,11 @@
 	let { html }: Props = $props();
 
 	// Process HTML for cross-references (reactive to store changes)
-	let processedHtml = $derived.by(() => {
+	let rendered = $derived.by(() => {
 		// Subscribe to crossref store to trigger re-processing when index loads
 		$crossrefIndexStore;
-		return rewriteFigures(processCrossRefs(html, base), base);
+		// Parameter links also depend on the package and index when the HTML is unchanged.
+		return { html: rewriteFigures(processCrossRefs(html, base, page.data.packageId), base) };
 	});
 
 	// Docstring figures are emitted by the build as root-relative paths
@@ -105,7 +107,7 @@
 				if (!token) continue;
 
 				// Check if this token looks like a class name (PascalCase)
-				const target = /^[A-Z][a-zA-Z0-9_]*$/.test(token) ? lookupRef(token) : undefined;
+				const target = lookupType(token, page.data.packageId);
 				if (target) {
 					const link = document.createElement('a');
 					const fullPath = `${base}/${target.path}`;
@@ -137,9 +139,9 @@
 	}
 </script>
 
-{#key processedHtml}
+{#key rendered}
 	<div class="docstring-content" use:enhance>
-		{@html processedHtml}
+		{@html rendered.html}
 	</div>
 {/key}
 

@@ -6,6 +6,7 @@
  * - /{package}/{tag}/crossref-index.json
  */
 
+import { writable } from 'svelte/store';
 import { base } from '$app/paths';
 import type { SearchResult } from './search';
 import type { CrossRefTarget } from './crossref';
@@ -150,114 +151,107 @@ export async function loadCrossrefIndex(
 	return crossrefLoader.load(packageId, tag, customFetch);
 }
 
-/**
- * Load and merge indexes for multiple packages/versions
- */
-export async function loadMergedSearchIndex(
-	packages: Array<{ packageId: PackageId; tag: string }>,
-	customFetch: typeof globalThis.fetch = fetch
-): Promise<SearchResult[]> {
-	const results = await Promise.all(
-		packages.map(({ packageId, tag }) => loadSearchIndex(packageId, tag, customFetch))
-	);
-
-	return results.flat();
+export interface PackageVersion {
+	packageId: PackageId;
+	tag: string;
 }
 
-/**
- * Load and merge crossref indexes for multiple packages/versions
- */
-export async function loadMergedCrossrefIndex(
-	packages: Array<{ packageId: PackageId; tag: string }>,
-	customFetch: typeof globalThis.fetch = fetch
-): Promise<Map<string, CrossRefTarget>> {
-	const results = await Promise.all(
-		packages.map(({ packageId, tag }) => loadCrossrefIndex(packageId, tag, customFetch))
-	);
+// A slow request for a previous selection must never replace the active index.
+export function createVersionedIndex<T>(
+	load: (packages: PackageVersion[], customFetch: typeof globalThis.fetch) => Promise<T>,
+	empty: T
+) {
+	const store = writable(empty);
+	let current: { key: string; request: Promise<void> } | undefined;
 
-	const merged = new Map<string, CrossRefTarget>();
-	for (const result of results) {
-		for (const [key, value] of Object.entries(result)) {
-			merged.set(key, value);
-		}
+	function initialize(packages: PackageVersion[], customFetch = fetch) {
+		const key = packages.map(p => `${p.packageId}:${p.tag}`).join(',');
+		if (current?.key === key) return current.request;
+
+		const request = load(packages, customFetch).then(index => {
+			if (current?.request === request) store.set(index);
+		});
+		current = { key, request };
+		store.set(empty);
+		return request;
 	}
 
-	return merged;
+	function reset() {
+		current = undefined;
+		store.set(empty);
+	}
+
+	return { subscribe: store.subscribe, initialize, reset };
 }
 
-/**
- * Load embeddings for a specific package version
- */
-export async function loadEmbeddingsIndex(
-	packageId: string,
-	tag: string,
+export async function loadMergedCrossrefIndex(
+	packages: PackageVersion[],
 	customFetch: typeof globalThis.fetch = fetch
-): Promise<DecodedEmbeddings | null> {
-	return loadEmbeddingsForVersion(packageId, tag, customFetch);
+) {
+	return new Map(await Promise.all(
+		packages.map(async ({ packageId, tag }) => {
+			const entries = await loadCrossrefIndex(packageId, tag, customFetch);
+			const targets = new Map(Object.entries(entries));
+			// The generated index only contains Class.method for methods.
+			for (const [name, target] of Object.entries(entries)) {
+				if (target.type === 'method') {
+					targets.set(`${packageId}.${name}`, target);
+					targets.set(`${target.moduleName}.${name}`, target);
+				}
+			}
+			return [packageId, targets] as const;
+		})
+	));
 }
 
-/**
- * Merged embeddings result for multi-package search
- */
 export interface MergedEmbeddings {
 	dim: number;
-	totalCount: number;
 	embeddings: Float32Array;
-	/** Maps global index to { packageIndex, localIndex } for result lookup */
-	indexMap: Array<{ packageIndex: number; localIndex: number }>;
+	/** Each vector has the same index as its originating search row. */
+	rows: SearchResult[];
 }
 
-/**
- * Load and merge embeddings for multiple packages/versions.
- * Returns null if no embeddings are available.
- */
-export async function loadMergedEmbeddings(
-	packages: Array<{ packageId: PackageId; tag: string }>,
+export async function loadMergedSearchIndex(
+	packages: PackageVersion[],
 	customFetch: typeof globalThis.fetch = fetch
-): Promise<MergedEmbeddings | null> {
-	const results = await Promise.all(
-		packages.map(({ packageId, tag }) => loadEmbeddingsForVersion(packageId, tag, customFetch))
+) {
+	const indexes = await Promise.all(
+		packages.map(async ({ packageId, tag }) => ({
+			packageId, tag, rows: await loadSearchIndex(packageId, tag, customFetch)
+		}))
 	);
 
-	// Filter out nulls and get valid embeddings
-	const validResults: Array<{ index: number; embeddings: DecodedEmbeddings }> = [];
-	for (let i = 0; i < results.length; i++) {
-		const result = results[i];
-		if (result !== null) {
-			validResults.push({ index: i, embeddings: result });
-		}
-	}
-
-	if (validResults.length === 0) {
-		return null;
-	}
-
-	// All embeddings must have same dimension
-	const dim = validResults[0].embeddings.dim;
-	const totalCount = validResults.reduce((sum, r) => sum + r.embeddings.count, 0);
-
-	// Merge embeddings into single array
-	const merged = new Float32Array(totalCount * dim);
-	const indexMap: MergedEmbeddings['indexMap'] = [];
-
-	let offset = 0;
-	for (const { index: packageIndex, embeddings } of validResults) {
-		merged.set(embeddings.embeddings, offset * dim);
-
-		// Build index map for result lookup
-		for (let i = 0; i < embeddings.count; i++) {
-			indexMap.push({ packageIndex, localIndex: i });
-		}
-
-		offset += embeddings.count;
-	}
-
+	// Keep lazy embedding loads tied to this exact set of versioned indexes.
+	let pending: Promise<MergedEmbeddings | null> | undefined;
 	return {
-		dim,
-		totalCount,
-		embeddings: merged,
-		indexMap
+		rows: indexes.flatMap(index => index.rows),
+		loadEmbeddings: () => pending ??= loadMergedEmbeddings(indexes, customFetch)
 	};
+}
+
+async function loadMergedEmbeddings(
+	indexes: Array<PackageVersion & { rows: SearchResult[] }>,
+	customFetch: typeof globalThis.fetch
+): Promise<MergedEmbeddings | null> {
+	const batches = await Promise.all(indexes.map(async ({ packageId, tag, rows }) => {
+		const data = await loadEmbeddingsForVersion(packageId, tag, customFetch);
+		if (!data || !rows.length || data.count !== rows.length ||
+			data.dim <= 0 || data.embeddings.length !== rows.length * data.dim) return null;
+		return { rows, data };
+	}));
+	const valid = batches.filter(batch => batch !== null);
+	if (!valid.length) return null;
+
+	const { dim, model } = valid[0].data;
+	const compatible = valid.filter(batch => batch.data.dim === dim && batch.data.model === model);
+	const rows = compatible.flatMap(batch => batch.rows);
+	const embeddings = new Float32Array(rows.length * dim);
+	let offset = 0;
+	for (const { data } of compatible) {
+		embeddings.set(data.embeddings, offset);
+		offset += data.embeddings.length;
+	}
+	return { dim, embeddings, rows };
 }
 
 /**

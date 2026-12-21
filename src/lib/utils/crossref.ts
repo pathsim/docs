@@ -6,9 +6,9 @@
 
 import { goto } from '$app/navigation';
 import { searchTarget } from '$lib/stores/searchNavigation';
-import { writable, get } from 'svelte/store';
-import type { PackageId } from '$lib/config/packages';
-import { loadMergedCrossrefIndex } from './indexLoader';
+import { get } from 'svelte/store';
+import { packageOrder, type PackageId } from '$lib/config/packages';
+import { createVersionedIndex, loadMergedCrossrefIndex } from './indexLoader';
 
 export interface CrossRefTarget {
 	name: string;
@@ -19,76 +19,34 @@ export interface CrossRefTarget {
 	path: string;
 }
 
-// Store for the active crossref index
-const crossrefIndexStore = writable<Map<string, CrossRefTarget>>(new Map());
-
-// Export store for reactive subscriptions
-export { crossrefIndexStore };
-
-// Track initialization state and current version
-let initialized = false;
-let initPromise: Promise<void> | null = null;
-let currentVersionKey: string | null = null;
-
-/**
- * Initialize crossref with indexes for specific package versions.
- * Call this when entering a versioned context.
- * Re-initializes if the version changes.
- */
-export async function initializeCrossref(
-	packages: Array<{ packageId: PackageId; tag: string }>,
-	customFetch: typeof globalThis.fetch = fetch
-): Promise<void> {
-	// Create a key for the current version combination
-	const versionKey = packages.map((p) => `${p.packageId}:${p.tag}`).join(',');
-
-	// Skip if already initialized for this exact version
-	if (initialized && currentVersionKey === versionKey) {
-		return;
-	}
-
-	// If initializing for a different version, reset first
-	if (currentVersionKey !== versionKey) {
-		initialized = false;
-		initPromise = null;
-	}
-
-	// Avoid duplicate initialization for same request
-	if (initPromise) {
-		return initPromise;
-	}
-
-	initPromise = (async () => {
-		const merged = await loadMergedCrossrefIndex(packages, customFetch);
-		crossrefIndexStore.set(merged);
-		initialized = true;
-		currentVersionKey = versionKey;
-	})();
-
-	await initPromise;
-	initPromise = null;
-}
-
-/**
- * Check if crossref is initialized
- */
-export function isCrossrefInitialized(): boolean {
-	return initialized;
-}
+export const crossrefIndexStore = createVersionedIndex(
+	loadMergedCrossrefIndex,
+	new Map<PackageId, Map<string, CrossRefTarget>>()
+);
+export const initializeCrossref = crossrefIndexStore.initialize;
+export const resetCrossref = crossrefIndexStore.reset;
 
 /**
  * Look up a reference and return the target if found
  */
-export function lookupRef(name: string): CrossRefTarget | undefined {
-	const index = get(crossrefIndexStore);
-	return index.get(name);
+export function lookupRef(
+	name: string,
+	currentPackageId?: PackageId,
+	index = get(crossrefIndexStore)
+): CrossRefTarget | undefined {
+	const local = currentPackageId && index.get(currentPackageId)?.get(name);
+	if (local) return local;
+
+	// Use the configured order for shared names outside the current package.
+	for (const id of packageOrder) {
+		const target = index.get(id)?.get(name);
+		if (target) return target;
+	}
 }
 
-/**
- * Get the full crossref index (for debugging or advanced use)
- */
-export function getCrossRefIndex(): Map<string, CrossRefTarget> {
-	return get(crossrefIndexStore);
+export function lookupType(token: string, packageId?: PackageId, index = get(crossrefIndexStore)) {
+	if (!/^(?:[a-z][a-z0-9_]*\.)*[A-Z][a-zA-Z0-9_]*$/.test(token)) return;
+	return lookupRef(token, packageId, index);
 }
 
 /**
@@ -104,9 +62,10 @@ export function getCrossRefIndex(): Map<string, CrossRefTarget> {
 export function processCrossRefs(
 	html: string,
 	basePath: string = '',
-	currentPackageId?: string
+	currentPackageId?: PackageId
 ): string {
 	const index = get(crossrefIndexStore);
+	const resolve = (name: string) => lookupRef(name, currentPackageId, index);
 
 	// Helper to build full URL: basePath (deployment prefix) + / + path
 	// Handles edge cases with trailing/leading slashes
@@ -118,7 +77,7 @@ export function processCrossRefs(
 	// 1. Handle RST role syntax: :class:`Name`, :func:`Name`, :meth:`Name`, :mod:`Name`
 	// These often get converted to various forms by docutils
 	html = html.replace(/<code class="xref[^"]*">([^<]+)<\/code>/g, (match, name) => {
-		const target = index.get(name.trim());
+		const target = resolve(name.trim());
 		if (target) {
 			return `<a href="${fullPath(target.path)}" class="crossref crossref-${target.type}">${name}</a>`;
 		}
@@ -128,7 +87,7 @@ export function processCrossRefs(
 	// 2. Handle <cite> elements (docutils converts backticks to cite)
 	html = html.replace(/<cite>([^<]+)<\/cite>/g, (match, name) => {
 		const trimmed = name.trim();
-		const target = index.get(trimmed);
+		const target = resolve(trimmed);
 		if (target) {
 			return `<a href="${fullPath(target.path)}" class="crossref crossref-${target.type}">${name}</a>`;
 		}
@@ -136,21 +95,20 @@ export function processCrossRefs(
 	});
 
 	// 3. Handle docutils literal inline code: <tt class="docutils literal">Name</tt>
-	html = html.replace(/<tt class="docutils literal">([A-Z][a-zA-Z0-9_]*)<\/tt>/g, (match, name) => {
-		const target = index.get(name);
+	html = html.replace(/<tt class="docutils literal">([a-zA-Z0-9_.]+)<\/tt>/g, (match, name) => {
+		const target = lookupType(name, currentPackageId, index);
 		if (target && target.type === 'class') {
 			return `<a href="${fullPath(target.path)}" class="crossref crossref-${target.type}">${name}</a>`;
 		}
 		return match;
 	});
 
-	// 4. Handle inline code that matches known classes/functions
-	// Be careful not to match code inside pre blocks or already-processed links
-	html = html.replace(/<code>([A-Z][a-zA-Z0-9_]*)<\/code>/g, (match, name) => {
-		// Skip if it looks like it's already part of a link
-		const target = index.get(name);
-		if (target && target.type === 'class') {
-			return `<a href="${fullPath(target.path)}" class="crossref crossref-class"><code>${name}</code></a>`;
+	// RST method and function roles include parentheses in their display text.
+	html = html.replace(/<code>([a-zA-Z0-9_.]+)(\(\))?<\/code>/g, (match, name, call) => {
+		const target = resolve(name);
+		if (target && (target.type === 'method' || (target.type === 'function' && call) ||
+			(target.type === 'class' && !call))) {
+			return `<a href="${fullPath(target.path)}" class="crossref crossref-${target.type}">${match}</a>`;
 		}
 		return match;
 	});
@@ -159,7 +117,7 @@ export function processCrossRefs(
 	html = html.replace(
 		/<span class="[^"]*" title="([^"]+)">([^<]+)<\/span>/g,
 		(match, title, text) => {
-			const target = index.get(title) || index.get(text);
+			const target = resolve(title) ?? (title.includes('.') ? undefined : resolve(text));
 			if (target) {
 				return `<a href="${fullPath(target.path)}" class="crossref crossref-${target.type}">${text}</a>`;
 			}
@@ -169,8 +127,8 @@ export function processCrossRefs(
 
 	// 6. Handle single-quoted class names in plain text: 'ClassName'
 	// Only match PascalCase names (likely class names)
-	html = html.replace(/'([A-Z][a-zA-Z0-9_]*)'/g, (match, name) => {
-		const target = index.get(name);
+	html = html.replace(/'([a-zA-Z0-9_.]+)'/g, (match, name) => {
+		const target = lookupType(name, currentPackageId, index);
 		if (target && target.type === 'class') {
 			return `<a href="${fullPath(target.path)}" class="crossref crossref-class">'${name}'</a>`;
 		}
@@ -178,15 +136,6 @@ export function processCrossRefs(
 	});
 
 	return html;
-}
-
-/**
- * Reset crossref state (for testing or cleanup)
- */
-export function resetCrossref(): void {
-	crossrefIndexStore.set(new Map());
-	initialized = false;
-	initPromise = null;
 }
 
 // Delegate clicks from the HTML produced by the documentation renderers.
