@@ -141,13 +141,6 @@ a.crossref code {
 	max-width: 600px;
 }
 
-.hero-actions {
-	display: flex;
-	justify-content: center;
-	flex-wrap: wrap;
-	gap: var(--space-xs);
-}
-
 /* Page logo - used at top of doc pages instead of h1 */
 .page-logo {
 	height: 80px;
@@ -289,11 +282,11 @@ a.crossref code {
 	border-radius: 0;
 }
 
-.source-panel-md .cm-editor {
+.source-panel-md .code-panel pre {
 	max-height: var(--editor-max-height-md);
 }
 
-.source-panel-lg .cm-editor {
+.source-panel-lg .code-panel pre {
 	max-height: var(--editor-max-height-lg);
 }
 
@@ -301,7 +294,7 @@ a.crossref code {
 	margin: var(--space-md) 0;
 }
 
-:is(.markdown-content, .docstring-content, .rst-content) .cm-editor {
+:is(.markdown-content, .docstring-content, .rst-content) .code-panel pre {
 	max-height: var(--editor-max-height-sm);
 }
 

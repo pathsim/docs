@@ -1,7 +1,7 @@
 <script lang="ts">
 	/**
 	 * MarkdownRenderer - Renders markdown content with same styling as DocstringRenderer
-	 * Mirrors DocstringRenderer functionality: KaTeX math, CodeMirror code blocks, cross-refs
+	 * Mirrors DocstringRenderer functionality: KaTeX math, code blocks, cross-refs
 	 */
 	import { mountCodeBlocks } from '$lib/utils/codeUtils';
 	import { page } from '$app/state';

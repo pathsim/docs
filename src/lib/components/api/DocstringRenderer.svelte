@@ -360,22 +360,13 @@
 	}
 
 	/* Inline code */
-	.docstring-content :global(code) {
+	.docstring-content :global(code:where(:not(pre code))) {
 		font-family: var(--font-mono);
 		font-size: var(--font-base);
 		background: var(--surface-raised);
 		padding: 1px 4px;
 		border-radius: var(--radius-sm);
 		border: 1px solid var(--border);
-	}
-
-	/* Don't style code inside pre/codemirror */
-	.docstring-content :global(pre code),
-	.docstring-content :global(.cm-content code) {
-		background: none;
-		padding: 0;
-		border: none;
-		border-radius: 0;
 	}
 
 	/* Blockquote */

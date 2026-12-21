@@ -33,6 +33,11 @@
 		overflow: hidden;
 	}
 
+	.doc-layout :global(.sidebar) {
+		width: var(--sidebar-width);
+		border-right: 1px solid var(--border);
+	}
+
 	@media (max-width: 768px) {
 		.doc-layout :global(.sidebar) {
 			display: none;

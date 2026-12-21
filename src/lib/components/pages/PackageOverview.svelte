@@ -1,11 +1,10 @@
 <script lang="ts">
 	import { onDestroy } from 'svelte';
 	import { base } from '$app/paths';
-	import Icon from '$lib/ui/Icon.svelte';
-	import { tooltip } from '$lib/ui/Tooltip.svelte';
+	import ActionLinks from '$lib/ui/ActionLinks.svelte';
+	import InstallCard from '$lib/ui/InstallCard.svelte';
 	import NotebookCell from '$lib/components/common/NotebookCell.svelte';
-	import { packages, type PackageId, type InstallOption } from '$lib/config/packages';
-	import { copyToClipboard } from '$lib/ui/clipboard';
+	import { packages, type PackageId } from '$lib/config/packages';
 	import { type PackageManifest, versionHasExamples, versionHasApi, packageHasRoadmap } from '$lib/api/versions';
 	import { packageVersionsStore } from '$lib/stores/packageVersionsStore';
 
@@ -34,12 +33,12 @@
 	let { packageId, manifest = null, selectedTag = null }: Props = $props();
 
 	let pkg = $derived(packages[packageId]);
+	let versionNumber = $derived(selectedTag?.replace(/^v/, ''));
 	let featureCols = $derived(pkg.features.length > 4 ? 'cols-3' : 'cols-2');
 
 	// Set package config for Pyodide so quickstart cells can execute
 	$effect(() => {
 		if (pkg.quickstart && pkg.pyodidePackages.length > 0) {
-			const versionNumber = selectedTag?.replace(/^v/, '');
 			const pipName = pkg.installation.find((i) => i.name.toLowerCase() === 'pip')?.command.split(' ').pop() || packageId;
 			const versions: Record<string, string> = versionNumber ? { [pipName]: versionNumber } : {};
 
@@ -58,48 +57,7 @@
 		packageVersionsStore.clear();
 	});
 
-	// Track copy state for each install option
-	let copiedStates = $state<Record<string, boolean>>({});
-
-	function handleCopy(command: string, name: string) {
-		copyToClipboard(
-			command,
-			() => (copiedStates[name] = true),
-			() => (copiedStates[name] = false)
-		);
-	}
-
-	// Reactively compute availability based on manifest and selectedTag
-	let apiAvailable = $derived(
-		manifest && selectedTag ? versionHasApi(selectedTag, manifest) : false
-	);
-	let examplesAvailable = $derived(
-		manifest && selectedTag ? versionHasExamples(selectedTag, manifest) : false
-	);
-	let roadmapAvailable = $derived(manifest ? packageHasRoadmap(manifest) : false);
-
-	// Check if conda is available for this version
-	let condaAvailable = $derived.by(() => {
-		if (!pkg.conda) return false;
-		const condaOption = pkg.installation.find((opt) => opt.name.toLowerCase() === 'conda');
-		if (!condaOption?.minVersion) return true;
-		if (!selectedTag) return true;
-		const version = selectedTag.replace(/^v/, '');
-		return versionSatisfiesMin(version, condaOption.minVersion);
-	});
-
-	// Build versioned paths
-	let apiPath = $derived(selectedTag ? `${base}/${packageId}/${selectedTag}/api` : `${base}/${pkg.api}`);
-	let examplesPath = $derived(
-		examplesAvailable
-			? selectedTag
-				? `${base}/${packageId}/${selectedTag}/examples`
-				: `${base}/${packageId}/examples`
-			: null
-	);
-
 	// Build versioned installation commands
-	let versionNumber = $derived(selectedTag ? selectedTag.replace(/^v/, '') : null);
 	let versionedInstallation = $derived(
 		pkg.installation
 			// Filter out options that don't meet minVersion requirement
@@ -123,6 +81,28 @@
 				return { ...option, command };
 			})
 	);
+
+	let links = $derived.by(() => {
+		const items = [];
+		if (manifest && selectedTag) {
+			const root = `${base}/${packageId}/${selectedTag}`;
+			if (versionHasApi(selectedTag, manifest)) {
+				items.push({ href: `${root}/api`, label: 'API', icon: 'braces' });
+			}
+			if (versionHasExamples(selectedTag, manifest)) {
+				items.push({ href: `${root}/examples`, label: 'Examples', icon: 'play' });
+			}
+		}
+		if (manifest && packageHasRoadmap(manifest)) {
+			items.push({ href: `${base}/${packageId}/roadmap`, label: 'Roadmap', icon: 'roadmap' });
+		}
+		items.push({ href: pkg.github, label: 'GitHub', icon: 'github' });
+		if (pkg.pypi) items.push({ href: pkg.pypi, label: 'PyPI', icon: 'package' });
+		if (pkg.conda && versionedInstallation.some((option) => option.name.toLowerCase() === 'conda')) {
+			items.push({ href: pkg.conda, label: 'Conda', icon: 'package' });
+		}
+		return items;
+	});
 </script>
 
 <svelte:head>
@@ -134,42 +114,7 @@
 <div class="hero">
 	<img src="{base}/{pkg.logo}" alt={pkg.name} class="hero-logo" />
 	<p class="description">{pkg.description}</p>
-	<div class="hero-actions">
-		{#if apiAvailable}
-			<a href={apiPath} class="action-card">
-				<Icon name="braces" size={20} />
-				<span class="action-label">API</span>
-			</a>
-		{/if}
-		{#if examplesAvailable && examplesPath}
-			<a href={examplesPath} class="action-card">
-				<Icon name="play" size={20} />
-				<span class="action-label">Examples</span>
-			</a>
-		{/if}
-		{#if roadmapAvailable}
-			<a href="{base}/{packageId}/roadmap" class="action-card">
-				<Icon name="roadmap" size={20} />
-				<span class="action-label">Roadmap</span>
-			</a>
-		{/if}
-		<a href={pkg.github} class="action-card">
-			<Icon name="github" size={20} />
-			<span class="action-label">GitHub</span>
-		</a>
-		{#if pkg.pypi}
-			<a href={pkg.pypi} class="action-card">
-				<Icon name="package" size={20} />
-				<span class="action-label">PyPI</span>
-			</a>
-		{/if}
-		{#if condaAvailable && pkg.conda}
-			<a href={pkg.conda} class="action-card">
-				<Icon name="package" size={20} />
-				<span class="action-label">Conda</span>
-			</a>
-		{/if}
-	</div>
+	<ActionLinks {links} />
 </div>
 
 {#if pkg.features.length > 0}
@@ -189,20 +134,8 @@
 	<h2 id="installation">Installation</h2>
 
 	<div class="install-grid">
-		{#each versionedInstallation as option}
-			<button class="install-card elevated" onclick={() => handleCopy(option.command, option.name)}>
-				<div class="panel-header">
-					<span>{option.name}</span>
-					<div class="header-actions">
-						<span class="icon-btn" class:copied={copiedStates[option.name]} use:tooltip={copiedStates[option.name] ? 'Copied!' : 'Copy'}>
-							<Icon name={copiedStates[option.name] ? 'check' : 'copy'} size={14} />
-						</span>
-					</div>
-				</div>
-				<div class="install-body">
-					<code>{option.command}</code>
-				</div>
-			</button>
+		{#each versionedInstallation as option (option.command)}
+			<InstallCard name={option.name} command={option.command} />
 		{/each}
 	</div>
 {/if}
@@ -212,12 +145,13 @@
 
 	<p class="quickstart-description">{pkg.quickstart.description}</p>
 
-	<NotebookCell
-		id="quickstart"
-		code={pkg.quickstart.code}
-		title={pkg.quickstart.title || 'Python'}
-		editable={true}
-	/>
+	{#key packageId}
+		<NotebookCell
+			id="quickstart"
+			code={pkg.quickstart.code}
+			title={pkg.quickstart.title || 'Python'}
+		/>
+	{/key}
 {/if}
 
 <div class="page-bottom-spacer"></div>

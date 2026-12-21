@@ -486,9 +486,8 @@ export function getSidebarItems(packageId: PackageId, version?: string): Sidebar
 
 // Navigation links
 export const nav = {
-	home: external.home,
-	editor: external.view,
-	github: external.github,
-	sponsor: external.sponsor,
-	consulting: external.consulting
+	home: { href: external.home, label: 'Home', icon: 'home' },
+	editor: { href: external.view, label: 'Editor', icon: 'play' },
+	github: { href: external.github, label: 'GitHub', icon: 'github' },
+	consulting: { href: external.consulting, label: 'Consulting', icon: 'activity' }
 };

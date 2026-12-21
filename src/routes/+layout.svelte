@@ -98,11 +98,7 @@
 <div class="app">
 	<Header
 		brand={{ href: `${base}/`, label: 'Docs', icon: 'book' }}
-		links={[
-			{ href: nav.home, label: 'Home', icon: 'home' },
-			{ href: nav.editor, label: 'Editor', icon: 'play' },
-			{ href: nav.github, label: 'GitHub', icon: 'github' }
-		]}
+		links={[nav.home, nav.editor, nav.github]}
 		onMenuClick={openMobileMenu}
 		menuOpen={mobileMenuOpen}
 	>

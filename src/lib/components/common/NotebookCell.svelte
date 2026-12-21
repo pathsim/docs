@@ -1,10 +1,11 @@
 <script lang="ts">
 	/**
 	 * NotebookCell - Executable code cell for documentation notebooks
-	 * Wraps CodeBlock with Pyodide execution, output display, and plot rendering
+	 * Combines the code panel with Pyodide execution, output display, and plot rendering
 	 */
 	import { onMount, onDestroy } from 'svelte';
 	import { get } from 'svelte/store';
+	import NotebookCode from '$lib/ui/NotebookCode.svelte';
 	import CodeBlock from '$lib/ui/CodeBlock.svelte';
 	import Icon from '$lib/ui/Icon.svelte';
 	import { tooltip } from '$lib/ui/Tooltip.svelte';
@@ -23,8 +24,6 @@
 		code: string;
 		/** Title shown in header */
 		title?: string;
-		/** Whether code can be edited */
-		editable?: boolean;
 		/** Whether code can be executed */
 		executable?: boolean;
 		/** IDs of cells that must execute first (will auto-run) */
@@ -45,7 +44,6 @@
 		id,
 		code,
 		title = 'Code',
-		editable = false,
 		executable = true,
 		prerequisites = [],
 		staticOutputs = [],
@@ -55,15 +53,14 @@
 		onadvance = undefined
 	}: Props = $props();
 
-	// Reference to CodeBlock for getting current code and focusing
-	let codeBlockRef = $state<{ getCurrentCode: () => string; focus: () => void } | undefined>(undefined);
+	let editor = $state<{ getCurrentCode: () => string; focus: () => void } | undefined>(undefined);
 	// Reference to container for scrolling
 	let containerRef = $state<HTMLDivElement | undefined>(undefined);
 
 	/** Focus this cell's editor and scroll into view */
 	export function focus() {
 		containerRef?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-		codeBlockRef?.focus();
+		editor?.focus();
 	}
 
 	// Execution output state
@@ -97,7 +94,7 @@
 	 * Execute this cell's code (called by store during prerequisite chain)
 	 */
 	async function executeCell(): Promise<void> {
-		const codeToRun = codeBlockRef?.getCurrentCode() ?? code;
+		const codeToRun = editor?.getCurrentCode() ?? code;
 
 		// Clear previous output
 		stdout = '';
@@ -218,16 +215,15 @@
 </script>
 
 <div class="notebook-cell elevated" class:running={isRunning} class:pending={isPending} class:has-output={hasOutput} bind:this={containerRef}>
-	<CodeBlock
-		bind:this={codeBlockRef}
-		{code}
-		{title}
-		editable={editable && executable}
-		onrun={executable ? handleRun : undefined}
-		onrunadvance={executable ? handleRunAdvance : undefined}
-	>
-		{#snippet headerActions()}
-			{#if executable}
+	{#if executable}
+		<NotebookCode
+			bind:this={editor}
+			{code}
+			{title}
+			onrun={handleRun}
+			onrunadvance={handleRunAdvance}
+		>
+			{#snippet headerActions()}
 				{#if isRunning}
 					<button class="icon-btn" disabled aria-label="Running..." use:tooltip={'Running...'}>
 						<Icon name="loader" size={14} />
@@ -241,9 +237,11 @@
 						<Icon name="play" size={14} />
 					</button>
 				{/if}
-			{/if}
-		{/snippet}
-	</CodeBlock>
+			{/snippet}
+		</NotebookCode>
+	{:else}
+		<CodeBlock {code} {title} />
+	{/if}
 
 	{#if hasOutput}
 		<div class="output-section">
