@@ -3,11 +3,10 @@
  * Consolidates duplicate search logic from Sidebar and home page
  */
 
-import { search, hybridSearch, searchIndexStore, type SearchResult } from '$lib/utils/search';
+import { hybridSearch, type SearchResult } from '$lib/utils/search';
 import { fromStore } from 'svelte/store';
-import { base } from '$app/paths';
-import { goto } from '$app/navigation';
-import { searchTarget } from './searchNavigation';
+import { indexVersions } from '$lib/utils/indexLoader';
+import { goToResult } from '$lib/api/goToResult';
 import { SEARCH_DEBOUNCE_MS } from '$lib/config/timing';
 
 export interface SearchOptions {
@@ -31,50 +30,33 @@ export function createDebouncedSearch(options: SearchOptions = {}) {
 	const { limit = 15, delay = SEARCH_DEBOUNCE_MS } = options;
 
 	let searchQuery = $state('');
-	let debouncedQuery = $state('');
 	let searchResults = $state<SearchResult[]>([]);
 	let isSearching = $state(false);
-	let showResults = $derived(searchQuery.length > 0);
+	const versions = fromStore(indexVersions);
 
-	// Debounce search query
 	$effect(() => {
-		const query = searchQuery;
-		const timeout = setTimeout(() => {
-			debouncedQuery = query;
-		}, delay);
-		return () => clearTimeout(timeout);
-	});
-
-	const index = fromStore(searchIndexStore);
-
-	// Re-run the query when a different version finishes loading.
-	$effect(() => {
-		const query = debouncedQuery;
-		index.current;
-		if (!query) {
-			searchResults = [];
+		const query = searchQuery.trim();
+		searchResults = [];
+		if (!query || !versions.current) {
 			isSearching = false;
 			return;
 		}
 
-		let cancelled = false;
-
-		hybridSearch(query, limit, () => {
-			if (!cancelled) isSearching = true;
-		}).then((result) => {
-			if (!cancelled) {
-				searchResults = result.results;
-				isSearching = false;
+		isSearching = true;
+		const controller = new AbortController();
+		const { signal } = controller;
+		const timeout = setTimeout(async () => {
+			try {
+				const result = await hybridSearch(query, limit, signal);
+				if (!signal.aborted) searchResults = result.results;
+			} finally {
+				if (!signal.aborted) isSearching = false;
 			}
-		}).catch(() => {
-			if (!cancelled) {
-				searchResults = search(query, limit);
-				isSearching = false;
-			}
-		});
+		}, delay);
 
 		return () => {
-			cancelled = true;
+			clearTimeout(timeout);
+			controller.abort();
 		};
 	});
 
@@ -83,12 +65,10 @@ export function createDebouncedSearch(options: SearchOptions = {}) {
 		set query(value: string) { searchQuery = value; },
 		get results() { return searchResults; },
 		get isSearching() { return isSearching; },
-		get showResults() { return showResults; },
+		get showResults() { return !!searchQuery.trim() && !isSearching; },
 		select(result: SearchResult) {
 			searchQuery = '';
-			const { name, type, parentClass, path } = result;
-			searchTarget.set({ name, type, parentClass, source: 'search' });
-			goto(`${base}/${path}`);
+			goToResult(result);
 		}
 	};
 }
