@@ -1,17 +1,17 @@
 <script lang="ts">
+	import type { PythonEnvironment } from '$lib/ui/pythonTypes';
 	/**
 	 * Notebook - Main container for rendering Jupyter notebooks
 	 * Parses .ipynb and renders all cell types with execution support
 	 */
+	import { reset as resetPython } from '$lib/ui/pythonRuntime';
 	import { onMount } from 'svelte';
-	import Icon from '$lib/ui/Icon.svelte';
 	import MarkdownCell from './MarkdownCell.svelte';
 	import CodeCell from './CodeCell.svelte';
 	import RawCell from './RawCell.svelte';
 	import type { NotebookData, CodeCellData } from '$lib/notebook/types';
 	import type { NotebookOutputs } from '$lib/notebook/loader';
 	import { isCellHidden } from '$lib/notebook/parser';
-	import { pyodideState } from '$lib/stores/pyodideStore';
 
 	interface Props {
 		notebook: NotebookData;
@@ -23,8 +23,8 @@
 		figuresBasePath?: string;
 		/** Show stored outputs from notebook file */
 		showStaticOutputs?: boolean;
-		/** Whether code cells can be executed */
-		executable?: boolean;
+		/** Python configuration for executable cells */
+		environment?: PythonEnvironment;
 	}
 
 	let {
@@ -33,7 +33,7 @@
 		precomputedOutputs = null,
 		figuresBasePath = '',
 		showStaticOutputs = true,
-		executable = true
+		environment
 	}: Props = $props();
 
 	// Get list of code cells with their indices
@@ -91,8 +91,11 @@
 	}
 
 	onMount(() => {
+		if (!environment) return;
+		resetPython();
 		window.addEventListener('keydown', handleGlobalKeydown);
 		return () => {
+			resetPython();
 			window.removeEventListener('keydown', handleGlobalKeydown);
 		};
 	});
@@ -106,19 +109,6 @@
 			])
 		)
 	);
-
-	// Track pyodide loading state
-	let pyodideLoading = $state(false);
-	let pyodideProgress = $state('');
-
-	// Subscribe to pyodide state
-	$effect(() => {
-		const unsubscribe = pyodideState.subscribe((state) => {
-			pyodideLoading = state.status === 'loading';
-			pyodideProgress = state.progress;
-		});
-		return unsubscribe;
-	});
 
 	// Helper to get pre-computed output for a cell by index
 	function getCellOutput(index: number) {
@@ -137,13 +127,6 @@
 </script>
 
 <article class="notebook" bind:this={notebookRef}>
-	{#if pyodideLoading}
-		<div class="pyodide-status">
-			<Icon name="loader" size={14} />
-			<span>{pyodideProgress || 'Loading Python...'}</span>
-		</div>
-	{/if}
-
 	<div class="notebook-cells">
 		{#each notebook.cells as cell, index (cell.id)}
 			{#if !isCellHidden(cell)}
@@ -153,9 +136,8 @@
 					<CodeCell
 						bind:this={codeCellRefs[cell.id]}
 						{cell}
-						{index}
 						prerequisites={prerequisitesMap.get(cell.id) || []}
-						{executable}
+						{environment}
 						{showStaticOutputs}
 						precomputedOutput={getCellOutput(index)}
 						figureUrls={getCellFigureUrls(index)}
@@ -174,25 +156,6 @@
 		max-width: var(--content-max-width);
 		margin: 0 auto;
 		min-width: 0;
-	}
-
-	.pyodide-status {
-		display: flex;
-		align-items: center;
-		gap: var(--space-xs);
-		font-size: var(--font-base);
-		color: var(--text-muted);
-		padding: var(--space-xs) var(--space-sm);
-		margin-bottom: var(--space-md);
-	}
-
-	.pyodide-status :global(svg) {
-		animation: spin 1s linear infinite;
-	}
-
-	@keyframes spin {
-		from { transform: rotate(0deg); }
-		to { transform: rotate(360deg); }
 	}
 
 	.notebook-cells {

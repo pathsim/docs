@@ -13,7 +13,7 @@ A unified documentation site for the PathSim ecosystem, featuring API references
 - [SvelteKit 2](https://kit.svelte.dev/) with Svelte 5 runes
 - [Griffe](https://mkdocstrings.github.io/griffe/) for Python API extraction
 - [Pyodide](https://pyodide.org/) for interactive notebook execution
-- [CodeMirror 6](https://codemirror.net/) for code highlighting
+- [CodeMirror 6](https://codemirror.net/) for editing executable cells
 - [KaTeX](https://katex.org/) for math rendering
 - [Marked](https://marked.js.org/) for Markdown processing
 - [Transformers.js](https://huggingface.co/docs/transformers.js/) for semantic search (e5-small-v2)
@@ -76,7 +76,7 @@ npm run preview
 | **Cross-refs** | Per-version link resolution | `crossref.ts`, `TypeRef.svelte` |
 | **Version Store** | Persist selected version per package | `versionStore.ts` |
 | **Notebook Loader** | Fetch versioned notebooks | `loader.ts` |
-| **Pyodide Worker** | Execute Python with versioned packages | `pyodide/worker.ts` |
+| **Pyodide Worker** | Execute Python with versioned packages | `ui/pythonWorker.ts` |
 
 ---
 
@@ -302,16 +302,11 @@ export const packages = {
 };
 ```
 
-### Pyodide Configuration (`src/lib/config/pyodide.ts`)
+### Pyodide configuration
 
-```typescript
-export const PYODIDE_VERSION = '0.26.2';
-export const PYTHON_PACKAGES = [
-  { pip: 'pathsim', required: true, pre: true, import: 'pathsim' },
-  { pip: 'matplotlib', required: true, pre: false, import: 'matplotlib' }
-];
-export const TIMEOUTS = { INIT: 120000, EXECUTION: 60000 };
-```
+The shared worker and runtime configuration come from [PathSim UI](https://github.com/pathsim/ui). The download script reads the runtime version from `src/lib/ui/pyodideConfig.ts`. Run `python scripts/fetch-pyodide.py` to install the runtime locally.
+
+Each package lists its dependencies followed by the package itself in `pyodidePackages` in `src/lib/config/packages.ts`. Both the quick start and the notebooks pin the last package to the selected documentation version. An empty list makes the examples read-only.
 
 ---
 

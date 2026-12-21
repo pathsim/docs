@@ -1,12 +1,11 @@
 <script lang="ts">
-	import { onDestroy } from 'svelte';
 	import { base } from '$app/paths';
 	import ActionLinks from '$lib/ui/ActionLinks.svelte';
 	import InstallCard from '$lib/ui/InstallCard.svelte';
-	import NotebookCell from '$lib/components/common/NotebookCell.svelte';
-	import { packages, type PackageId } from '$lib/config/packages';
+	import PythonCell from '$lib/ui/PythonCell.svelte';
+	import CodeBlock from '$lib/ui/CodeBlock.svelte';
+	import { packages, pythonEnvironment, type PackageId } from '$lib/config/packages';
 	import { type PackageManifest, versionHasExamples, versionHasApi, packageHasRoadmap } from '$lib/api/versions';
-	import { packageVersionsStore } from '$lib/stores/packageVersionsStore';
 
 	/**
 	 * Compare semantic version strings (without 'v' prefix).
@@ -36,26 +35,7 @@
 	let versionNumber = $derived(selectedTag?.replace(/^v/, ''));
 	let featureCols = $derived(pkg.features.length > 4 ? 'cols-3' : 'cols-2');
 
-	// Set package config for Pyodide so quickstart cells can execute
-	$effect(() => {
-		if (pkg.quickstart && pkg.pyodidePackages.length > 0) {
-			const pipName = pkg.installation.find((i) => i.name.toLowerCase() === 'pip')?.command.split(' ').pop() || packageId;
-			const versions: Record<string, string> = versionNumber ? { [pipName]: versionNumber } : {};
-
-			packageVersionsStore.set({
-				packages: pkg.pyodidePackages,
-				versions
-			});
-		}
-
-		return () => {
-			packageVersionsStore.clear();
-		};
-	});
-
-	onDestroy(() => {
-		packageVersionsStore.clear();
-	});
+	const environment = $derived(pythonEnvironment(pkg, selectedTag));
 
 	// Build versioned installation commands
 	let versionedInstallation = $derived(
@@ -145,12 +125,13 @@
 
 	<p class="quickstart-description">{pkg.quickstart.description}</p>
 
-	{#key packageId}
-		<NotebookCell
-			id="quickstart"
-			code={pkg.quickstart.code}
-			title={pkg.quickstart.title || 'Python'}
-		/>
+	{#key packageId + versionNumber}
+		{@const title = pkg.quickstart.title || 'Python'}
+		{#if environment}
+			<PythonCell {environment} code={pkg.quickstart.code} {title} />
+		{:else}
+			<CodeBlock code={pkg.quickstart.code} {title} />
+		{/if}
 	{/key}
 {/if}
 

@@ -1,3 +1,4 @@
+import type { PythonEnvironment } from '../ui/pythonTypes';
 import feedback from '../ui/feedback.py?raw';
 
 // Centralized package configuration for PathSim Docs
@@ -40,12 +41,6 @@ export interface ApiModule {
 // Note: Examples are now loaded dynamically from manifest.json
 // See src/lib/notebook/manifest.ts
 
-export interface PyodidePackage {
-	pip: string;      // pip package name (e.g., 'pathsim-chem')
-	import: string;   // Python import name (e.g., 'pathsim_chem')
-	pre: boolean;     // Allow pre-release versions
-}
-
 export interface PackageConfig {
 	id: PackageId;
 	name: string;
@@ -71,7 +66,17 @@ export interface PackageConfig {
 	apiModules: ApiModule[];
 
 	// Pyodide: pip packages needed for this package's examples
-	pyodidePackages: PyodidePackage[];
+	pyodidePackages: PythonEnvironment['packages'];
+}
+
+export function pythonEnvironment(pkg: PackageConfig, tag?: string | null): PythonEnvironment | undefined {
+	// Dependencies precede the package whose documentation is open.
+	const primary = pkg.pyodidePackages.at(-1);
+	if (!primary) return;
+	return {
+		packages: pkg.pyodidePackages,
+		versions: tag ? { [primary.pip]: tag.replace(/^v/, '') } : {}
+	};
 }
 
 export const packages: Record<PackageId, PackageConfig> = {

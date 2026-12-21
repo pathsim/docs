@@ -1,13 +1,14 @@
+<!-- SPDX-License-Identifier: AGPL-3.0-only -->
 <script lang="ts">
 	/**
 	 * LiveOutput - Displays execution output from Pyodide (error, stdout, stderr, plots)
 	 */
-	import Icon from '$lib/ui/Icon.svelte';
-	import { tooltip } from '$lib/ui/Tooltip.svelte';
+	import Icon from './Icon.svelte';
+	import { tooltip } from './Tooltip.svelte';
 
 	interface Props {
 		/** Error from execution */
-		error: { message: string; traceback?: string } | null;
+		error: { message: string } | null;
 		/** Standard output text */
 		stdout: string;
 		/** Standard error text */
@@ -26,7 +27,7 @@
 	 * Download a base64-encoded SVG as a file
 	 */
 	function downloadPlot(base64Data: string, index: number) {
-		const svgContent = atob(base64Data);
+		const svgContent = Uint8Array.from(atob(base64Data), ch => ch.charCodeAt(0));
 		const blob = new Blob([svgContent], { type: 'image/svg+xml' });
 		const url = URL.createObjectURL(blob);
 		const a = document.createElement('a');
@@ -57,10 +58,7 @@
 			</div>
 		</div>
 		<div class="panel-body">
-			<pre class="error-message">{error.message}</pre>
-			{#if error.traceback}
-				<pre class="error-traceback">{error.traceback}</pre>
-			{/if}
+			<pre class="output-text error-message" role="alert">{error.message}</pre>
 		</div>
 	</div>
 {/if}
@@ -135,7 +133,7 @@
 		padding: var(--space-xs) var(--space-md);
 	}
 
-	.output-panel .panel-body {
+	.output-panel .panel-body:not(.plots-body) {
 		padding: 0;
 	}
 
@@ -144,7 +142,7 @@
 		font-family: var(--font-ui);
 		font-size: var(--font-base);
 		font-weight: 600;
-		letter-spacing: 0.05em;
+		letter-spacing: var(--header-tracking);
 		text-transform: none;
 		color: var(--text-muted);
 	}
@@ -161,12 +159,6 @@
 
 	.output-panel.error .error-message {
 		color: var(--error);
-	}
-
-	.output-panel.error .error-traceback {
-		color: var(--text-muted);
-		font-size: var(--font-base);
-		border-top: 1px solid var(--border);
 	}
 
 	/* Warning panel (stderr) */

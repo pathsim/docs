@@ -1,12 +1,8 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
 // Pyodide configuration for documentation notebooks
 
 export const PYODIDE_VERSION = '0.26.2';
-// Self-hosted Pyodide assets — fetched into static/pyodide/ at build time
-// by scripts/fetch-pyodide.py. Same-origin avoids cross-origin module
-// resolution quirks (e.g. Firefox failing to derive indexURL from
-// import.meta.url) and removes the runtime jsdelivr dependency.
 export const PYODIDE_INDEX_URL = '/pyodide/';
-export const PYODIDE_MODULE_URL = `${PYODIDE_INDEX_URL}pyodide.mjs`;
 
 // Packages preloaded with Pyodide (available as built-in Pyodide packages)
 export const PYODIDE_PRELOAD = ['numpy', 'scipy', 'micropip'] as const;
@@ -37,10 +33,7 @@ export const TIMEOUTS = {
 // Progress messages
 export const PROGRESS_MESSAGES = {
 	LOADING_PYODIDE: 'Loading Python runtime...',
-	INSTALLING_DEPS: 'Installing core packages...',
-	INSTALLING_PATHSIM: 'Installing pathsim...',
-	INSTALLING_MATPLOTLIB: 'Installing matplotlib...',
-	READY: 'Python environment ready'
+	INSTALLING_DEPS: 'Installing core packages...'
 } as const;
 
 // Error messages

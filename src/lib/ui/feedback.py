@@ -12,7 +12,8 @@ links = [
 ]
 
 model = ps.Simulation(
-    [x, gain, out], links
+    [x, gain, out], links,
+    log=False,
 )
 model.run(10.0)
 out.plot()
