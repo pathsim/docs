@@ -1,5 +1,9 @@
 // API types for versioned documentation
-// Data is loaded dynamically from /{package}/{tag}/api.json
+// Frozen API snapshots store strings. The docs index stores references to module files.
+export interface SourceReference {
+	path: string;
+	index: number;
+}
 
 export interface APIParameter {
 	name: string;
@@ -15,48 +19,48 @@ export interface APIAttribute {
 	value: string | null;
 }
 
-export interface APIMethod {
+export interface APIMethod<Source = SourceReference> {
 	name: string;
 	description: string;
 	docstring_html: string;
-	source: string | null;
+	source: Source | null;
 	signature: string | null;
 	parameters: APIParameter[];
 	returns: string | null;
 	method_type: 'method' | 'classmethod' | 'staticmethod' | 'property';
 }
 
-export interface APIClass {
+export interface APIClass<Source = SourceReference> {
 	name: string;
 	description: string;
 	docstring_html: string;
-	source: string | null;
+	source: Source | null;
 	bases: string[];
-	methods: APIMethod[];
+	methods: APIMethod<Source>[];
 	attributes: APIAttribute[];
 	parameters: APIParameter[];
 }
 
-export interface APIFunction {
+export interface APIFunction<Source = SourceReference> {
 	name: string;
 	description: string;
 	docstring_html: string;
-	source: string | null;
+	source: Source | null;
 	signature: string | null;
 	parameters: APIParameter[];
 	returns: string | null;
 }
 
-export interface APIModule {
+export interface APIModule<Source = SourceReference> {
 	name: string;
 	description: string;
 	docstring_html: string;
-	classes: APIClass[];
-	functions: APIFunction[];
+	classes: APIClass<Source>[];
+	functions: APIFunction<Source>[];
 }
 
-export interface APIPackage {
+export interface APIPackage<Source = SourceReference> {
 	package: string;
 	display_name: string;
-	modules: Record<string, APIModule>;
+	modules: Record<string, APIModule<Source>>;
 }

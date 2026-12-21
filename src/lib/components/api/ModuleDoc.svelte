@@ -1,34 +1,14 @@
 <script lang="ts">
-	import { tick } from 'svelte';
+	import { apiId, type ApiTarget } from '$lib/api/navigation';
 	import type { APIModule } from '$lib/api/generated';
 	import ClassDoc from './ClassDoc.svelte';
 	import FunctionDoc from './FunctionDoc.svelte';
 	import DocstringRenderer from './DocstringRenderer.svelte';
-	import { searchTarget, clearSearchTarget } from '$lib/stores/searchNavigation';
 
-	interface Props {
-		module: APIModule;
-		defaultExpanded?: boolean;
-	}
-
-	let { module, defaultExpanded = false }: Props = $props();
-	let sectionElement: HTMLElement | undefined = $state();
-
-	// Watch for search navigation target
-	$effect(() => {
-		const target = $searchTarget;
-		if (!target) return;
-
-		if (target.type === 'module' && target.name === module.name) {
-			clearSearchTarget();
-			tick().then(() => {
-				sectionElement?.scrollIntoView({ block: 'start' });
-			});
-		}
-	});
+	let { module, target }: { module: APIModule; target: ApiTarget | null } = $props();
 </script>
 
-<section class="api-module" id={module.name.replace(/\./g, '-')} bind:this={sectionElement}>
+<section class="api-module" id={apiId(module.name)}>
 	<header class="api-module-header">
 		<h3 class="api-module-name">
 			<code>{module.name}</code>
@@ -47,7 +27,9 @@
 	{#if module.classes && module.classes.length > 0}
 		<div class="api-module-classes">
 			{#each module.classes as cls}
-				<ClassDoc {cls} expanded={defaultExpanded} />
+				<ClassDoc {cls} moduleName={module.name}
+					target={target?.type === 'class' && target.name === cls.name ||
+						target?.type === 'method' && target.parentClass === cls.name ? target : null} />
 			{/each}
 		</div>
 	{/if}
@@ -55,7 +37,8 @@
 	{#if module.functions && module.functions.length > 0}
 		<div class="api-module-functions">
 			{#each module.functions as func}
-				<FunctionDoc {func} />
+				<FunctionDoc {func} moduleName={module.name}
+					target={target?.type === 'function' && target.name === func.name ? target : null} />
 			{/each}
 		</div>
 	{/if}

@@ -2,10 +2,8 @@
 	import { mountCodeBlocks } from '$lib/utils/codeUtils';
 	import { page } from '$app/state';
 	import { base } from '$app/paths';
-	import { goto } from '$app/navigation';
 	import { loadKatex } from '$lib/utils/katexLoader';
-	import { processCrossRefs, lookupType, crossrefIndexStore } from '$lib/utils/crossref';
-	import { searchTarget } from '$lib/stores/searchNavigation';
+	import { processCrossRefs, typeParts, crossrefIndexStore } from '$lib/utils/crossref';
 	import { formatDocstring } from '$lib/ui/docstringHtml';
 
 	interface Props {
@@ -99,35 +97,15 @@
 	// Link the class names in the parameter types to their API pages
 	function linkParameterTypes(container: HTMLElement) {
 		for (const typeEl of container.querySelectorAll<HTMLElement>('.param-type')) {
-			// Split by type syntax characters while preserving them
-			const tokens = (typeEl.textContent || '').split(/(\[|\]|,\s*|\s*\|\s*)/);
-			typeEl.replaceChildren();
-
-			for (const token of tokens) {
-				if (!token) continue;
-
-				// Check if this token looks like a class name (PascalCase)
-				const target = lookupType(token, page.data.packageId);
-				if (target) {
-					const link = document.createElement('a');
-					const fullPath = `${base}/${target.path}`;
-					link.href = fullPath;
-					link.className = 'type-link';
-					link.textContent = token;
-					link.addEventListener('click', (e) => {
-						e.preventDefault();
-						searchTarget.set({
-							name: target.name,
-							type: target.type as 'class' | 'function' | 'method' | 'module',
-							source: 'crossref'
-						});
-						goto(fullPath);
-					});
-					typeEl.appendChild(link);
-				} else {
-					typeEl.appendChild(document.createTextNode(token));
-				}
-			}
+			const parts = typeParts(typeEl.textContent || '', page.data.packageId);
+			typeEl.replaceChildren(...parts.map(({ text, href }) => {
+				if (!href) return text;
+				const link = document.createElement('a');
+				link.href = `${base}/${href}`;
+				link.className = 'type-link';
+				link.textContent = text;
+				return link;
+			}));
 		}
 	}
 

@@ -13,13 +13,7 @@ export interface PackageFlags {
 	hasRoadmap: boolean;
 }
 
-/**
- * Load each package's manifest at prerender time so the home page can
- * server-render the API / Examples / Roadmap icon links based on real
- * availability flags. Doing this client-side in onMount would emit the
- * icons only after hydration — and the adapter-static crawler would never
- * see the links, leaving the unversioned redirect routes unprerendered.
- */
+// Render the package links from the release flags before hydration.
 export const load: PageLoad = async ({ fetch }) => {
 	const entries = await Promise.all(
 		packageOrder.map(async (pkgId) => {

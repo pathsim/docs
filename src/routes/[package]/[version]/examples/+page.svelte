@@ -10,8 +10,6 @@
 
 	let pkg = $derived(packages[data.packageId]);
 
-	// Base path for example detail links — must be a real href so the
-	// adapter-static crawler discovers each slug and prerenders it.
 	let examplesBasePath = $derived(`${base}/${data.packageId}/${data.resolvedTag}/examples`);
 
 	// Grouped notebooks from the version manifest

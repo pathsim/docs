@@ -4,8 +4,7 @@
  * Indexes are loaded per-version from static/{package}/{tag}/crossref-index.json
  */
 
-import { goto } from '$app/navigation';
-import { searchTarget } from '$lib/stores/searchNavigation';
+import { targetPath } from '$lib/api/navigation';
 import { get } from 'svelte/store';
 import { packageOrder, type PackageId } from '$lib/config/packages';
 import { createVersionedIndex, loadMergedCrossrefIndex } from './indexLoader';
@@ -23,8 +22,6 @@ export const crossrefIndexStore = createVersionedIndex(
 	loadMergedCrossrefIndex,
 	new Map<PackageId, Map<string, CrossRefTarget>>()
 );
-export const initializeCrossref = crossrefIndexStore.initialize;
-export const resetCrossref = crossrefIndexStore.reset;
 
 /**
  * Look up a reference and return the target if found
@@ -49,6 +46,13 @@ export function lookupType(token: string, packageId?: PackageId, index = get(cro
 	return lookupRef(token, packageId, index);
 }
 
+export function typeParts(type: string, packageId: PackageId, index = get(crossrefIndexStore)) {
+	return type.split(/(\[|\]|,\s*|\s*\|\s*)/).filter(Boolean).map(text => {
+		const target = lookupType(text, packageId, index);
+		return { text, href: target && targetPath(target) };
+	});
+}
+
 /**
  * Process HTML docstring to add cross-reference links
  *
@@ -69,9 +73,9 @@ export function processCrossRefs(
 
 	// Helper to build full URL: basePath (deployment prefix) + / + path
 	// Handles edge cases with trailing/leading slashes
-	const fullPath = (path: string) => {
+	const fullPath = (target: CrossRefTarget) => {
 		const base = basePath.endsWith('/') ? basePath.slice(0, -1) : basePath;
-		return `${base}/${path}`;
+		return `${base}/${targetPath(target)}`;
 	};
 
 	// 1. Handle RST role syntax: :class:`Name`, :func:`Name`, :meth:`Name`, :mod:`Name`
@@ -79,7 +83,7 @@ export function processCrossRefs(
 	html = html.replace(/<code class="xref[^"]*">([^<]+)<\/code>/g, (match, name) => {
 		const target = resolve(name.trim());
 		if (target) {
-			return `<a href="${fullPath(target.path)}" class="crossref crossref-${target.type}">${name}</a>`;
+			return `<a href="${fullPath(target)}" class="crossref crossref-${target.type}">${name}</a>`;
 		}
 		return match;
 	});
@@ -89,7 +93,7 @@ export function processCrossRefs(
 		const trimmed = name.trim();
 		const target = resolve(trimmed);
 		if (target) {
-			return `<a href="${fullPath(target.path)}" class="crossref crossref-${target.type}">${name}</a>`;
+			return `<a href="${fullPath(target)}" class="crossref crossref-${target.type}">${name}</a>`;
 		}
 		return match;
 	});
@@ -98,7 +102,7 @@ export function processCrossRefs(
 	html = html.replace(/<tt class="docutils literal">([a-zA-Z0-9_.]+)<\/tt>/g, (match, name) => {
 		const target = lookupType(name, currentPackageId, index);
 		if (target && target.type === 'class') {
-			return `<a href="${fullPath(target.path)}" class="crossref crossref-${target.type}">${name}</a>`;
+			return `<a href="${fullPath(target)}" class="crossref crossref-${target.type}">${name}</a>`;
 		}
 		return match;
 	});
@@ -108,7 +112,7 @@ export function processCrossRefs(
 		const target = resolve(name);
 		if (target && (target.type === 'method' || (target.type === 'function' && call) ||
 			(target.type === 'class' && !call))) {
-			return `<a href="${fullPath(target.path)}" class="crossref crossref-${target.type}">${match}</a>`;
+			return `<a href="${fullPath(target)}" class="crossref crossref-${target.type}">${match}</a>`;
 		}
 		return match;
 	});
@@ -119,7 +123,7 @@ export function processCrossRefs(
 		(match, title, text) => {
 			const target = resolve(title) ?? (title.includes('.') ? undefined : resolve(text));
 			if (target) {
-				return `<a href="${fullPath(target.path)}" class="crossref crossref-${target.type}">${text}</a>`;
+				return `<a href="${fullPath(target)}" class="crossref crossref-${target.type}">${text}</a>`;
 			}
 			return match;
 		}
@@ -130,29 +134,10 @@ export function processCrossRefs(
 	html = html.replace(/'([a-zA-Z0-9_.]+)'/g, (match, name) => {
 		const target = lookupType(name, currentPackageId, index);
 		if (target && target.type === 'class') {
-			return `<a href="${fullPath(target.path)}" class="crossref crossref-class">'${name}'</a>`;
+			return `<a href="${fullPath(target)}" class="crossref crossref-class">'${name}'</a>`;
 		}
 		return match;
 	});
 
 	return html;
-}
-
-// Delegate clicks from the HTML produced by the documentation renderers.
-export function handleCrossRefClick(event: MouseEvent) {
-	if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
-	const link = event.target instanceof Element ? event.target.closest('a.crossref') : null;
-	const href = link?.getAttribute('href');
-	if (!link || !href) return;
-
-	event.preventDefault();
-	const hash = href.indexOf('#');
-	if (hash >= 0) {
-		const type = link.classList.contains('crossref-class') ? 'class'
-			: link.classList.contains('crossref-function') ? 'function'
-			: link.classList.contains('crossref-method') ? 'method'
-			: 'module';
-		searchTarget.set({ name: href.slice(hash + 1), type, source: 'crossref' });
-	}
-	goto(href);
 }

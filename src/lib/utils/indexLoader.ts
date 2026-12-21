@@ -6,7 +6,7 @@
  * - /{package}/{tag}/crossref-index.json
  */
 
-import { writable } from 'svelte/store';
+import { get, writable } from 'svelte/store';
 import { base } from '$app/paths';
 import type { SearchResult } from './search';
 import type { CrossRefTarget } from './crossref';
@@ -23,185 +23,118 @@ export interface EmbeddingsIndex {
 	embeddings: string; // Base64 encoded Float32Array
 }
 
-/**
- * Decoded embeddings ready for similarity computation
- */
-export interface DecodedEmbeddings {
-	model: string;
-	dim: number;
-	count: number;
-	embeddings: Float32Array;
-}
+// Cache the promise so overlapping selections share unchanged package files.
+// A failed request can be retried on the next demand.
+function createCachedLoader<T>(indexName: string, parse: (data: unknown) => T = data => data as T) {
+	const cache = new Map<string, Promise<T | null>>();
 
-/**
- * Create a cached index loader for a specific index type.
- * Reduces duplication between search and crossref loaders.
- */
-function createCachedLoader<T>(
-	indexName: string,
-	emptyValue: T
-): {
-	load: (
-		packageId: string,
-		tag: string,
-		customFetch: typeof globalThis.fetch
-	) => Promise<T>;
-	cache: Map<string, T>;
-} {
-	const cache = new Map<string, T>();
+	function load({ packageId, tag }: PackageVersion, customFetch: typeof fetch) {
+		const key = `${packageId}/${tag}`;
+		const cached = cache.get(key);
+		if (cached) return cached;
 
-	async function load(
-		packageId: string,
-		tag: string,
-		customFetch: typeof globalThis.fetch = fetch
-	): Promise<T> {
-		const cacheKey = `${packageId}/${tag}`;
-
-		// Return cached if available
-		if (cache.has(cacheKey)) {
-			return cache.get(cacheKey)!;
+		async function read() {
+			const response = await customFetch(`${base}/${key}/${indexName}.json`);
+			if (!response.ok) throw new Error(`HTTP ${response.status}`);
+			return parse(await response.json());
 		}
 
-		try {
-			const url = `${base}/${packageId}/${tag}/${indexName}.json`;
-			const response = await customFetch(url);
-
-			if (!response.ok) {
-				console.warn(`Failed to load ${indexName} for ${packageId} ${tag}: ${response.status}`);
-				return emptyValue;
-			}
-
-			const data = (await response.json()) as T;
-			cache.set(cacheKey, data);
-			return data;
-		} catch (e) {
-			console.warn(`Error loading ${indexName} for ${packageId} ${tag}:`, e);
-			return emptyValue;
-		}
+		const request = read().catch(error => {
+			if (cache.get(key) === request) cache.delete(key);
+			if (indexName !== 'embeddings-index') console.warn(`Could not load ${indexName} for ${key}`, error);
+			return null;
+		});
+		cache.set(key, request);
+		return request;
 	}
 
 	return { load, cache };
 }
 
-// Create cached loaders for each index type
-const searchLoader = createCachedLoader<SearchResult[]>('search-index', []);
-const crossrefLoader = createCachedLoader<Record<string, CrossRefTarget>>('crossref-index', {});
-
-// Embeddings loader with decoding
-const embeddingsCache = new Map<string, DecodedEmbeddings | null>();
-
-async function loadEmbeddingsForVersion(
-	packageId: string,
-	tag: string,
-	customFetch: typeof globalThis.fetch = fetch
-): Promise<DecodedEmbeddings | null> {
-	const cacheKey = `${packageId}/${tag}`;
-
-	if (embeddingsCache.has(cacheKey)) {
-		return embeddingsCache.get(cacheKey)!;
-	}
-
-	try {
-		const url = `${base}/${packageId}/${tag}/embeddings-index.json`;
-		const response = await customFetch(url);
-
-		if (!response.ok) {
-			embeddingsCache.set(cacheKey, null);
-			return null;
-		}
-
-		const data = (await response.json()) as EmbeddingsIndex;
-
-		// Decode base64 to Float32Array
-		const decoded: DecodedEmbeddings = {
-			model: data.model,
-			dim: data.dim,
-			count: data.count,
-			embeddings: decodeEmbeddings(data.embeddings)
-		};
-
-		embeddingsCache.set(cacheKey, decoded);
-		return decoded;
-	} catch (e) {
-		console.warn(`Error loading embeddings for ${packageId} ${tag}:`, e);
-		embeddingsCache.set(cacheKey, null);
-		return null;
-	}
-}
-
-/**
- * Load search index for a specific package version
- */
-export async function loadSearchIndex(
-	packageId: string,
-	tag: string,
-	customFetch: typeof globalThis.fetch = fetch
-): Promise<SearchResult[]> {
-	return searchLoader.load(packageId, tag, customFetch);
-}
-
-/**
- * Load crossref index for a specific package version
- */
-export async function loadCrossrefIndex(
-	packageId: string,
-	tag: string,
-	customFetch: typeof globalThis.fetch = fetch
-): Promise<Record<string, CrossRefTarget>> {
-	return crossrefLoader.load(packageId, tag, customFetch);
-}
+const searchLoader = createCachedLoader<SearchResult[]>('search-index');
+const crossrefLoader = createCachedLoader<Record<string, CrossRefTarget>>('crossref-index');
+const embeddingsLoader = createCachedLoader('embeddings-index', json => {
+	const data = json as EmbeddingsIndex;
+	return { ...data, embeddings: decodeEmbeddings(data.embeddings) };
+});
 
 export interface PackageVersion {
 	packageId: PackageId;
 	tag: string;
 }
 
-// A slow request for a previous selection must never replace the active index.
+interface Selection {
+	resolve: () => Promise<PackageVersion[]>;
+	customFetch: typeof fetch;
+}
+
+export const indexVersions = writable<Selection | null>(null);
+
+export function setIndexVersions(resolve: Selection['resolve'], customFetch = fetch) {
+	indexVersions.set({ resolve, customFetch });
+}
+
+// Renderers subscribe while mounted. Search requests the index explicitly so
+// that mounting a search input never triggers a download.
 export function createVersionedIndex<T>(
-	load: (packages: PackageVersion[], customFetch: typeof globalThis.fetch) => Promise<T>,
+	load: (packages: PackageVersion[], customFetch: typeof fetch) => Promise<{ data: T; complete: boolean }>,
 	empty: T
 ) {
-	const store = writable(empty);
-	let current: { key: string; request: Promise<void> } | undefined;
+	let pending: Promise<T> | undefined;
+	let active = false;
+	const store = writable(empty, () => {
+		active = true;
+		void ensure();
+		return () => { active = false; };
+	});
 
-	function initialize(packages: PackageVersion[], customFetch = fetch) {
-		const key = packages.map(p => `${p.packageId}:${p.tag}`).join(',');
-		if (current?.key === key) return current.request;
-
-		const request = load(packages, customFetch).then(index => {
-			if (current?.request === request) store.set(index);
-		});
-		current = { key, request };
+	indexVersions.subscribe(() => {
+		pending = undefined;
 		store.set(empty);
+		if (active) void ensure();
+	});
+
+	function ensure(): Promise<T> {
+		const selection = get(indexVersions);
+		if (!selection) return Promise.resolve(empty);
+		if (pending) return pending;
+
+		const request = selection.resolve().then(async packages => {
+			if (get(indexVersions) !== selection) return empty;
+			const { data, complete } = await load(packages, selection.customFetch);
+			if (get(indexVersions) !== selection) return empty;
+			if (!complete || !packages.length) pending = undefined;
+			store.set(data);
+			return data;
+		}).catch(error => {
+			if (pending === request) pending = undefined;
+			console.warn('Could not load documentation index', error);
+			return empty;
+		});
+		pending = request;
 		return request;
 	}
 
-	function reset() {
-		current = undefined;
-		store.set(empty);
-	}
-
-	return { subscribe: store.subscribe, initialize, reset };
+	return { subscribe: store.subscribe, ensure };
 }
 
-export async function loadMergedCrossrefIndex(
-	packages: PackageVersion[],
-	customFetch: typeof globalThis.fetch = fetch
-) {
-	return new Map(await Promise.all(
-		packages.map(async ({ packageId, tag }) => {
-			const entries = await loadCrossrefIndex(packageId, tag, customFetch);
-			const targets = new Map(Object.entries(entries));
-			// The generated index only contains Class.method for methods.
-			for (const [name, target] of Object.entries(entries)) {
-				if (target.type === 'method') {
-					targets.set(`${packageId}.${name}`, target);
-					targets.set(`${target.moduleName}.${name}`, target);
-				}
+export async function loadMergedCrossrefIndex(packages: PackageVersion[], customFetch: typeof fetch) {
+	const data = new Map<PackageId, Map<string, CrossRefTarget>>();
+	const entries = await Promise.all(packages.map(pkg => crossrefLoader.load(pkg, customFetch)));
+	packages.forEach(({ packageId }, i) => {
+		const refs = entries[i];
+		if (!refs) return;
+		const targets = new Map(Object.entries(refs));
+		// The generated index only contains Class.method for methods.
+		for (const [name, target] of Object.entries(refs)) {
+			if (target.type === 'method') {
+				targets.set(`${packageId}.${name}`, target);
+				targets.set(`${target.moduleName}.${name}`, target);
 			}
-			return [packageId, targets] as const;
-		})
-	));
+		}
+		data.set(packageId, targets);
+	});
+	return { data, complete: data.size === packages.length };
 }
 
 export interface MergedEmbeddings {
@@ -216,16 +149,18 @@ export async function loadMergedSearchIndex(
 	customFetch: typeof globalThis.fetch = fetch
 ) {
 	const indexes = await Promise.all(
-		packages.map(async ({ packageId, tag }) => ({
-			packageId, tag, rows: await loadSearchIndex(packageId, tag, customFetch)
-		}))
+		packages.map(async pkg => ({ ...pkg, rows: await searchLoader.load(pkg, customFetch) }))
 	);
 
 	// Keep lazy embedding loads tied to this exact set of versioned indexes.
+	const available = indexes.flatMap(({ rows, ...pkg }) => rows?.length ? [{ ...pkg, rows }] : []);
 	let pending: Promise<MergedEmbeddings | null> | undefined;
 	return {
-		rows: indexes.flatMap(index => index.rows),
-		loadEmbeddings: () => pending ??= loadMergedEmbeddings(indexes, customFetch)
+		complete: indexes.every(index => index.rows !== null),
+		data: {
+			rows: available.flatMap(index => index.rows),
+			loadEmbeddings: () => pending ??= loadMergedEmbeddings(available, customFetch)
+		}
 	};
 }
 
@@ -234,9 +169,9 @@ async function loadMergedEmbeddings(
 	customFetch: typeof globalThis.fetch
 ): Promise<MergedEmbeddings | null> {
 	const batches = await Promise.all(indexes.map(async ({ packageId, tag, rows }) => {
-		const data = await loadEmbeddingsForVersion(packageId, tag, customFetch);
-		if (!data || !rows.length || data.count !== rows.length ||
-			data.dim <= 0 || data.embeddings.length !== rows.length * data.dim) return null;
+		const data = await embeddingsLoader.load({ packageId, tag }, customFetch);
+		if (!data || data.count !== rows.length || data.dim <= 0) return null;
+		if (data.embeddings.length !== rows.length * data.dim) return null;
 		return { rows, data };
 	}));
 	const valid = batches.filter(batch => batch !== null);
@@ -254,32 +189,9 @@ async function loadMergedEmbeddings(
 	return { dim, embeddings, rows };
 }
 
-/**
- * Clear all cached indexes
- */
 export function clearIndexCache(): void {
+	indexVersions.set(null);
 	searchLoader.cache.clear();
 	crossrefLoader.cache.clear();
-	embeddingsCache.clear();
-}
-
-/**
- * Clear cached indexes for a specific package
- */
-export function clearPackageIndexCache(packageId: string): void {
-	for (const key of searchLoader.cache.keys()) {
-		if (key.startsWith(`${packageId}/`)) {
-			searchLoader.cache.delete(key);
-		}
-	}
-	for (const key of crossrefLoader.cache.keys()) {
-		if (key.startsWith(`${packageId}/`)) {
-			crossrefLoader.cache.delete(key);
-		}
-	}
-	for (const key of embeddingsCache.keys()) {
-		if (key.startsWith(`${packageId}/`)) {
-			embeddingsCache.delete(key);
-		}
-	}
+	embeddingsLoader.cache.clear();
 }

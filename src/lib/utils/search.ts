@@ -7,8 +7,9 @@
  * when fewer than 3 results are found.
  */
 
+import { targetPath } from '$lib/api/navigation';
 import { get } from 'svelte/store';
-import { createVersionedIndex, loadMergedSearchIndex, type MergedEmbeddings } from './indexLoader';
+import { createVersionedIndex, indexVersions, loadMergedSearchIndex, type MergedEmbeddings } from './indexLoader';
 
 // Scoring weights for search relevance
 const SCORE_EXACT_MATCH = 100;
@@ -50,19 +51,12 @@ export interface HybridSearchResult {
 	mode: SearchMode;
 }
 
-export const searchIndexStore = createVersionedIndex(loadMergedSearchIndex, null);
-export const initializeSearch = searchIndexStore.initialize;
-export const resetSearch = searchIndexStore.reset;
+const searchIndex = createVersionedIndex(loadMergedSearchIndex, null);
 
 /**
  * Keyword search the loaded index (synchronous, fast)
  */
-export function search(query: string, limit: number = 20): SearchResult[] {
-	if (!query.trim()) return [];
-
-	const index = get(searchIndexStore)?.rows;
-	if (!index?.length) return [];
-
+function keywordSearch(index: SearchResult[], query: string, limit: number): SearchResult[] {
 	const lowerQuery = query.toLowerCase();
 	const terms = lowerQuery.split(/\s+/).filter(Boolean);
 
@@ -126,72 +120,38 @@ export function search(query: string, limit: number = 20): SearchResult[] {
  *
  * Runs keyword search first. If fewer than 3 results, triggers semantic search
  * and merges using Reciprocal Rank Fusion (RRF).
- *
- * @param query - Search query
- * @param limit - Maximum results to return
- * @param onSemanticStart - Callback when semantic search starts loading
- * @returns Promise with results and mode indicator
  */
 export async function hybridSearch(
 	query: string,
 	limit: number = 20,
-	onSemanticStart?: () => void
+	signal?: AbortSignal
 ): Promise<HybridSearchResult> {
-	if (!query.trim()) {
-		return { results: [], mode: 'keyword' };
-	}
+	const empty: HybridSearchResult = { results: [], mode: 'keyword' };
+	const selection = get(indexVersions);
+	const cancelled = () => signal?.aborted || selection !== get(indexVersions);
+	if (!query.trim() || signal?.aborted) return empty;
 
-	// 1. Run fast keyword search
-	const index = get(searchIndexStore);
-	const keywordResults = search(query, limit);
+	const index = await searchIndex.ensure();
+	if (cancelled() || !index?.rows.length) return empty;
 
-	// 2. Check if semantic search is needed
-	if (!index || keywordResults.length >= SEMANTIC_FALLBACK_THRESHOLD) {
-		return { results: keywordResults, mode: 'keyword' };
-	}
+	const results = keywordSearch(index.rows, query, limit);
+	const keyword: HybridSearchResult = { results, mode: 'keyword' };
+	if (results.length >= SEMANTIC_FALLBACK_THRESHOLD) return keyword;
 
-	// 3. Signal semantic loading start
-	onSemanticStart?.();
-
-	// 4. Load semantic search dependencies
 	try {
-		const [embeddings, model] = await Promise.all([
-			index.loadEmbeddings(),
-			loadSemanticModel()
-		]);
+		const embeddings = await index.loadEmbeddings();
+		if (cancelled()) return empty;
+		if (!embeddings) return keyword;
 
-		if (get(searchIndexStore) !== index) return { results: search(query, limit), mode: 'keyword' };
+		const model = await import('$lib/semantic/model');
+		if (cancelled()) return empty;
 
-		if (!embeddings || !model) {
-			// Fall back to keyword if semantic unavailable
-			return { results: keywordResults, mode: 'keyword' };
-		}
-
-		// 5. Run semantic search
 		const semanticResults = await runSemanticSearch(query, embeddings, model, limit);
-
-		if (get(searchIndexStore) !== index) return { results: search(query, limit), mode: 'keyword' };
-
-		// 6. Merge results using RRF
-		const merged = mergeWithRRF(keywordResults, semanticResults, limit);
-
-		return { results: merged, mode: 'hybrid' };
+		if (cancelled()) return empty;
+		return { results: mergeWithRRF(results, semanticResults, limit), mode: 'hybrid' };
 	} catch (e) {
 		console.warn('Semantic search failed, using keyword only:', e);
-		return { results: search(query, limit), mode: 'keyword' };
-	}
-}
-
-/**
- * Load semantic model (lazy)
- */
-async function loadSemanticModel() {
-	try {
-		const { embedQuery } = await import('$lib/semantic/model');
-		return { embedQuery };
-	} catch (e) {
-		console.warn('Failed to load semantic model:', e);
-		return null;
+		return cancelled() ? empty : keyword;
 	}
 }
 
@@ -236,7 +196,7 @@ function mergeWithRRF(
 	const scores = new Map<string, { score: number; result: SearchResult }>();
 
 	// Helper to get unique key for result
-	const getKey = (r: SearchResult) => `${r.packageId}:${r.path}`;
+	const getKey = (r: SearchResult) => `${r.packageId}:${targetPath(r)}`;
 
 	// Add keyword results with RRF scores
 	keywordResults.forEach((result, rank) => {
