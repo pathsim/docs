@@ -1,12 +1,12 @@
 <script lang="ts">
-	import { onMount, onDestroy } from 'svelte';
+	import { onMount, tick } from 'svelte';
 	import { base } from '$app/paths';
 	import { packages, type PackageId } from '$lib/config/packages';
 	import type { APIPackage, APIModule } from '$lib/api/generated';
 	import { ModuleDoc } from '$lib/components/api';
 	import { apiModulesStore } from '$lib/stores/apiContext';
-	import { searchTarget } from '$lib/stores/searchNavigation';
-	import { lookupRef } from '$lib/utils/crossref';
+	import { apiTarget, activateCurrentFragment } from '$lib/stores/searchNavigation';
+	import { targetId } from '$lib/api/navigation';
 	import type { PackageManifest } from '$lib/api/versions';
 
 	interface Props {
@@ -27,76 +27,35 @@
 			: []
 	);
 
-	// Update the store with modules for the sidebar TOC
 	$effect(() => {
 		apiModulesStore.set(modules);
+		return () => apiModulesStore.set([]);
 	});
 
-	// Handle URL hash on page load - navigate to the target element
 	onMount(() => {
-		const hash = window.location.hash;
-		if (hash) {
-			const targetName = hash.slice(1); // Remove the '#'
-			let ref = lookupRef(targetName, packageId);
-
-			// If not found directly, search in the API data
-			if (!ref && modules.length > 0) {
-				// Check if target is in ClassName.methodName format
-				const dotIndex = targetName.indexOf('.');
-				const hasClassPrefix = dotIndex > 0 && dotIndex < targetName.length - 1;
-
-				for (const mod of modules) {
-					for (const cls of mod.classes) {
-						// Check if it's this class
-						if (cls.name === targetName) {
-							ref = { name: cls.name, type: 'class', packageId, moduleName: mod.name, path: '' };
-							break;
-						}
-
-						// Check methods - handle both ClassName.methodName and just methodName formats
-						if (hasClassPrefix) {
-							const [className, methodName] = [targetName.slice(0, dotIndex), targetName.slice(dotIndex + 1)];
-							if (cls.name === className) {
-								const method = cls.methods.find(m => m.name === methodName);
-								if (method) {
-									ref = { name: method.name, type: 'method', packageId, moduleName: mod.name, parentClass: cls.name, path: '' };
-									break;
-								}
-							}
-						} else {
-							// Legacy: just method name
-							const method = cls.methods.find(m => m.name === targetName);
-							if (method) {
-								ref = { name: method.name, type: 'method', packageId, moduleName: mod.name, parentClass: cls.name, path: '' };
-								break;
-							}
-						}
-					}
-					if (ref) break;
-					// Check module-level functions
-					const func = mod.functions.find(f => f.name === targetName);
-					if (func) {
-						ref = { name: func.name, type: 'function', packageId, moduleName: mod.name, path: '' };
-						break;
-					}
-				}
-			}
-
-			if (ref) {
-				// Set searchTarget to trigger expansion and scroll
-				searchTarget.set({
-					name: ref.name,
-					type: ref.type as 'class' | 'function' | 'method' | 'module',
-					parentClass: ref.parentClass,
-					source: 'url'
-				});
+		function repeatLink(event: MouseEvent) {
+			if (event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+			const link = event.target instanceof Element ? event.target.closest('a') : null;
+			if (link?.hash && link.href === location.href && !link.target && !link.hasAttribute('download')) {
+				activateCurrentFragment();
 			}
 		}
+
+		// SvelteKit prevents the default action for an identical hash.
+		document.addEventListener('click', repeatLink, true);
+		return () => document.removeEventListener('click', repeatLink, true);
 	});
 
-	// Clear the store when component unmounts
-	onDestroy(() => {
-		apiModulesStore.set([]);
+	$effect(() => {
+		const target = $apiTarget;
+		if (!target) return;
+
+		// A method only exists in the DOM after its class has expanded.
+		tick().then(() => {
+			if (target === $apiTarget) {
+				document.getElementById(targetId(target))?.scrollIntoView({ block: 'start' });
+			}
+		});
 	});
 </script>
 
@@ -122,9 +81,11 @@
 		</div>
 	{:else}
 		<div class="api-content">
-			{#each modules as module}
-				<ModuleDoc {module} />
-			{/each}
+			{#key apiData}
+				{#each modules as module}
+					<ModuleDoc {module} target={$apiTarget?.moduleName === module.name ? $apiTarget : null} />
+				{/each}
+			{/key}
 		</div>
 	{/if}
 </div>

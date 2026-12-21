@@ -1,30 +1,9 @@
 <script lang="ts">
-	import { onDestroy } from 'svelte';
+	import { untrack } from 'svelte';
 	import type { APIModule } from '$lib/api/generated';
 	import Icon from '$lib/ui/Icon.svelte';
-	import { searchTarget } from '$lib/stores/searchNavigation';
-
-	// Track navigation timeout for cleanup
-	let navigationTimeout: ReturnType<typeof setTimeout> | null = null;
-
-	function clearNavigationTimeout() {
-		if (navigationTimeout) {
-			clearTimeout(navigationTimeout);
-			navigationTimeout = null;
-		}
-	}
-
-	function setNavigationTimeout() {
-		clearNavigationTimeout();
-		navigationTimeout = setTimeout(() => {
-			isNavigating = false;
-			navigationTimeout = null;
-		}, 50); // Short delay for instant scroll
-	}
-
-	onDestroy(() => {
-		clearNavigationTimeout();
-	});
+	import { apiId, targetId } from '$lib/api/navigation';
+	import { apiTarget } from '$lib/stores/searchNavigation';
 
 	interface Props {
 		modules: APIModule[];
@@ -81,9 +60,6 @@
 	// Track active element (from scroll position)
 	let activeId = $state<string | null>(null);
 
-	// Flag to temporarily disable intersection observer during programmatic navigation
-	let isNavigating = $state(false);
-
 	function toggleGroup(path: string) {
 		const newExpanded = new Set(expandedGroups);
 		if (newExpanded.has(path)) {
@@ -92,26 +68,6 @@
 			newExpanded.add(path);
 		}
 		expandedGroups = newExpanded;
-	}
-
-	function scrollToElement(id: string) {
-		const element = document.getElementById(id);
-		if (element) {
-			element.scrollIntoView({ block: 'start' });
-			activeId = id;
-		}
-	}
-
-	function navigateToSymbol(name: string, type: 'class' | 'function') {
-		isNavigating = true;
-		activeId = name;
-		searchTarget.set({ name, type, source: 'toc' });
-		setNavigationTimeout();
-		onNavigate?.();
-	}
-
-	function getModuleId(moduleName: string): string {
-		return moduleName.replace(/\./g, '-');
 	}
 
 	// Get sorted children entries
@@ -130,29 +86,6 @@
 		return false;
 	}
 
-	/**
-	 * Find the module path containing a class or function by name.
-	 * Returns the module's fullPath if found.
-	 */
-	function findModuleContaining(name: string, type: 'class' | 'function' | 'method'): string | null {
-		for (const mod of modules) {
-			if (type === 'class' || type === 'method') {
-				if (mod.classes.some((c) => c.name === name)) {
-					return mod.name;
-				}
-			}
-			if (type === 'function') {
-				if (mod.functions.some((f) => f.name === name)) {
-					return mod.name;
-				}
-			}
-		}
-		return null;
-	}
-
-	/**
-	 * Expand all ancestors of a module path to reveal it in the tree.
-	 */
 	function expandPathTo(modulePath: string): void {
 		const parts = modulePath.split('.');
 		const newExpanded = new Set(expandedGroups);
@@ -166,43 +99,11 @@
 		expandedGroups = newExpanded;
 	}
 
-	// Watch for external navigation (search, crossref, url) and expand TOC to reveal target
 	$effect(() => {
-		const target = $searchTarget;
+		const target = $apiTarget;
 		if (!target) return;
-
-		// Skip TOC-initiated navigation (we already handled it)
-		if (target.source === 'toc') return;
-
-		// Find which module contains the target
-		let modulePath: string | null = null;
-
-		if (target.type === 'class' || target.type === 'function') {
-			modulePath = findModuleContaining(target.name, target.type);
-		} else if (target.type === 'method' && target.parentClass) {
-			modulePath = findModuleContaining(target.parentClass, 'class');
-		} else if (target.type === 'module') {
-			modulePath = target.name;
-		}
-
-		if (modulePath) {
-			// Disable observer during navigation
-			isNavigating = true;
-			expandPathTo(modulePath);
-
-			// Set active ID for highlight
-			if (target.type === 'class') {
-				activeId = target.name;
-			} else if (target.type === 'method') {
-				activeId = target.parentClass || target.name;
-			} else if (target.type === 'function') {
-				activeId = target.name;
-			} else {
-				activeId = getModuleId(modulePath);
-			}
-
-			setNavigationTimeout();
-		}
+		untrack(() => expandPathTo(target.moduleName));
+		activeId = target.parentClass ? apiId(target.moduleName, target.parentClass) : targetId(target);
 	});
 
 	// Set up intersection observer to track active section
@@ -213,9 +114,6 @@
 
 		const observer = new IntersectionObserver(
 			(entries) => {
-				// Skip updates during programmatic navigation to prevent fighting
-				if (isNavigating) return;
-
 				for (const entry of entries) {
 					if (entry.isIntersecting) {
 						activeId = entry.target.id;
@@ -229,14 +127,14 @@
 			}
 		);
 
-		// Observe all module and class elements
+		// Methods share the sidebar entry of their class.
 		for (const mod of modules) {
-			const moduleEl = document.getElementById(getModuleId(mod.name));
+			const moduleEl = document.getElementById(apiId(mod.name));
 			if (moduleEl) observer.observe(moduleEl);
 
-			for (const cls of mod.classes) {
-				const classEl = document.getElementById(cls.name);
-				if (classEl) observer.observe(classEl);
+			for (const symbol of [...mod.classes, ...mod.functions]) {
+				const tile = document.getElementById(apiId(mod.name, symbol.name));
+				if (tile) observer.observe(tile);
 			}
 		}
 
@@ -245,35 +143,28 @@
 </script>
 
 {#snippet treeItem(node: TreeNode, depth: number)}
-	{@const hasChildren = node.children.size > 0}
 	{@const isExpanded = expandedGroups.has(node.fullPath)}
-	{@const nodeId = getModuleId(node.fullPath)}
+	{@const nodeId = apiId(node.fullPath)}
 	{@const hasClasses = node.module?.classes && node.module.classes.length > 0}
 	{@const hasFunctions = node.module?.functions && node.module.functions.length > 0}
-	{@const hasModuleContent = hasClasses || hasFunctions}
 
 	{#if hasContent(node)}
 		<div class="api-toc-item" style="--depth: {depth}">
-			<button
-				class="api-toc-node"
-				class:active={activeId === nodeId}
-				class:has-children={hasChildren || hasModuleContent}
-				onclick={() => {
-					if (node.module) {
-						scrollToElement(nodeId);
-					}
-					if (hasChildren || hasModuleContent) {
-						toggleGroup(node.fullPath);
-					}
-				}}
-			>
-				{#if hasChildren || hasModuleContent}
-					<span class="api-toc-icon" class:expanded={isExpanded}>
-						<Icon name="chevron-down" size={12} />
-					</span>
-				{/if}
+			{#snippet label()}
+				<span class="api-toc-icon" class:expanded={isExpanded}>
+					<Icon name="chevron-down" size={12} />
+				</span>
 				<span class="api-toc-name">{node.name}</span>
-			</button>
+			{/snippet}
+			{#if node.module && !isExpanded}
+				<a class="api-toc-node" class:active={activeId === nodeId} href="#{encodeURIComponent(nodeId)}">
+					{@render label()}
+				</a>
+			{:else}
+				<button class="api-toc-node" class:active={activeId === nodeId} onclick={() => toggleGroup(node.fullPath)}>
+					{@render label()}
+				</button>
+			{/if}
 
 			{#if isExpanded}
 				<div class="api-toc-children">
@@ -285,28 +176,32 @@
 					<!-- Classes in this module -->
 					{#if hasClasses}
 						{#each node.module!.classes as cls}
-							<button
+							{@const id = apiId(node.fullPath, cls.name)}
+							<a
 								class="api-toc-class"
-								class:active={activeId === cls.name}
+								class:active={activeId === id}
 								style="--depth: {depth + 1}"
-								onclick={() => navigateToSymbol(cls.name, 'class')}
+								href="#{encodeURIComponent(id)}"
+								onclick={onNavigate}
 							>
 								{cls.name}
-							</button>
+							</a>
 						{/each}
 					{/if}
 
 					<!-- Functions in this module -->
 					{#if hasFunctions}
 						{#each node.module!.functions as func}
-							<button
+							{@const id = apiId(node.fullPath, func.name)}
+							<a
 								class="api-toc-function"
-								class:active={activeId === func.name}
+								class:active={activeId === id}
 								style="--depth: {depth + 1}"
-								onclick={() => navigateToSymbol(func.name, 'function')}
+								href="#{encodeURIComponent(id)}"
+								onclick={onNavigate}
 							>
 								{func.name}()
-							</button>
+							</a>
 						{/each}
 					{/if}
 				</div>
@@ -370,8 +265,8 @@
 		background: var(--accent-bg);
 	}
 
-	.api-toc-node:not(.has-children) {
-		padding-left: calc(var(--space-sm) + 12px + var(--space-xs) + var(--depth, 0) * var(--space-md));
+	.api-toc a {
+		text-decoration: none;
 	}
 
 	.api-toc-icon {
