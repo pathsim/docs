@@ -14,7 +14,7 @@ import {
 } from '$lib/config/pyodide';
 import type { WorkerRequest, WorkerResponse, PackageVersions, PyodidePackageInfo } from './types';
 
-// Pyodide types (loaded dynamically from CDN)
+// Pyodide types (loaded dynamically from the local distribution)
 interface PyodideInterface {
 	runPythonAsync(code: string): Promise<unknown>;
 	loadPackage(packages: readonly string[]): Promise<void>;
@@ -131,78 +131,23 @@ import matplotlib.pyplot as plt
 import io
 import base64
 
-# Apply PathSim documentation style
-plt.rcParams.update({
-    # Figure
-    'figure.figsize': (8, 4),
-    'figure.dpi': 150,
-    'figure.facecolor': 'none',
-    'figure.edgecolor': 'none',
-    'savefig.facecolor': 'none',
-    'savefig.edgecolor': 'none',
-    'savefig.transparent': True,
-    'savefig.bbox': 'tight',
-    'savefig.pad_inches': 0.1,
+try:
+    from pathsim.utils.plotting import DOCS_STYLE
+except ImportError:
+    # Older wheels and standalone toolboxes use the archived Core style.
+    import re
+    from pathlib import Path
+    from pyodide.http import pyfetch
+    response = await pyfetch('/pathsim/v0.34.0/pathsim_docs.mplstyle')
+    response.raise_for_status()
+    DOCS_STYLE = Path('pathsim_docs.mplstyle')
+    # Matplotlib 3.5 in Pyodide treats a quoted hex prefix as a comment.
+    style = re.sub(r'"#([0-9a-fA-F]{6})"', lambda match: match[1], await response.string())
+    DOCS_STYLE.write_text(style, encoding='utf-8')
 
-    # Axes
-    'axes.facecolor': 'none',
-    'axes.edgecolor': '#7F7F7F',
-    'axes.linewidth': 1.8,
-    'axes.grid': False,
-    'axes.axisbelow': True,
-    'axes.labelsize': 11,
-    'axes.titlesize': 12,
-    'axes.labelcolor': '#7F7F7F',
-    'axes.titleweight': 'bold',
-    'axes.spines.top': False,
-    'axes.spines.right': False,
-    'axes.prop_cycle': plt.cycler('color', ['#e41a1c', '#377eb8', '#4daf4a', '#984ea3', '#ff7f00']),
-
-    # Grid
-    'grid.color': '#7F7F7F',
-    'grid.linestyle': '--',
-    'grid.linewidth': 0.8,
-    'grid.alpha': 0.6,
-
-    # Lines
-    'lines.linewidth': 2.0,
-    'lines.markersize': 8,
-    'lines.markeredgewidth': 1.5,
-    'lines.antialiased': True,
-
-    # Patches
-    'patch.linewidth': 1.0,
-    'patch.facecolor': '#4C72B0',
-    'patch.edgecolor': 'none',
-    'patch.antialiased': True,
-
-    # Font
-    'font.family': 'sans-serif',
-    'font.sans-serif': ['DejaVu Sans', 'Arial', 'Helvetica', 'sans-serif'],
-    'font.size': 10,
-    'text.color': '#7F7F7F',
-
-    # Legend
-    'legend.frameon': False,
-    'legend.framealpha': 0.0,
-    'legend.fancybox': False,
-    'legend.facecolor': 'none',
-    'legend.edgecolor': 'none',
-    'legend.fontsize': 10,
-    'legend.loc': 'best',
-
-    # Ticks
-    'xtick.labelsize': 10,
-    'ytick.labelsize': 10,
-    'xtick.color': '#7F7F7F',
-    'ytick.color': '#7F7F7F',
-    'xtick.direction': 'out',
-    'ytick.direction': 'out',
-    'xtick.major.width': 1.8,
-    'ytick.major.width': 1.8,
-    'xtick.minor.width': 1.2,
-    'ytick.minor.width': 1.2,
-})
+plt.style.use(DOCS_STYLE)
+# Keep raster layers at browser resolution even when a cell reapplies the print style.
+plt.rcParams['figure.dpi'] = plt.rcParams['savefig.dpi'] = 150
 
 def _capture_plots():
     """Capture all open matplotlib figures as base64 SVGs."""
