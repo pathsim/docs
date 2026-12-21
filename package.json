@@ -13,7 +13,8 @@
     "format": "prettier --write .",
     "extract": "python scripts/extract-api.py",
     "build:indexes": "python scripts/build-indexes.py",
-    "extract:all": "npm run extract && npm run build:indexes"
+    "extract:all": "npm run extract && npm run build:indexes",
+    "test": "node --test tests/indexes.test.mjs"
   },
   "devDependencies": {
     "@sveltejs/adapter-static": "^3.0.0",

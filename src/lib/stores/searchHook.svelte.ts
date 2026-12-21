@@ -3,7 +3,8 @@
  * Consolidates duplicate search logic from Sidebar and home page
  */
 
-import { search, hybridSearch, type SearchResult } from '$lib/utils/search';
+import { search, hybridSearch, searchIndexStore, type SearchResult } from '$lib/utils/search';
+import { fromStore } from 'svelte/store';
 import { base } from '$app/paths';
 import { goto } from '$app/navigation';
 import { searchTarget } from './searchNavigation';
@@ -44,9 +45,12 @@ export function createDebouncedSearch(options: SearchOptions = {}) {
 		return () => clearTimeout(timeout);
 	});
 
-	// Run hybrid search when debounced query changes
+	const index = fromStore(searchIndexStore);
+
+	// Re-run the query when a different version finishes loading.
 	$effect(() => {
 		const query = debouncedQuery;
+		index.current;
 		if (!query) {
 			searchResults = [];
 			isSearching = false;

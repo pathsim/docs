@@ -37,7 +37,7 @@
 		const hash = window.location.hash;
 		if (hash) {
 			const targetName = hash.slice(1); // Remove the '#'
-			let ref = lookupRef(targetName);
+			let ref = lookupRef(targetName, packageId);
 
 			// If not found directly, search in the API data
 			if (!ref && modules.length > 0) {

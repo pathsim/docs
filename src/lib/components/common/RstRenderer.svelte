@@ -6,6 +6,7 @@
 	 */
 	import CodeBlock from '$lib/ui/CodeBlock.svelte';
 	import { mountCodeBlocks, detectLanguage } from '$lib/utils/codeUtils';
+	import { page } from '$app/state';
 	import { base } from '$app/paths';
 	import { loadKatex } from '$lib/utils/katexLoader';
 	import { processCrossRefs, crossrefIndexStore } from '$lib/utils/crossref';
@@ -246,7 +247,7 @@
 				.replace(/``([^`]+)``/g, '<code>$1</code>');
 
 			// Process cross-references for class/function names
-			para = processCrossRefs(para, base);
+			para = processCrossRefs(para, base, page.data.packageId);
 
 			blocks.push({ type: 'paragraph', content: para });
 		}

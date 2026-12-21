@@ -7,9 +7,8 @@
  * when fewer than 3 results are found.
  */
 
-import { writable, get } from 'svelte/store';
-import type { PackageId } from '$lib/config/packages';
-import { loadMergedSearchIndex, loadMergedEmbeddings, type MergedEmbeddings } from './indexLoader';
+import { get } from 'svelte/store';
+import { createVersionedIndex, loadMergedSearchIndex, type MergedEmbeddings } from './indexLoader';
 
 // Scoring weights for search relevance
 const SCORE_EXACT_MATCH = 100;
@@ -51,74 +50,9 @@ export interface HybridSearchResult {
 	mode: SearchMode;
 }
 
-// Store for the active search index (exported for reactive subscriptions)
-export const searchIndexStore = writable<SearchResult[]>([]);
-
-// Track initialization state and current version
-let initialized = false;
-let initPromise: Promise<void> | null = null;
-let currentVersionKey: string | null = null;
-let currentPackages: Array<{ packageId: PackageId; tag: string }> = [];
-
-// Embeddings cache for hybrid search
-let embeddingsPromise: Promise<MergedEmbeddings | null> | null = null;
-let embeddingsData: MergedEmbeddings | null = null;
-
-/**
- * Initialize search with indexes for specific package versions.
- * Call this when entering a versioned context.
- * Re-initializes if the version changes.
- */
-export async function initializeSearch(
-	packages: Array<{ packageId: PackageId; tag: string }>,
-	customFetch: typeof globalThis.fetch = fetch
-): Promise<void> {
-	// Create a key for the current version combination
-	const versionKey = packages.map((p) => `${p.packageId}:${p.tag}`).join(',');
-
-	// Skip if already initialized for this exact version
-	if (initialized && currentVersionKey === versionKey) {
-		return;
-	}
-
-	// If initializing for a different version, reset first
-	if (currentVersionKey !== versionKey) {
-		initialized = false;
-		initPromise = null;
-		embeddingsPromise = null;
-		embeddingsData = null;
-	}
-
-	// Avoid duplicate initialization for same request
-	if (initPromise) {
-		return initPromise;
-	}
-
-	initPromise = (async () => {
-		const merged = await loadMergedSearchIndex(packages, customFetch);
-		searchIndexStore.set(merged);
-		initialized = true;
-		currentVersionKey = versionKey;
-		currentPackages = packages;
-	})();
-
-	await initPromise;
-	initPromise = null;
-}
-
-/**
- * Check if search is initialized
- */
-export function isSearchInitialized(): boolean {
-	return initialized;
-}
-
-/**
- * Get the current search index
- */
-export function getSearchIndex(): SearchResult[] {
-	return get(searchIndexStore);
-}
+export const searchIndexStore = createVersionedIndex(loadMergedSearchIndex, null);
+export const initializeSearch = searchIndexStore.initialize;
+export const resetSearch = searchIndexStore.reset;
 
 /**
  * Keyword search the loaded index (synchronous, fast)
@@ -126,8 +60,8 @@ export function getSearchIndex(): SearchResult[] {
 export function search(query: string, limit: number = 20): SearchResult[] {
 	if (!query.trim()) return [];
 
-	const index = get(searchIndexStore);
-	if (index.length === 0) return [];
+	const index = get(searchIndexStore)?.rows;
+	if (!index?.length) return [];
 
 	const lowerQuery = query.toLowerCase();
 	const terms = lowerQuery.split(/\s+/).filter(Boolean);
@@ -208,10 +142,11 @@ export async function hybridSearch(
 	}
 
 	// 1. Run fast keyword search
+	const index = get(searchIndexStore);
 	const keywordResults = search(query, limit);
 
 	// 2. Check if semantic search is needed
-	if (keywordResults.length >= SEMANTIC_FALLBACK_THRESHOLD) {
+	if (!index || keywordResults.length >= SEMANTIC_FALLBACK_THRESHOLD) {
 		return { results: keywordResults, mode: 'keyword' };
 	}
 
@@ -221,9 +156,11 @@ export async function hybridSearch(
 	// 4. Load semantic search dependencies
 	try {
 		const [embeddings, model] = await Promise.all([
-			loadEmbeddings(),
+			index.loadEmbeddings(),
 			loadSemanticModel()
 		]);
+
+		if (get(searchIndexStore) !== index) return { results: search(query, limit), mode: 'keyword' };
 
 		if (!embeddings || !model) {
 			// Fall back to keyword if semantic unavailable
@@ -233,30 +170,16 @@ export async function hybridSearch(
 		// 5. Run semantic search
 		const semanticResults = await runSemanticSearch(query, embeddings, model, limit);
 
+		if (get(searchIndexStore) !== index) return { results: search(query, limit), mode: 'keyword' };
+
 		// 6. Merge results using RRF
 		const merged = mergeWithRRF(keywordResults, semanticResults, limit);
 
 		return { results: merged, mode: 'hybrid' };
 	} catch (e) {
 		console.warn('Semantic search failed, using keyword only:', e);
-		return { results: keywordResults, mode: 'keyword' };
+		return { results: search(query, limit), mode: 'keyword' };
 	}
-}
-
-/**
- * Load embeddings for current packages (lazy, cached)
- */
-async function loadEmbeddings(): Promise<MergedEmbeddings | null> {
-	if (embeddingsData) {
-		return embeddingsData;
-	}
-
-	if (!embeddingsPromise) {
-		embeddingsPromise = loadMergedEmbeddings(currentPackages);
-	}
-
-	embeddingsData = await embeddingsPromise;
-	return embeddingsData;
 }
 
 /**
@@ -291,25 +214,13 @@ async function runSemanticSearch(
 		queryEmbedding,
 		embeddings.embeddings,
 		embeddings.dim,
-		embeddings.totalCount
+		embeddings.rows.length
 	);
 
 	// Get top results above threshold
 	const topResults = topK(similarities, limit, SEMANTIC_SIMILARITY_THRESHOLD);
 
-	// Map back to search results
-	const index = get(searchIndexStore);
-	const results: SearchResult[] = [];
-
-	for (const { index: globalIdx } of topResults) {
-		const { localIndex } = embeddings.indexMap[globalIdx];
-		const result = index[localIndex];
-		if (result) {
-			results.push(result);
-		}
-	}
-
-	return results;
+	return topResults.map(({ index }) => embeddings.rows[index]);
 }
 
 /**
@@ -393,17 +304,4 @@ export function getTypeIcon(type: SearchResultType): string {
 		case 'example':
 			return 'play';
 	}
-}
-
-/**
- * Reset search state (for testing or cleanup)
- */
-export function resetSearch(): void {
-	searchIndexStore.set([]);
-	initialized = false;
-	initPromise = null;
-	currentVersionKey = null;
-	currentPackages = [];
-	embeddingsPromise = null;
-	embeddingsData = null;
 }
