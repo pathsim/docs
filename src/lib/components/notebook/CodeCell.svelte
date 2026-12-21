@@ -60,7 +60,6 @@
 		id={cell.id}
 		code={transformedCode}
 		title="Python"
-		editable={true}
 		{executable}
 		{prerequisites}
 		staticOutputs={showStaticOutputs && !hasPrecomputedOutput ? cell.outputs : []}

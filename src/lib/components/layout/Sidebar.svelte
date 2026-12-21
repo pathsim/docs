@@ -112,12 +112,10 @@
 
 <style>
 	.sidebar {
-		width: var(--sidebar-width);
 		flex-shrink: 0;
 		display: flex;
 		flex-direction: column;
 		background: var(--surface);
-		border-right: 1px solid var(--border);
 	}
 
 	.sidebar-fixed {

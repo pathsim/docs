@@ -3,6 +3,7 @@
 	import { page } from '$app/stores';
 	import { base } from '$app/paths';
 	import { goto } from '$app/navigation';
+	import ActionLinks from '$lib/ui/ActionLinks.svelte';
 	import Icon from '$lib/ui/Icon.svelte';
 	import { packages, nav } from '$lib/config/packages';
 
@@ -96,32 +97,14 @@
 					<p class="error-message">{$page.error?.message || 'An unexpected error occurred'}</p>
 				{/if}
 
-				<div class="hero-actions">
-					<a href={nav.home} class="action-card">
-						<Icon name="home" size={20} />
-						<span class="action-label">Home</span>
-					</a>
-					<a href="{base}/" class="action-card">
-						<Icon name="book" size={20} />
-						<span class="action-label">Docs</span>
-					</a>
-					<a href="{base}/{packages.pathsim.docs}" class="action-card">
-						<Icon name="zap" size={20} />
-						<span class="action-label">Intro</span>
-					</a>
-					<a href={nav.editor} class="action-card">
-						<Icon name="play" size={20} />
-						<span class="action-label">Editor</span>
-					</a>
-					<a href={nav.github} class="action-card">
-						<Icon name="github" size={20} />
-						<span class="action-label">GitHub</span>
-					</a>
-					<a href={nav.consulting} class="action-card">
-						<Icon name="activity" size={20} />
-						<span class="action-label">Consulting</span>
-					</a>
-				</div>
+				<ActionLinks links={[
+					nav.home,
+					{ href: `${base}/`, label: 'Docs', icon: 'book' },
+					{ href: `${base}/${packages.pathsim.docs}`, label: 'Intro', icon: 'zap' },
+					nav.editor,
+					nav.github,
+					nav.consulting
+				]} />
 			</section>
 		{/if}
 	</main>
@@ -183,13 +166,6 @@
 		background: var(--surface-raised);
 		border-radius: var(--radius-md);
 		display: inline-block;
-	}
-
-	.hero-actions {
-		display: flex;
-		justify-content: center;
-		flex-wrap: wrap;
-		gap: var(--space-xs);
 	}
 
 	.redirect-notice {

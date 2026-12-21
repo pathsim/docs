@@ -141,13 +141,6 @@ a.crossref code {
 	max-width: 600px;
 }
 
-.hero-actions {
-	display: flex;
-	justify-content: center;
-	flex-wrap: wrap;
-	gap: var(--space-xs);
-}
-
 /* Page logo - used at top of doc pages instead of h1 */
 .page-logo {
 	height: 80px;
@@ -171,7 +164,7 @@ a.crossref code {
 	margin-top: 0;
 }
 
-.prose h2 {
+.prose > h2 {
 	position: relative;
 	font-size: var(--font-base);
 	font-weight: 600;
@@ -183,17 +176,23 @@ a.crossref code {
 	padding-top: var(--space-xl);
 }
 
-.prose h2::before {
+/* Separators extend to the scroll container edges, including at the sidebar. */
+.prose > h2::before,
+.api-content > .api-module + .api-module::before {
 	content: '';
 	position: absolute;
 	top: 0;
-	left: -50vw;
-	width: 200vw;
+	left: calc(50% - 50cqi);
+	width: 100cqi;
 	height: 1px;
 	background: var(--border);
 }
 
-.prose h2:first-of-type {
+.api-page > .separator {
+	margin-inline: calc(50% - 50cqi);
+}
+
+.prose > h2:first-of-type {
 	margin-top: var(--space-xl);
 }
 
@@ -289,11 +288,11 @@ a.crossref code {
 	border-radius: 0;
 }
 
-.source-panel-md .cm-editor {
+.source-panel-md .code-panel pre {
 	max-height: var(--editor-max-height-md);
 }
 
-.source-panel-lg .cm-editor {
+.source-panel-lg .code-panel pre {
 	max-height: var(--editor-max-height-lg);
 }
 
@@ -301,7 +300,7 @@ a.crossref code {
 	margin: var(--space-md) 0;
 }
 
-:is(.markdown-content, .docstring-content, .rst-content) .cm-editor {
+:is(.markdown-content, .docstring-content, .rst-content) .code-panel pre {
 	max-height: var(--editor-max-height-sm);
 }
 

@@ -68,24 +68,8 @@
 		padding-top: var(--space-xl);
 	}
 
-	/* Full width separator ABOVE each module - extends to doc-main edges */
-	.api-module::before {
-		content: '';
-		position: absolute;
-		top: 0;
-		left: -50vw;
-		width: 200vw;
-		height: 1px;
-		background: var(--border);
-	}
-
-	/* Hide separator for first module (Modules h2 already has one) */
 	.api-module:first-child {
 		padding-top: 0;
-	}
-
-	.api-module:first-child::before {
-		display: none;
 	}
 
 	.api-module-header {

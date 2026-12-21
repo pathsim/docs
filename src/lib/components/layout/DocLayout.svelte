@@ -33,6 +33,11 @@
 		overflow: hidden;
 	}
 
+	.doc-layout :global(.sidebar) {
+		width: var(--sidebar-width);
+		border-right: 1px solid var(--border);
+	}
+
 	@media (max-width: 768px) {
 		.doc-layout :global(.sidebar) {
 			display: none;
@@ -45,7 +50,8 @@
 		min-width: 0;
 		min-height: 0;
 		background: var(--surface);
-		overflow-x: hidden; /* Clip separators at content area edge */
+		container-type: inline-size;
+		overflow-x: hidden;
 		overflow-y: auto; /* This is the main scrollable area */
 	}
 
