@@ -107,12 +107,11 @@
 				{@const pkg = packages[id]}
 				<a
 					href="{base}/{pkg.docs}"
-					class="package-tab"
-					class:active={currentPackage === id}
+					class="pill"
 					aria-current={currentPackage === id ? 'location' : undefined}
 					use:tooltip={pkg.name}
 				>
-					{pkg.shortName}
+					<span>{pkg.shortName}</span>
 				</a>
 			{/each}
 		</nav>
@@ -143,6 +142,7 @@
 	}
 
 	.package-tabs {
+		--pill-surface: var(--surface);
 		display: flex;
 		align-items: center;
 		gap: var(--space-xs);
@@ -152,35 +152,5 @@
 		.package-tabs {
 			display: none;
 		}
-	}
-
-	/* Pill-style tabs matching pathview results panel */
-	.package-tab {
-		display: flex;
-		align-items: center;
-		height: var(--space-xl);
-		padding: 0 var(--space-sm);
-		font-size: var(--font-base);
-		font-weight: 500;
-		background: var(--surface);
-		border: 1px solid var(--border);
-		border-radius: var(--radius-lg);
-		color: var(--text-muted);
-		text-decoration: none;
-		white-space: nowrap;
-		transition: all var(--transition-fast);
-	}
-
-	.package-tab:hover {
-		background: var(--surface-hover);
-		border-color: var(--border-focus);
-		color: var(--text);
-		text-decoration: none;
-	}
-
-	.package-tab.active {
-		background: var(--accent-bg);
-		border-color: var(--accent);
-		color: var(--accent);
 	}
 </style>

@@ -183,33 +183,8 @@
 
 	/* Code block styles are in app.css */
 
-	/* Parameter lists (definition lists and footnotes restructured by formatDocstring):
-	   a panel with one row per entry, the name and the type left of the
-	   description, stacked when the documentation is narrow */
 	.docstring-content :global(.param-list) {
-		display: grid;
-		grid-template-columns: max-content 1fr;
-		margin: 0 0 var(--space-md) 0;
-		border: 1px solid var(--border);
-		border-radius: var(--radius-lg);
-		background: var(--surface);
-		overflow: hidden;
-	}
-
-	.docstring-content :global(.param-list dt),
-	.docstring-content :global(.param-list dd) {
-		margin: 0;
-		padding: var(--space-xs) var(--space-md);
-		border-top: 1px solid var(--border);
-	}
-
-	.docstring-content :global(.param-list dt:first-of-type),
-	.docstring-content :global(.param-list dt:first-of-type + dd) {
-		border-top: none;
-	}
-
-	.docstring-content :global(.param-list dd) {
-		border-left: 1px solid var(--border);
+		margin: 0 0 var(--space-md);
 	}
 
 	.docstring-content :global(.param-list dt) {
@@ -217,18 +192,11 @@
 		flex-wrap: wrap;
 		align-items: baseline;
 		column-gap: var(--space-sm);
-		font-family: var(--font-mono);
-		font-size: var(--font-base);
-	}
-
-	.docstring-content :global(.param-name) {
-		font-weight: 500;
-		color: var(--accent);
 	}
 
 	.docstring-content :global(.param-type) {
 		color: var(--text-muted);
-		white-space: nowrap;
+		min-width: 0;
 	}
 
 	.docstring-content :global(.param-type .type-link) {
@@ -239,29 +207,6 @@
 
 	.docstring-content :global(.param-type .type-link:hover) {
 		text-decoration: underline;
-	}
-
-	.docstring-content :global(.param-list dd > :last-child) {
-		margin-bottom: 0;
-	}
-
-	@container docstring (max-width: 560px) {
-		.docstring-content :global(.param-list) {
-			grid-template-columns: 1fr;
-		}
-
-		.docstring-content :global(.param-name) {
-			overflow-wrap: anywhere;
-		}
-
-		.docstring-content :global(.param-list dd) {
-			border-left: none;
-		}
-
-		.docstring-content :global(.param-list dt + dd) {
-			border-top: none;
-			padding-top: 0;
-		}
 	}
 
 	/* Lists */

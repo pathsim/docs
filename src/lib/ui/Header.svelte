@@ -4,6 +4,7 @@
 	import Icon from './Icon.svelte';
 	import { tooltip } from './Tooltip.svelte';
 	import { theme } from './themeStore';
+	import ThemeToggle from './ThemeToggle.svelte';
 
 	interface Link {
 		href: string;
@@ -43,10 +44,7 @@
 		{#each links as item}
 			{@render link(item)}
 		{/each}
-		<button class="icon-btn" aria-label="Toggle theme" aria-pressed={$theme === 'dark'}
-			onclick={(event) => theme.toggleWithTransition(event)} use:tooltip={'Toggle theme'}>
-			<Icon name={$theme === 'dark' ? 'sun' : 'moon'} />
-		</button>
+		<ThemeToggle {theme} />
 	</nav>
 </header>
 

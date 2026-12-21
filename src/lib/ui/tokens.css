@@ -28,6 +28,8 @@
 	--syntax-number: #4db6ac;
 	--syntax-string: #81c784;
 	--syntax-invalid: #923d9b;
+	--syntax-invalid-text: white;
+	--syntax-active-line: rgba(255, 255, 255, 0.02);
 	--text-disabled: #505060;
 
 	/* ===== BORDERS (2-tier) ===== */
@@ -38,6 +40,12 @@
 	--accent: #0070C0;
 	--accent-hover: #0088E8;
 	--accent-bg: rgba(0, 112, 192, 0.15);
+
+	/* Diagram canvas and connections */
+	--grid-dot: #1a1a24;
+	--edge: #808090;
+	--port-signal: #64c8ff;
+	--port-control: #ffc864;
 
 	/* ===== STATUS ===== */
 	--success: #22c55e;
@@ -90,10 +98,20 @@
 	--icon-xl: 24px;
 	--icon-button-size: 32px;
 	--header-height: 40px;
+	--header-tracking: 0.5px;
+	--pill-height: var(--space-xl);
+	--pill-surface: var(--surface-raised);
+	--control-inset: calc(var(--space-md) / 2);
+	--focus-width: 2px;
+	--focus-ring: 3px;
+	--radius-xs: 3px;
+	--sidebar-width: 220px;
+	--drawer-width: 300px;
 	--app-min-width: 280px;
 	--nav-padding: var(--space-lg);
 
 	/* ===== Z-INDEX ===== */
+	--z-panel: 90;
 	--z-dropdown: 100;
 	--z-sticky: 200;
 	--z-modal: 1000;
@@ -116,7 +134,10 @@
 	--syntax-type: #884800;
 	--syntax-number: #006b63;
 	--syntax-string: #28652e;
+	--syntax-active-line: rgba(0, 0, 0, 0.03);
 	--text-disabled: #909098;
+
+	--grid-dot: #d8d8e0;
 
 	/* Borders */
 	--border: rgba(0, 0, 0, 0.10);
@@ -148,6 +169,7 @@
 	--icon-xl: 18px;
 
 	--icon-button-size: 28px;
+	--pill-height: var(--icon-button-size);
 	--nav-padding: var(--space-md);
 }
 

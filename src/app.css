@@ -164,7 +164,7 @@ a.crossref code {
 	margin-top: 0;
 }
 
-.prose h2 {
+.prose > h2 {
 	position: relative;
 	font-size: var(--font-base);
 	font-weight: 600;
@@ -176,17 +176,23 @@ a.crossref code {
 	padding-top: var(--space-xl);
 }
 
-.prose h2::before {
+/* Separators extend to the scroll container edges, including at the sidebar. */
+.prose > h2::before,
+.api-content > .api-module + .api-module::before {
 	content: '';
 	position: absolute;
 	top: 0;
-	left: -50vw;
-	width: 200vw;
+	left: calc(50% - 50cqi);
+	width: 100cqi;
 	height: 1px;
 	background: var(--border);
 }
 
-.prose h2:first-of-type {
+.api-page > .separator {
+	margin-inline: calc(50% - 50cqi);
+}
+
+.prose > h2:first-of-type {
 	margin-top: var(--space-xl);
 }
 

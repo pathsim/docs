@@ -50,7 +50,8 @@
 		min-width: 0;
 		min-height: 0;
 		background: var(--surface);
-		overflow-x: hidden; /* Clip separators at content area edge */
+		container-type: inline-size;
+		overflow-x: hidden;
 		overflow-y: auto; /* This is the main scrollable area */
 	}
 
