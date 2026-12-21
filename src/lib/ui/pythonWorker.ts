@@ -1,3 +1,4 @@
+/* SPDX-License-Identifier: AGPL-3.0-only */
 /**
  * Pyodide Web Worker
  * Executes Python code in a separate thread for documentation notebooks
@@ -5,14 +6,13 @@
 
 import {
 	PYODIDE_INDEX_URL,
-	PYODIDE_MODULE_URL,
 	PYODIDE_PRELOAD,
 	BASE_PACKAGES,
 	PROGRESS_MESSAGES,
 	ERROR_MESSAGES,
 	type PackageConfig
-} from '$lib/config/pyodide';
-import type { WorkerRequest, WorkerResponse, PackageVersions, PyodidePackageInfo } from './types';
+} from './pyodideConfig';
+import type { WorkerRequest, WorkerResponse, PythonEnvironment } from './pythonTypes';
 
 // Pyodide types (loaded dynamically from the local distribution)
 interface PyodideInterface {
@@ -23,10 +23,9 @@ interface PyodideInterface {
 }
 
 let pyodide: PyodideInterface | null = null;
-let isInitialized = false;
 
 // Execution tracking for stdout/stderr routing
-let currentExecId: string | null = null;
+let executing = false;
 
 /**
  * Send a response to the main thread
@@ -35,43 +34,29 @@ function send(response: WorkerResponse): void {
 	postMessage(response);
 }
 
-/**
- * Initialize Pyodide and install packages
- * @param dynamicPackages Simulation packages to install (from package config)
- * @param packageVersions Optional version overrides for packages (e.g., { pathsim: '0.16.4' })
- */
-async function initialize(dynamicPackages?: PyodidePackageInfo[], packageVersions?: PackageVersions): Promise<void> {
-	if (isInitialized) {
-		send({ type: 'ready' });
-		return;
-	}
-
+async function initialize({ packages, versions, assetOrigin = self.location.origin }: PythonEnvironment) {
 	send({ type: 'progress', message: PROGRESS_MESSAGES.LOADING_PYODIDE });
 
-	// Self-hosted Pyodide module (see static/pyodide/, populated by
-	// scripts/fetch-pyodide.py at build time). indexURL is set explicitly so
-	// Pyodide does not depend on import.meta.url derivation, which fails on
-	// some Firefox/Waterfox configurations.
-	const { loadPyodide } = await import(
-		/* @vite-ignore */
-		PYODIDE_MODULE_URL
-	);
-
-	pyodide = await loadPyodide({ indexURL: PYODIDE_INDEX_URL });
+	// Docs serves the same runtime assets to both sites.
+	const indexURL = new URL(PYODIDE_INDEX_URL, assetOrigin).href;
+	const moduleURL = new URL('pyodide.mjs', indexURL).href;
+	const archivedStyle = new URL('/pathsim/v0.34.0/pathsim_docs.mplstyle', assetOrigin).href;
+	const { loadPyodide } = await import(/* @vite-ignore */ moduleURL);
+	pyodide = await loadPyodide({ indexURL });
 	if (!pyodide) throw new Error(ERROR_MESSAGES.FAILED_TO_LOAD_PYODIDE);
 
 	// Setup stdout/stderr capture with routing to current execution
 	pyodide.setStdout({
 		batched: (msg: string) => {
-			if (currentExecId) {
-				send({ type: 'stdout', id: currentExecId, text: msg });
+			if (executing) {
+				send({ type: 'stdout', text: msg });
 			}
 		}
 	});
 	pyodide.setStderr({
 		batched: (msg: string) => {
-			if (currentExecId) {
-				send({ type: 'stderr', id: currentExecId, text: msg });
+			if (executing) {
+				send({ type: 'stderr', text: msg });
 			}
 		}
 	});
@@ -82,7 +67,7 @@ async function initialize(dynamicPackages?: PyodidePackageInfo[], packageVersion
 
 	// Build package list: dynamic simulation packages first, then base packages
 	const allPackages: PackageConfig[] = [
-		...(dynamicPackages ?? []).map((p) => ({
+		...packages.map((p) => ({
 			pip: p.pip,
 			import: p.import,
 			pre: p.pre,
@@ -94,7 +79,7 @@ async function initialize(dynamicPackages?: PyodidePackageInfo[], packageVersion
 	// Install packages via micropip
 	for (const pkg of allPackages) {
 		// Check if a specific version was requested for this package
-		const version = packageVersions?.[pkg.pip];
+		const version = versions?.[pkg.pip];
 		const versionSuffix = version ? `==${version}` : '';
 
 		const versionDisplay = version ? ` ${version}` : '';
@@ -107,13 +92,13 @@ async function initialize(dynamicPackages?: PyodidePackageInfo[], packageVersion
 			const preFlag = pkg.pre ? ', pre=True' : '';
 			await pyodide.runPythonAsync(`
 import micropip
-await micropip.install('${pkg.pip}${versionSuffix}'${preFlag})
+await micropip.install(${JSON.stringify(pkg.pip + versionSuffix)}${preFlag})
 			`);
 
 			// Verify installation
 			await pyodide.runPythonAsync(`
-import ${pkg.import}
-print(f"${pkg.import} {${pkg.import}.__version__} loaded successfully")
+import importlib
+_package = importlib.import_module(${JSON.stringify(pkg.import)})
 			`);
 		} catch (error) {
 			if (pkg.required) {
@@ -138,7 +123,7 @@ except ImportError:
     import re
     from pathlib import Path
     from pyodide.http import pyfetch
-    response = await pyfetch('/pathsim/v0.34.0/pathsim_docs.mplstyle')
+    response = await pyfetch(${JSON.stringify(archivedStyle)})
     response.raise_for_status()
     DOCS_STYLE = Path('pathsim_docs.mplstyle')
     # Matplotlib 3.5 in Pyodide treats a quoted hex prefix as a comment.
@@ -165,37 +150,29 @@ def _capture_plots():
 	// Import numpy as np globally (common convention)
 	await pyodide.runPythonAsync(`import numpy as np`);
 
-	// Initialize user namespace for persistent variables between cells
-	await pyodide.runPythonAsync(`
-_user_namespace = {
-    'np': np,
-    'plt': plt,
-    '__builtins__': __builtins__
-}
-	`);
+	await resetNamespace();
 
-	isInitialized = true;
-	send({ type: 'progress', message: PROGRESS_MESSAGES.READY });
 	send({ type: 'ready' });
 }
 
 /**
  * Execute Python code in the user namespace
  */
-async function executeCode(id: string, code: string): Promise<void> {
+async function executeCode(code: string): Promise<void> {
 	if (!pyodide) throw new Error(ERROR_MESSAGES.WORKER_NOT_INITIALIZED);
 
-	currentExecId = id;
+	executing = true;
 
 	try {
-		// Execute code in user namespace using exec
-		// Encode code as base64 to avoid escaping issues
-		const codeBase64 = btoa(unescape(encodeURIComponent(code)));
 		await pyodide.runPythonAsync(`
-import base64
-_code = base64.b64decode('${codeBase64}').decode('utf-8')
-exec(_code, _user_namespace)
-del _code
+_code = ${JSON.stringify(code)}
+try:
+    exec(_code, _user_namespace)
+except BaseException:
+    plt.close('all')
+    raise
+finally:
+    del _code
 		`);
 
 		// Capture any matplotlib plots
@@ -207,27 +184,12 @@ json.dumps(_capture_plots())
 
 		// Send plots if any were captured
 		for (const plotData of plots) {
-			send({ type: 'plot', id, data: plotData });
+			send({ type: 'plot', data: plotData });
 		}
 
-		send({ type: 'result', id });
-	} catch (error) {
-		const errorMsg = error instanceof Error ? error.message : String(error);
-
-		// Try to get Python traceback
-		let traceback: string | undefined;
-		try {
-			traceback = (await pyodide.runPythonAsync(`
-import traceback
-traceback.format_exc()
-			`)) as string;
-		} catch {
-			// Ignore traceback extraction errors
-		}
-
-		send({ type: 'error', id, error: errorMsg, traceback });
+		send({ type: 'result' });
 	} finally {
-		currentExecId = null;
+		executing = false;
 	}
 }
 
@@ -252,7 +214,7 @@ plt.close('all')
 // Sequential message queue to prevent concurrent execution.
 // The async onmessage handler doesn't block the event loop during awaits,
 // so without a queue, multiple exec messages could overlap and corrupt
-// shared state (currentExecId, Python namespace).
+// the active Python namespace.
 let messageQueue: Promise<void> = Promise.resolve();
 
 self.onmessage = (event: MessageEvent<WorkerRequest>) => {
@@ -265,18 +227,17 @@ async function handleMessage(event: MessageEvent<WorkerRequest>): Promise<void> 
 	try {
 		switch (type) {
 			case 'init':
-				await initialize(event.data.packages, event.data.packageVersions);
+				await initialize(event.data.environment);
 				break;
 
 			case 'exec': {
-				const { id, code } = event.data;
-				await executeCode(id, code);
+				const { code } = event.data;
+				await executeCode(code);
 				break;
 			}
 
 			case 'reset':
 				await resetNamespace();
-				send({ type: 'result', id: 'reset' });
 				break;
 
 			default:
@@ -285,6 +246,7 @@ async function handleMessage(event: MessageEvent<WorkerRequest>): Promise<void> 
 	} catch (error) {
 		send({
 			type: 'error',
+			fatal: type !== 'exec',
 			error: error instanceof Error ? error.message : String(error)
 		});
 	}

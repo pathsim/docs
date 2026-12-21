@@ -11,7 +11,7 @@ export interface CellState {
 	id: string;
 	status: CellStatus;
 	executionCount: number;
-	/** Function to execute this cell (registered by NotebookCell) */
+	/** Function to execute this cell (registered by CodeCell) */
 	execute: () => Promise<void>;
 	/** IDs of cells this cell depends on */
 	prerequisites: string[];
@@ -97,6 +97,38 @@ function createNotebookStore() {
 		order.push(cellId);
 
 		return order;
+	}
+
+	async function runCells(ids: string[]) {
+		const executedCells: string[] = [];
+		const current = () => get({ subscribe });
+		const scheduled = ids.map(id => current().cells.get(id)).filter(cell => cell !== undefined);
+		update(state => ({ ...state, executing: true }));
+		for (const { id } of scheduled) notebookStore.setCellStatus(id, 'pending');
+
+		try {
+			for (const { id, execute } of scheduled) {
+				if (current().cells.get(id)?.execute !== execute) break;
+				notebookStore.setCellStatus(id, 'running');
+				try {
+					await execute();
+				} catch (error) {
+					if (current().cells.get(id)?.execute === execute) notebookStore.setCellStatus(id, 'error');
+					return { success: false, executedCells, error: error instanceof Error ? error.message : String(error) };
+				}
+				if (current().cells.get(id)?.execute !== execute) break;
+				notebookStore.setCellStatus(id, 'success');
+				notebookStore.incrementExecutionCount(id);
+				executedCells.push(id);
+			}
+			return { success: true, executedCells };
+		} finally {
+			for (const { id, execute } of scheduled) {
+				const cell = current().cells.get(id);
+				if (cell?.execute === execute && cell.status === 'pending') notebookStore.setCellStatus(id, 'idle');
+			}
+			update(state => ({ ...state, executing: false }));
+		}
 	}
 
 	return {
@@ -225,65 +257,7 @@ function createNotebookStore() {
 						return cell && (cell.status !== 'success' || id === cellId);
 					});
 
-			// Acquire execution lock
-			update((s) => ({ ...s, executing: true }));
-
-			// Mark all cells as pending
-			for (const id of cellsToRun) {
-				this.setCellStatus(id, 'pending');
-			}
-
-			const executedCells: string[] = [];
-
-			try {
-				// Execute in order
-				for (const id of cellsToRun) {
-					const cell = get({ subscribe }).cells.get(id);
-					if (!cell) continue;
-
-					this.setCellStatus(id, 'running');
-
-					try {
-						await cell.execute();
-						// Status will be set to 'success' or 'error' by the cell itself
-						const updatedCell = get({ subscribe }).cells.get(id);
-						if (updatedCell?.status === 'error') {
-							// Stop execution chain on error
-							// Reset remaining pending cells to idle
-							for (const remainingId of cellsToRun) {
-								const remaining = get({ subscribe }).cells.get(remainingId);
-								if (remaining?.status === 'pending') {
-									this.setCellStatus(remainingId, 'idle');
-								}
-							}
-							return {
-								success: false,
-								executedCells,
-								error: `Cell "${id}" failed`
-							};
-						}
-						executedCells.push(id);
-					} catch (err) {
-						this.setCellStatus(id, 'error');
-						// Reset remaining pending cells
-						for (const remainingId of cellsToRun) {
-							const remaining = get({ subscribe }).cells.get(remainingId);
-							if (remaining?.status === 'pending') {
-								this.setCellStatus(remainingId, 'idle');
-							}
-						}
-						return {
-							success: false,
-							executedCells,
-							error: err instanceof Error ? err.message : String(err)
-						};
-					}
-				}
-
-				return { success: true, executedCells };
-			} finally {
-				update((s) => ({ ...s, executing: false }));
-			}
+			return runCells(cellsToRun);
 		},
 
 		/**
@@ -327,62 +301,7 @@ function createNotebookStore() {
 				}
 			}
 
-			// Acquire execution lock
-			update((s) => ({ ...s, executing: true }));
-
-			// Mark all cells as pending
-			for (const id of executionOrder) {
-				this.setCellStatus(id, 'pending');
-			}
-
-			const executedCells: string[] = [];
-
-			try {
-				// Execute in order
-				for (const id of executionOrder) {
-					const cell = get({ subscribe }).cells.get(id);
-					if (!cell) continue;
-
-					this.setCellStatus(id, 'running');
-
-					try {
-						await cell.execute();
-						const updatedCell = get({ subscribe }).cells.get(id);
-						if (updatedCell?.status === 'error') {
-							// Reset remaining pending cells
-							for (const remainingId of executionOrder) {
-								const remaining = get({ subscribe }).cells.get(remainingId);
-								if (remaining?.status === 'pending') {
-									this.setCellStatus(remainingId, 'idle');
-								}
-							}
-							return {
-								success: false,
-								executedCells,
-								error: `Cell "${id}" failed`
-							};
-						}
-						executedCells.push(id);
-					} catch (err) {
-						this.setCellStatus(id, 'error');
-						for (const remainingId of executionOrder) {
-							const remaining = get({ subscribe }).cells.get(remainingId);
-							if (remaining?.status === 'pending') {
-								this.setCellStatus(remainingId, 'idle');
-							}
-						}
-						return {
-							success: false,
-							executedCells,
-							error: err instanceof Error ? err.message : String(err)
-						};
-					}
-				}
-
-				return { success: true, executedCells };
-			} finally {
-				update((s) => ({ ...s, executing: false }));
-			}
+			return runCells(executionOrder);
 		},
 
 		/**
@@ -398,19 +317,6 @@ function createNotebookStore() {
 		isExecuting(): boolean {
 			const state = get({ subscribe });
 			return state.executing;
-		},
-
-		/**
-		 * Reset all cells (e.g., when navigating away)
-		 */
-		resetAllCells() {
-			update((state) => {
-				const cells = new Map(state.cells);
-				for (const [id, cell] of cells) {
-					cells.set(id, { ...cell, status: 'idle', executionCount: 0 });
-				}
-				return { ...state, cells };
-			});
 		},
 
 		/**

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Download and extract the Pyodide release matching PYODIDE_VERSION
-defined in src/lib/config/pyodide.ts.
+defined in src/lib/ui/pyodideConfig.ts.
 
 The full Pyodide tarball ships every package in the distribution (>1 GB),
 which exceeds GitHub Pages' per-file limit. We only keep the runtime
@@ -23,7 +23,7 @@ import tempfile
 from pathlib import Path
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
-CONFIG_FILE = PROJECT_ROOT / "src" / "lib" / "config" / "pyodide.ts"
+CONFIG_FILE = PROJECT_ROOT / "src" / "lib" / "ui" / "pyodideConfig.ts"
 TARGET_DIR = PROJECT_ROOT / "static" / "pyodide"
 VERSION_MARKER = TARGET_DIR / ".version"
 

@@ -2,6 +2,7 @@
 <script lang="ts">
 	import { onMount, untrack, type Snippet } from 'svelte';
 	import CodePanel from './CodePanel.svelte';
+	import CodeListing from './CodeListing.svelte';
 	import { isDark } from './themeStore';
 	import type { createEditor } from './codemirror';
 
@@ -15,6 +16,7 @@
 	} = $props();
 
 	let container: HTMLDivElement;
+	let focusRequested = false;
 	let editor = $state.raw<ReturnType<typeof createEditor>>();
 	let currentCode = untrack(() => code);
 
@@ -28,7 +30,8 @@
 	}
 
 	export function focus() {
-		editor?.focus();
+		if (editor) editor.focus();
+		else focusRequested = true;
 	}
 
 	onMount(() => {
@@ -43,6 +46,7 @@
 					onchange?.(value);
 				}
 			});
+			if (focusRequested) editor.focus();
 		});
 		return () => {
 			disposed = true;
@@ -55,21 +59,12 @@
 
 <CodePanel {title} {headerActions} read={getCurrentCode}>
 	{#if !editor}
-		<div class="loading">Loading...</div>
+		<CodeListing {code} />
 	{/if}
 	<div class="editor" bind:this={container}></div>
 </CodePanel>
 
 <style>
-	.loading {
-		display: flex;
-		align-items: center;
-		justify-content: center;
-		padding: var(--space-lg);
-		color: var(--text-muted);
-		font-size: var(--font-base);
-	}
-
 	.editor :global(.cm-editor) {
 		font-size: var(--font-base);
 		background: var(--surface);
