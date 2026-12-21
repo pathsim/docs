@@ -1,7 +1,8 @@
-import { readdirSync, readFileSync, statSync } from 'node:fs';
+import { readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { error, json } from '@sveltejs/kit';
 import { splitApi } from '$lib/api/payload';
+import { releases } from '$lib/server/releases';
 import type { EntryGenerator, RequestHandler } from './$types';
 
 export const prerender = true;
@@ -24,13 +25,11 @@ function releaseFiles(packageId: string, version: string) {
 
 export const entries: EntryGenerator = () => {
 	const entries = [];
-	for (const pkg of readdirSync('static', { withFileTypes: true })) {
-		if (!pkg.isDirectory()) continue;
-		for (const version of readdirSync(join('static', pkg.name))) {
-			const files = releaseFiles(pkg.name, version);
-			if (!files) continue;
-			for (const file of files.keys()) entries.push({ package: pkg.name, version, file });
-		}
+	for (const { package: pkg, version, hasApi } of releases()) {
+		if (!hasApi) continue;
+		const files = releaseFiles(pkg, version);
+		if (!files) error(404, `Missing API snapshot for ${pkg} ${version}`);
+		for (const file of files.keys()) entries.push({ package: pkg, version, file });
 	}
 	return entries;
 };

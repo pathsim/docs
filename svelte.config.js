@@ -1,5 +1,6 @@
 import adapter from '@sveltejs/adapter-static';
 import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
+import { documentationPages } from './src/lib/server/releases.js';
 
 const basePath = process.env.BASE_PATH || '';
 
@@ -18,6 +19,8 @@ const config = {
 			base: basePath
 		},
 		prerender: {
+			crawl: false,
+			entries: ['*', ...documentationPages()],
 			handleHttpError: 'warn',
 			handleMissingId: 'warn',
 			handleUnseenRoutes: 'warn'

@@ -6,7 +6,7 @@
 import { hybridSearch, type SearchResult } from '$lib/utils/search';
 import { fromStore } from 'svelte/store';
 import { indexVersions } from '$lib/utils/indexLoader';
-import { goToResult } from '$lib/api/goToResult';
+import { goToResult } from './searchNavigation';
 import { SEARCH_DEBOUNCE_MS } from '$lib/config/timing';
 
 export interface SearchOptions {

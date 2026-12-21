@@ -14,9 +14,11 @@
     "extract": "python scripts/extract-api.py",
     "build:indexes": "python scripts/build-indexes.py",
     "extract:all": "npm run extract && npm run build:indexes",
-    "test": "node --test tests/indexes.test.mjs"
+    "test": "node --test tests/*.test.mjs",
+    "test:browser": "playwright test"
   },
   "devDependencies": {
+    "@playwright/test": "1.58.2",
     "@sveltejs/adapter-static": "^3.0.0",
     "@sveltejs/kit": "^2.0.0",
     "@sveltejs/vite-plugin-svelte": "^6.0.0",

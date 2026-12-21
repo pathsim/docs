@@ -11,8 +11,7 @@
 	import { packages, packageOrder, nav } from '$lib/config/packages';
 	import { CDN } from '$lib/config/cdn';
 	import { getPackageManifest, preferredTag } from '$lib/api/versions';
-	import { initializeSearch } from '$lib/utils/search';
-	import { initializeCrossref, handleCrossRefClick } from '$lib/utils/crossref';
+	import { setIndexVersions } from '$lib/utils/indexLoader';
 	import { versionStore } from '$lib/stores/versionStore';
 
 	let { children } = $props();
@@ -22,25 +21,18 @@
 
 	onMount(() => {
 		versionStore.initialize();
-		const manifests = Promise.all(packageOrder.map(async (packageId) => {
-			try {
-				return { packageId, manifest: await getPackageManifest(packageId, fetch) };
-			} catch {
-				return null;
-			}
-		}));
-
-		// Serialize changes so an earlier load cannot overwrite a newer selection.
-		let pending = Promise.resolve();
-		return versionStore.subscribe((versions) => {
-			pending = pending.then(async () => {
-				const packages = (await manifests).flatMap((entry) => {
-					if (!entry) return [];
-					const { packageId, manifest } = entry;
-					return [{ packageId, tag: preferredTag(manifest, versions[packageId]) }];
-				});
-				await Promise.all([initializeSearch(packages), initializeCrossref(packages)]);
-			}).catch((error) => console.error('Could not load documentation indexes', error));
+		return versionStore.subscribe(versions => {
+			setIndexVersions(async () => {
+				const selected = await Promise.all(packageOrder.map(async packageId => {
+					try {
+						const manifest = await getPackageManifest(packageId, fetch);
+						return { packageId, tag: preferredTag(manifest, versions[packageId]) };
+					} catch {
+						return null;
+					}
+				}));
+				return selected.filter(pkg => pkg !== null);
+			});
 		});
 	});
 
@@ -65,7 +57,8 @@
 	});
 
 	// Scroll to top on navigation
-	afterNavigate(() => {
+	afterNavigate(({ to, type }) => {
+		if (to?.url.hash || type === 'popstate') return;
 		// Find scrollable content areas and reset their scroll position
 		const scrollables = document.querySelectorAll('.doc-main, .page-wrapper');
 		scrollables.forEach((el) => {
@@ -88,8 +81,6 @@
 		"description": "API reference, examples, and guides for PathSim — a Python framework for simulating dynamical systems using block diagrams."
 	})}</script>`}
 </svelte:head>
-
-<svelte:document onclick={handleCrossRefClick} />
 
 <Tooltip />
 

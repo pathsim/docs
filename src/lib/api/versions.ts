@@ -22,22 +22,38 @@ export function preferredTag(manifest: PackageManifest, saved?: string): string 
 	return manifest.versions.find(({ tag }) => tag === saved)?.tag ?? manifest.latestTag;
 }
 
+// Share manifest requests between client navigation and both lazy indexes.
+// Server loads use the current request's fetch so prerendering can inline the response.
+const manifests = new Map<string, Promise<PackageManifest>>();
+
 /**
  * Fetch the package manifest (list of versions)
  * Path: /{package}/manifest.json
  */
-export async function getPackageManifest(
+export function getPackageManifest(
 	packageId: string,
 	fetch: typeof globalThis.fetch
 ): Promise<PackageManifest> {
 	const url = `${base}/${packageId}/manifest.json`;
-	const response = await fetch(url);
+	if (typeof window === 'undefined') return readManifest();
+	const cached = manifests.get(packageId);
+	if (cached) return cached;
+	const request = readManifest().catch(error => {
+		manifests.delete(packageId);
+		throw error;
+	});
+	manifests.set(packageId, request);
+	return request;
 
-	if (!response.ok) {
-		throw new Error(`Failed to load package manifest for ${packageId}: ${response.status}`);
+	async function readManifest(): Promise<PackageManifest> {
+		const response = await fetch(url);
+
+		if (!response.ok) {
+			throw new Error(`Failed to load package manifest for ${packageId}: ${response.status}`);
+		}
+
+		return response.json();
 	}
-
-	return response.json();
 }
 
 /**
